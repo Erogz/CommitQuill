@@ -5,4 +5,5 @@ PRODUCT.md
 .vscode/
 tools/
 build-setup.ps1
+SETUP.md
 dist/

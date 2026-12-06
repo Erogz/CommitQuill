@@ -36,6 +36,8 @@ It is for developers who want a quick, clean Conventional Commits message withou
 
 5. Start CommitQuill from the tray, the Start Menu, or with `Ctrl+Alt+G`.
 
+Some releases also include a portable `CommitQuill-<version>.exe`. It runs without installation. The setup is recommended for most users because it creates shortcuts and an uninstall entry.
+
 The installer is not code-signed. Windows SmartScreen may ask you to confirm the publisher the first time.
 
 The installed app lives in `%LOCALAPPDATA%\Programs\CommitQuill`. Uninstall it from **Settings > Apps > Installed apps**.
