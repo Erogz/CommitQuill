@@ -2,6 +2,18 @@
 
 All notable changes to CommitQuill are documented here. The project adheres to [Semantic Versioning 2.0.0](https://semver.org/).
 
+## [1.7.4] - 2026-12-07
+
+### Added
+
+- Custom uninstall window with app, shortcut, and optional settings removal.
+- Install progress checklist for copying files, shortcuts, uninstall registration, and final setup.
+- Percentage progress and stage list in the setup installer.
+
+### Changed
+
+- Launching `Uninstall.exe` directly now opens the uninstall window instead of the setup window.
+
 ## [1.7.3] - 2026-12-07
 
 ### Added

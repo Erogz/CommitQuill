@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Erogz/CommitQuill/releases"><img src="https://img.shields.io/badge/version-1.7.3-37e0c8?style=flat-square" alt="Version" /></a>
+  <a href="https://github.com/Erogz/CommitQuill/releases"><img src="https://img.shields.io/badge/version-1.7.4-37e0c8?style=flat-square" alt="Version" /></a>
   <img src="https://img.shields.io/badge/Windows-11-0078d4?style=flat-square" alt="Windows 11" />
   <img src="https://img.shields.io/badge/Rust-1.100-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust" />
   <img src="https://img.shields.io/badge/Slint-1.19-2379f4?style=flat-square" alt="Slint" />
@@ -208,3 +208,4 @@ The interface is built with [Slint](https://slint.dev) under the Slint Royalty-f
 <p>
   <a href="https://slint.dev"><img src="docs/made-with-slint.png" alt="Made with Slint" height="48" /></a>
 </p>
+

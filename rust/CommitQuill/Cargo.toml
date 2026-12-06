@@ -1,6 +1,6 @@
 [package]
 name = "commitquill"
-version = "1.7.3"
+version = "1.7.4"
 edition = "2024"
 
 [[bin]]
@@ -37,6 +37,7 @@ tempfile = "3"
 lto = "thin"
 codegen-units = 1
 strip = true
+
 
 
 
