@@ -2,6 +2,20 @@
 
 All notable changes to CommitQuill are documented here. The project adheres to [Semantic Versioning 2.0.0](https://semver.org/).
 
+## [1.7.3] - 2026-12-07
+
+### Added
+
+- Custom per-user Windows setup with welcome, progress, success, and error screens.
+- Start Menu shortcut, optional desktop shortcut, and Apps & Features uninstall entry.
+- Version label centered in the application footer.
+
+### Changed
+
+- Detailed messages now give every body bullet its own relevant emoji.
+- README reorganized around the product, installation, and contribution path.
+- Setup typography and spacing were enlarged and aligned.
+
 ## [1.7.2] - 2026-12-07
 
 ### Changed

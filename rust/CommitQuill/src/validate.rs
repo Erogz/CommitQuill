@@ -130,22 +130,33 @@ pub fn ensure_detailed_emoji(message: String) -> String {
         lines[0] = format!("{head}: {} {description}", subject_emoji(kind));
     }
 
-    if !lines.iter().skip(1).any(|line| line.chars().any(is_emoji)) {
-        if let Some(index) = (1..lines.len())
-            .find(|&index| lines[index].trim_start().starts_with("- "))
-        {
-            let line = &mut lines[index];
-            let indent = line.len() - line.trim_start().len();
-            let rest = line.trim_start().trim_start_matches("- ");
-            *line = format!("{}- {} {rest}", " ".repeat(indent), body_emoji(kind));
-        } else if let Some(index) = (1..lines.len())
-            .find(|&index| !lines[index].trim().is_empty())
-        {
-            let line = &mut lines[index];
-            let indent = line.len() - line.trim_start().len();
-            let rest = line.trim_start();
-            *line = format!("{}{} {rest}", " ".repeat(indent), body_emoji(kind));
+    let emojis = body_emojis(kind);
+    let mut bullet_index = 0;
+    for line in lines.iter_mut().skip(1) {
+        let trimmed = line.trim_start();
+        let Some((marker, rest)) = ["- ", "* ", "\u{2022} "]
+            .into_iter()
+            .find_map(|marker| trimmed.strip_prefix(marker).map(|rest| (marker, rest)))
+        else {
+            continue;
+        };
+
+        if !rest.chars().next().is_some_and(is_emoji) {
+            let indent = line.len() - trimmed.len();
+            let emoji = emojis[bullet_index % emojis.len()];
+            *line = format!("{}{marker}{emoji} {rest}", " ".repeat(indent));
         }
+        bullet_index += 1;
+    }
+
+    if bullet_index == 0
+        && !lines.iter().skip(1).any(|line| line.chars().any(is_emoji))
+        && let Some(index) = (1..lines.len()).find(|&index| !lines[index].trim().is_empty())
+    {
+        let line = &mut lines[index];
+        let indent = line.len() - line.trim_start().len();
+        let rest = line.trim_start();
+        *line = format!("{}{} {rest}", " ".repeat(indent), emojis[0]);
     }
 
     lines.join("\n")
@@ -168,20 +179,20 @@ fn subject_emoji(kind: &str) -> &'static str {
     }
 }
 
-fn body_emoji(kind: &str) -> &'static str {
+fn body_emojis(kind: &str) -> &'static [&'static str] {
     match kind {
-        "feat" => "\u{1F680}",
-        "fix" => "\u{1F6E0}\u{FE0F}",
-        "docs" => "\u{1F4DA}",
-        "style" => "\u{1F3A8}",
-        "refactor" => "\u{1F9E9}",
-        "perf" => "\u{1F684}",
-        "test" => "\u{1F9EA}",
-        "build" => "\u{1F3D7}\u{FE0F}",
-        "ci" => "\u{2699}\u{FE0F}",
-        "chore" => "\u{1F9F9}",
-        "revert" => "\u{1F504}",
-        _ => "\u{1F680}",
+        "feat" => &["\u{1F680}", "\u{1F9E9}", "\u{2728}", "\u{1F6E0}\u{FE0F}", "\u{1F4E6}"],
+        "fix" => &["\u{1F41B}", "\u{1F6E0}\u{FE0F}", "\u{1F512}", "\u{2705}", "\u{1F9EA}"],
+        "docs" => &["\u{1F4DD}", "\u{1F4DA}", "\u{1F50D}", "\u{1F9ED}", "\u{2705}"],
+        "style" => &["\u{1F3A8}", "\u{1F484}", "\u{1F50D}", "\u{2728}", "\u{2705}"],
+        "refactor" => &["\u{1F9E9}", "\u{1F6E0}\u{FE0F}", "\u{1F50D}", "\u{2728}", "\u{2705}"],
+        "perf" => &["\u{1F684}", "\u{26A1}", "\u{1F50D}", "\u{1F4C8}", "\u{2705}"],
+        "test" => &["\u{1F9EA}", "\u{2705}", "\u{1F50D}", "\u{1F41B}", "\u{1F680}"],
+        "build" => &["\u{1F3D7}\u{FE0F}", "\u{1F4E6}", "\u{1F6E0}\u{FE0F}", "\u{2705}", "\u{1F680}"],
+        "ci" => &["\u{2699}\u{FE0F}", "\u{1F916}", "\u{1F50D}", "\u{2705}", "\u{1F680}"],
+        "chore" => &["\u{1F9F9}", "\u{1F527}", "\u{1F4E6}", "\u{2705}", "\u{2728}"],
+        "revert" => &["\u{1F504}", "\u{23EA}", "\u{1F6E0}\u{FE0F}", "\u{2705}", "\u{1F680}"],
+        _ => &["\u{1F680}", "\u{1F9E9}", "\u{2728}", "\u{2705}", "\u{1F4E6}"],
     }
 }
 
@@ -319,6 +330,26 @@ mod tests {
         let message = "docs: update the guide\n\nExplain the new setup.".to_string();
         let result = ensure_detailed_emoji(message);
 
-        assert!(result.contains("\u{1F4DA} Explain the new setup."));
+        assert!(result.contains("\u{1F4DD} Explain the new setup."));
+    }
+
+    #[test]
+    fn adds_an_emoji_to_every_bullet() {
+        let message =
+            "feat(ui): add the panel\n\n- First detail\n- \u{1F9E9} Second detail\n- Third detail"
+                .to_string();
+        let result = ensure_detailed_emoji(message);
+        let bullets: Vec<&str> = result
+            .lines()
+            .filter(|line| line.starts_with("- "))
+            .collect();
+
+        assert_eq!(bullets.len(), 3);
+        assert!(bullets.iter().all(|line| {
+            line.trim_start_matches("- ")
+                .chars()
+                .next()
+                .is_some_and(is_emoji)
+        }));
     }
 }
