@@ -1,0 +1,324 @@
+use crate::settings::CommitStyle;
+
+const TYPES: [&str; 11] = [
+    "feat", "fix", "docs", "style", "refactor", "perf", "test", "build", "ci", "chore", "revert",
+];
+
+pub fn validate(raw: &str, style: CommitStyle) -> Result<String, String> {
+    if raw.trim().is_empty() {
+        return Err("empty response".to_string());
+    }
+
+    let mut text = strip_fence(&raw.replace("\r\n", "\n").trim().to_string());
+
+    if text.len() >= 2 {
+        let bytes = text.as_bytes();
+        let first = bytes[0];
+        let last = bytes[text.len() - 1];
+        if (first == b'"' && last == b'"') || (first == b'\'' && last == b'\'') {
+            text = text[1..text.len() - 1].trim().to_string();
+        }
+    }
+
+    if text.is_empty() {
+        return Err("empty response".to_string());
+    }
+
+    let first_line = text.lines().next().unwrap_or("").trim();
+    let (head, description) = first_line
+        .split_once(": ")
+        .ok_or_else(|| "the first line is not a valid Conventional Commit subject".to_string())?;
+
+    if description.trim().is_empty() {
+        return Err("the description is empty".to_string());
+    }
+
+    let breaking = head.trim_end().ends_with('!');
+    let head = head.trim_end_matches('!').trim();
+    let (kind, scope) = match head.split_once('(') {
+        Some((kind, rest)) => {
+            let scope = rest
+                .strip_suffix(')')
+                .ok_or_else(|| "the scope is not closed".to_string())?;
+            (kind, Some(scope))
+        }
+        None => (head, None),
+    };
+
+    let kind = kind.trim().to_ascii_lowercase();
+    if !TYPES.contains(&kind.as_str()) {
+        return Err(format!("'{kind}' is not a Conventional Commits type"));
+    }
+
+    let mut normalized_head = kind.clone();
+    if let Some(scope) = scope {
+        let scope = normalize_scope(scope);
+        if !scope.is_empty() {
+            normalized_head.push('(');
+            normalized_head.push_str(&scope);
+            normalized_head.push(')');
+        }
+    }
+    if breaking {
+        normalized_head.push('!');
+    }
+
+    let first_line = format!("{normalized_head}: {description}");
+    let text = match text.split_once('\n') {
+        Some((_, rest)) => format!("{first_line}\n{rest}"),
+        None => first_line.clone(),
+    };
+
+    if style == CommitStyle::FiftySeventy {
+        if first_line.chars().count() > 50 {
+            return Err("the subject is longer than 50 characters".to_string());
+        }
+
+        if let Some(line) = text.lines().skip(1).find(|line| line.chars().count() > 72) {
+            return Err(format!(
+                "a body line is longer than 72 characters: {}",
+                line.chars().take(24).collect::<String>()
+            ));
+        }
+    }
+
+    if text.contains("```") {
+        return Err("the response contains code fences".to_string());
+    }
+
+    Ok(text)
+}
+
+fn normalize_scope(scope: &str) -> String {
+    let mut normalized = String::new();
+
+    for character in scope.trim().chars() {
+        let character = match character {
+            'Ç' | 'ç' => 'c',
+            'Ğ' | 'ğ' => 'g',
+            'İ' | 'I' | 'ı' | 'i' => 'i',
+            'Ö' | 'ö' => 'o',
+            'Ş' | 'ş' => 's',
+            'Ü' | 'ü' => 'u',
+            other => other,
+        };
+
+        for lower in character.to_lowercase() {
+            if lower.is_ascii_lowercase()
+                || lower.is_ascii_digit()
+                || matches!(lower, '.' | '_' | '/' | '-')
+            {
+                normalized.push(lower);
+            } else if !normalized.ends_with('-') {
+                normalized.push('-');
+            }
+        }
+    }
+
+    normalized.trim_matches('-').to_string()
+}
+
+pub fn ensure_detailed_emoji(message: String) -> String {
+    let first_line = message.lines().next().unwrap_or("");
+    let Some((head, description)) = first_line.split_once(": ") else {
+        return message;
+    };
+    let kind = head.split(['(', '!']).next().unwrap_or("");
+    let mut lines: Vec<String> = message.lines().map(str::to_string).collect();
+
+    if !first_line.chars().any(is_emoji) {
+        lines[0] = format!("{head}: {} {description}", subject_emoji(kind));
+    }
+
+    if !lines.iter().skip(1).any(|line| line.chars().any(is_emoji)) {
+        if let Some(index) = (1..lines.len())
+            .find(|&index| lines[index].trim_start().starts_with("- "))
+        {
+            let line = &mut lines[index];
+            let indent = line.len() - line.trim_start().len();
+            let rest = line.trim_start().trim_start_matches("- ");
+            *line = format!("{}- {} {rest}", " ".repeat(indent), body_emoji(kind));
+        } else if let Some(index) = (1..lines.len())
+            .find(|&index| !lines[index].trim().is_empty())
+        {
+            let line = &mut lines[index];
+            let indent = line.len() - line.trim_start().len();
+            let rest = line.trim_start();
+            *line = format!("{}{} {rest}", " ".repeat(indent), body_emoji(kind));
+        }
+    }
+
+    lines.join("\n")
+}
+
+fn subject_emoji(kind: &str) -> &'static str {
+    match kind {
+        "feat" => "\u{2728}",
+        "fix" => "\u{1F41B}",
+        "docs" => "\u{1F4DD}",
+        "style" => "\u{1F484}",
+        "refactor" => "\u{267B}\u{FE0F}",
+        "perf" => "\u{26A1}",
+        "test" => "\u{2705}",
+        "build" => "\u{1F4E6}",
+        "ci" => "\u{1F916}",
+        "chore" => "\u{1F527}",
+        "revert" => "\u{23EA}",
+        _ => "\u{2728}",
+    }
+}
+
+fn body_emoji(kind: &str) -> &'static str {
+    match kind {
+        "feat" => "\u{1F680}",
+        "fix" => "\u{1F6E0}\u{FE0F}",
+        "docs" => "\u{1F4DA}",
+        "style" => "\u{1F3A8}",
+        "refactor" => "\u{1F9E9}",
+        "perf" => "\u{1F684}",
+        "test" => "\u{1F9EA}",
+        "build" => "\u{1F3D7}\u{FE0F}",
+        "ci" => "\u{2699}\u{FE0F}",
+        "chore" => "\u{1F9F9}",
+        "revert" => "\u{1F504}",
+        _ => "\u{1F680}",
+    }
+}
+
+fn is_emoji(c: char) -> bool {
+    matches!(
+        c as u32,
+        0x1F000..=0x1FAFF | 0x2600..=0x27BF | 0xFE00..=0xFE0F
+    )
+}
+
+fn strip_fence(text: &str) -> String {
+    if !text.starts_with("```") {
+        return text.to_string();
+    }
+
+    let Some((_, rest)) = text.split_once('\n') else {
+        return text.to_string();
+    };
+
+    match rest.rfind("```") {
+        Some(index) => rest[..index].trim().to_string(),
+        None => rest.trim().to_string(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn validate_standard(raw: &str) -> Result<String, String> {
+        validate(raw, CommitStyle::FiftySeventy)
+    }
+
+    #[test]
+    fn accepts_valid_subjects() {
+        for message in [
+            "feat(core): add commit validator",
+            "fix: handle empty diff",
+            "feat(ui): \u{2728} add tray panel",
+            "feat!: drop Windows 10 support",
+        ] {
+            let result = validate_standard(message).expect(message);
+            assert_eq!(result, message);
+        }
+    }
+
+    #[test]
+    fn strips_fences_and_quotes() {
+        assert_eq!(validate_standard("```\nfeat: add x\n```").unwrap(), "feat: add x");
+        assert_eq!(validate_standard("\"feat: add x\"").unwrap(), "feat: add x");
+    }
+
+    #[test]
+    fn keeps_the_body() {
+        let message = "feat: add x\n\nExplain why this matters.";
+        assert_eq!(validate_standard(message).unwrap(), message);
+    }
+
+    #[test]
+    fn rejects_invalid_subjects() {
+        for message in ["update: something", "feat add x", "feat: ", "", "   "] {
+            assert!(validate_standard(message).is_err(), "should reject: {message:?}");
+        }
+    }
+
+    #[test]
+    fn normalizes_types_and_scopes() {
+        assert_eq!(
+            validate_standard("Feat(UI/Theme): Add x").unwrap(),
+            "feat(ui/theme): Add x"
+        );
+        assert_eq!(
+            validate_standard("feat(My Scope): add x").unwrap(),
+            "feat(my-scope): add x"
+        );
+        assert_eq!(
+            validate_standard("feat(Çekirdek): add x").unwrap(),
+            "feat(cekirdek): add x"
+        );
+        assert_eq!(validate_standard("feat(): add x").unwrap(), "feat: add x");
+    }
+
+    #[test]
+    fn rejects_long_subjects_in_50_72_mode() {
+        let message = format!("feat: {}", "a".repeat(80));
+        let error = validate_standard(&message).expect_err("long subject");
+        assert!(error.contains("50"));
+    }
+
+    #[test]
+    fn rejects_long_body_lines_in_50_72_mode() {
+        let message = format!("feat: add x\n\n{}", "a".repeat(80));
+        let error = validate_standard(&message).expect_err("long body line");
+        assert!(error.contains("72"));
+    }
+
+    #[test]
+    fn detailed_mode_has_no_length_limit() {
+        let message = format!("feat: add a very long subject that keeps going\n\n{} \u{2728}", "a".repeat(120));
+        let result = validate(&message, CommitStyle::Detailed).expect("detailed message");
+        assert_eq!(result, message);
+    }
+
+    #[test]
+    fn rejects_code_fences_in_the_body() {
+        let message = "feat: add x\n\n```rust\nlet x = 1;\n```";
+        assert!(validate_standard(message).is_err());
+    }
+
+    #[test]
+    fn adds_an_emoji_to_detailed_subjects() {
+        let message = "feat(ui): add the source control panel\n\nExplain the change.".to_string();
+        let result = ensure_detailed_emoji(message);
+
+        assert!(result.starts_with("feat(ui): \u{2728} add the source control panel"));
+        assert!(result.contains("Explain the change."));
+    }
+
+    #[test]
+    fn keeps_existing_detailed_emojis() {
+        let message = "fix: \u{1F41B} handle the empty diff".to_string();
+        assert_eq!(ensure_detailed_emoji(message.clone()), message);
+    }
+
+    #[test]
+    fn adds_a_body_emoji_to_the_first_bullet() {
+        let message = "feat(ui): add the panel\n\n- First detail\n- Second detail".to_string();
+        let result = ensure_detailed_emoji(message);
+
+        assert!(result.contains("- \u{1F680} First detail"));
+    }
+
+    #[test]
+    fn adds_a_body_emoji_to_the_first_paragraph() {
+        let message = "docs: update the guide\n\nExplain the new setup.".to_string();
+        let result = ensure_detailed_emoji(message);
+
+        assert!(result.contains("\u{1F4DA} Explain the new setup."));
+    }
+}

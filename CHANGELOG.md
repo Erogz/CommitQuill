@@ -1,0 +1,156 @@
+# Changelog
+
+All notable changes to CommitQuill are documented here. The project adheres to [Semantic Versioning 2.0.0](https://semver.org/).
+
+## [1.7.2] - 2026-12-07
+
+### Changed
+
+- The title bar drag handle is now an empty area; the three dots were removed.
+
+## [1.7.1] - 2026-12-06
+
+### Changed
+
+- Invalid model output is retried once with the validator error included in the correction request.
+- Conventional Commit types and scopes are normalized instead of rejected. Uppercase, spaces, and common Turkish characters are converted to valid values.
+- 50/72 limit warnings now name the subject or body line and the number of characters over the limit.
+- The generation bar fills from the left and shows the current percentage.
+- The model status dot is centered in the footer model button.
+
+## [1.7.0] - 2026-12-06
+
+### Added
+
+- Ollama model picker in the footer. It lists installed models from `/api/tags` and saves the selected model.
+- Online, missing-model, no-models, and offline states with exact recovery commands.
+- Determinate generation progress that reaches 100 percent and turns into a check mark before closing.
+
+### Changed
+
+- Rule and character indicators swapped places in the commit message header.
+- The message style control now has a visible button border and background.
+- Recent commits use one line: subject on the left, hash and relative time on the right.
+- A drag grip now sits between the project selector and the window controls.
+- The model status dot updates when generation detects an offline Ollama server or a missing model.
+
+## [1.6.0] - 2026-12-06
+
+### Added
+
+- Elapsed seconds and a moving shimmer in the generation panel, so long local-model calls visibly stay active.
+- Separate rule and character icons in the commit message header.
+- Guaranteed subject and body emoji for Detailed messages when the model omits them.
+
+### Changed
+
+- The commit message is cleared before each generation request.
+- File status colors now follow VS Code defaults: modified, added, deleted, renamed, and untracked.
+- Generate and Copy now use a 70/30 split. Copy has a text label.
+- File icons and status letters are vertically aligned with file names.
+- The branch badge and the commit message header icon are vertically centered.
+
+## [1.5.0] - 2026-12-06
+
+### Added
+
+- Live generation stages: reading changes, preparing the request, contacting the local model, and validating the message.
+- Indeterminate progress panel inside the composer while generation runs.
+
+### Changed
+
+- The commit message composer grows with its content. The message editor no longer uses an inner scrollbar.
+- The project selector in the title bar fills the space between the app name and the window controls.
+- The project selector now shows the project name, branch, a `Change` label, and a chevron.
+
+## [1.4.0] - 2026-12-06
+
+### Added
+
+- Message generation for a repository with no commits yet. Untracked files are included as new-file diffs.
+- Message generation for folders without a git repository. The selected folder's files are read as a new project.
+- First-commit context in the request, including the active message style.
+
+### Changed
+
+- The folder picker now accepts project folders that are not git repositories.
+- File discovery skips common build and dependency folders and caps the first-commit diff at 40,000 characters.
+
+## [1.3.0] - 2026-12-06
+
+### Added
+
+- Message style menu in the commit message header.
+- 50/72 style: 50 character subject and 72 character body lines.
+- Detailed style: no character limit, a richer body, and emoji-rich output.
+- `CommitStyle` setting with `50/72` and `detailed` values.
+- Selected style label and a larger copy button in the composer.
+
+### Changed
+
+- The subject counter now follows the selected style instead of always using 72 characters.
+
+## [1.2.0] - 2026-12-06
+
+### Added
+
+- Custom frameless title bar with a repository switcher, drag region, minimize, maximize, and close controls.
+- Source control layout with a commit composer, changed-file list, and recent commit history.
+- File status indicators and commit hash plus relative time in the history list.
+- Refresh action for changes and history.
+- Dedicated scrollbar rail that keeps all content clear of the scrollbar.
+- Panel focus handling that clears the editor when clicking outside it.
+- Icons on the commit message, changes, and recent commits headers.
+
+### Changed
+
+- Window size is now 760 by 700 pixels, with denser spacing for the source control layout.
+- The status footer shows the active model and reports errors inline.
+- Git commands run without opening console windows.
+
+## [1.1.0] - 2026-12-06
+
+### Added
+
+- Windows 11 Settings-style interface with a page header, card rows, Segoe Fluent icons, and hover states.
+- Error styling for status messages.
+
+### Changed
+
+- Repository selection is now a clickable settings-style row.
+- Commit message editor and actions are grouped into a settings-style card and footer.
+- Restore the tiled teal C logo for the app, tray, and README.
+- Remove the duplicate app title and logo from the content area; the native title bar carries the app identity.
+
+## [1.0.1] - 2026-12-06
+
+### Changed
+
+- Use the raw teal gradient C logo in the README, app header, Windows icon, and tray icon.
+
+### Fixed
+
+- Launch as a GUI executable without a console window.
+- Use the CommitQuill logo for the window, taskbar, and Alt+Tab icons.
+- Remove the black background from the Slint attribution badge.
+
+## [1.0.0] - 2026-12-06
+
+### Added
+
+- Native Windows 11 tray app built with Rust and Slint.
+- Global shortcut `Ctrl+Alt+G` and a tray menu.
+- Repository picker with last repository memory.
+- Staged diff with working tree fallback.
+- Local Ollama generation with `qwen2.5-coder:7b`.
+- Conventional Commits validation with one retry.
+- Lock and generated file filters, 40k character diff cap.
+- Editable commit message and clipboard copy.
+- Settings file at `%APPDATA%\CommitQuill\settings.json`.
+- Teal C quill logo, tray icon, and executable icon.
+- 16 Rust tests.
+
+### Performance
+
+- 5.2 MB private memory, 36.2 MB working set, 596 ms warm start, 0% idle CPU.
+

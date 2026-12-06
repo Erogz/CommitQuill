@@ -1,0 +1,1555 @@
+import { ScrollView, TextEdit } from "std-widgets.slint";
+
+export struct ChangeItem {
+    name: string,
+    status: string,
+}
+
+export struct CommitItem {
+    hash: string,
+    subject: string,
+    when: string,
+}
+
+component PrimaryButton inherits Rectangle {
+    in property <string> label;
+    in property <string> icon: "";
+    in property <bool> enabled: true;
+    callback clicked;
+
+    height: 32px;
+    min-width: 104px;
+    border-radius: 4px;
+    background: !enabled ? #246b61 : (area.has-hover ? #5bebd8 : #37e0c8);
+    opacity: enabled ? 1 : 0.5;
+    accessible-role: button;
+    accessible-label: root.label;
+
+    area := TouchArea {
+        width: 100%;
+        height: 100%;
+        mouse-cursor: pointer;
+        clicked => { if (root.enabled) { root.clicked(); } }
+    }
+
+    HorizontalLayout {
+        alignment: center;
+        spacing: 7px;
+
+        Text {
+            text: root.icon;
+            font-family: "Segoe Fluent Icons";
+            font-size: 13px;
+            color: #062a26;
+            visible: root.icon != "";
+            vertical-alignment: center;
+        }
+
+        Text {
+            text: root.label;
+            color: #062a26;
+            font-size: 12px;
+            font-weight: 600;
+            vertical-alignment: center;
+        }
+    }
+}
+
+component SecondaryButton inherits Rectangle {
+    in property <string> label;
+    in property <string> icon: "";
+    in property <bool> enabled: true;
+    callback clicked;
+
+    height: 32px;
+    min-width: 96px;
+    border-radius: 4px;
+    border-width: 1px;
+    border-color: #3c3c3c;
+    background: area.has-hover && enabled ? #2a2d2e : #00000000;
+    opacity: enabled ? 1 : 0.5;
+    accessible-role: button;
+    accessible-label: root.label;
+
+    area := TouchArea {
+        width: 100%;
+        height: 100%;
+        mouse-cursor: pointer;
+        clicked => { if (root.enabled) { root.clicked(); } }
+    }
+
+    HorizontalLayout {
+        alignment: center;
+        spacing: 7px;
+
+        Text {
+            text: root.icon;
+            font-family: "Segoe Fluent Icons";
+            font-size: 13px;
+            color: #d4d4d4;
+            visible: root.icon != "";
+            vertical-alignment: center;
+        }
+
+        Text {
+            text: root.label;
+            color: #d4d4d4;
+            font-size: 12px;
+            font-weight: 600;
+            vertical-alignment: center;
+        }
+    }
+}
+
+component IconButton inherits Rectangle {
+    in property <string> glyph;
+    in property <string> label: "";
+    in property <bool> enabled: true;
+    in property <bool> bordered: true;
+    callback clicked;
+
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+    border-width: bordered ? 1px : 0px;
+    border-color: bordered ? #3c3c3c : #00000000;
+    background: bordered
+        ? (area.has-hover && enabled ? #2a2d2e : #1f1f1f)
+        : (area.has-hover && enabled ? #2a2d2e : #00000000);
+    opacity: enabled ? 1 : 0.45;
+    accessible-role: button;
+    accessible-label: root.label;
+
+    area := TouchArea {
+        width: 100%;
+        height: 100%;
+        mouse-cursor: pointer;
+        clicked => { if (root.enabled) { root.clicked(); } }
+    }
+
+    Text {
+        text: root.glyph;
+        font-family: "Segoe Fluent Icons";
+        font-size: 13px;
+        color: #cccccc;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+}
+
+component WindowControl inherits Rectangle {
+    in property <string> glyph;
+    in property <string> label: "";
+    in property <bool> danger: false;
+    callback clicked;
+
+    width: 46px;
+    height: 44px;
+    background: area.has-hover ? (danger ? #c42b1c : #2a2a2a) : #00000000;
+    accessible-role: button;
+    accessible-label: root.label;
+
+    area := TouchArea {
+        width: 100%;
+        height: 100%;
+        mouse-cursor: pointer;
+        clicked => { root.clicked(); }
+    }
+
+    Text {
+        text: root.glyph;
+        font-family: "Segoe Fluent Icons";
+        font-size: 10px;
+        color: root.danger && area.has-hover ? #ffffff : #cccccc;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+}
+
+component ThinScrollBar inherits Rectangle {
+    in-out property <length> value;
+    in property <length> maximum;
+    in property <length> page-size;
+    in property <length> content-size;
+
+    width: 10px;
+    background: #00000000;
+
+    property <bool> has-overflow: content-size > page-size + 1px;
+    property <length> thumb-height: has-overflow ? max(24px, (self.height / 1px) * (page-size / content-size) * 1px) : 0px;
+    property <length> travel: self.height - thumb-height;
+    property <length> thumb-y: maximum <= 0px ? 0px : (-value / maximum) * travel;
+
+    function set-from-y(y: length) {
+        if (maximum > 0px && travel > 0px) {
+            value = -max(0px, min(maximum, (y - thumb-height / 2) / travel * maximum));
+        }
+    }
+
+    touch := TouchArea {
+        width: 100%;
+        height: 100%;
+        mouse-cursor: pointer;
+
+        pointer-event(event) => {
+            if (event.kind == PointerEventKind.down) {
+                root.set-from-y(self.mouse-y);
+            }
+        }
+
+        moved => {
+            if (self.pressed) {
+                root.set-from-y(self.mouse-y);
+            }
+        }
+    }
+
+    Rectangle {
+        x: 4px;
+        width: 2px;
+        height: 100%;
+        border-radius: 1px;
+        background: #2b2b2b;
+        visible: root.has-overflow;
+    }
+
+    Rectangle {
+        x: 4px;
+        width: 2px;
+        y: root.thumb-y;
+        height: root.thumb-height;
+        border-radius: 1px;
+        background: touch.has-hover || touch.pressed ? #9a9a9a : #5a5a5a;
+        visible: root.has-overflow;
+    }
+}
+
+export component AppWindow inherits Window {
+    title: "CommitQuill";
+    preferred-width: 760px;
+    preferred-height: 700px;
+    min-width: 640px;
+    min-height: 560px;
+    no-frame: true;
+    resize-border-width: 6px;
+    background: #1e1e1e;
+    default-font-family: "Segoe UI Variable Text";
+    default-font-size: 13px;
+
+    in-out property <string> repo-name: "No repository";
+    in-out property <string> branch: "";
+    in-out property <string> model: "";
+    in-out property <string> message;
+    in-out property <string> status: "Choose a repository to begin.";
+    in-out property <string> app-version: "";
+    in-out property <bool> status-error: false;
+    in-out property <string> counter: "0/50";
+    in-out property <bool> counter-over: false;
+    in-out property <bool> busy: false;
+    in-out property <bool> detailed-mode: false;
+    in-out property <bool> style-menu-open: false;
+    in-out property <bool> model-menu-open: false;
+    in-out property <bool> models-loading: false;
+    in-out property <string> models-error: "";
+    in-out property <[string]> ollama-models: [];
+    in-out property <int> model-count: 0;
+    in-out property <string> model-status: "unknown";
+    in-out property <string> generating-stage: "Reading changes";
+    in-out property <string> generating-elapsed: "0s";
+    in-out property <string> generating-percent: "0%";
+    in-out property <float> generating-progress: 0.0;
+    in-out property <bool> generating-done: false;
+    property <length> editor-height: max(78px, measure.preferred-height + 36px);
+    property <length> composer-height: 88px + editor-height + (root.busy ? 50px : 0px);
+    in-out property <int> change-total: 0;
+    in-out property <int> commit-total: 0;
+    in-out property <string> changes-label: "CHANGES · 0";
+    in-out property <string> commits-label: "RECENT COMMITS · 0";
+    in-out property <[ChangeItem]> changes: [];
+    in-out property <[CommitItem]> commits: [];
+
+    callback choose-repo();
+    callback generate();
+    callback copy-message();
+    callback message-edited();
+    callback refresh();
+    callback commit-style-changed(bool);
+    callback refresh-models();
+    callback choose-model(string);
+
+    function model-color(status: string) -> color {
+        if status == "online" {
+            return #73c991;
+        }
+        if status == "missing" || status == "empty" {
+            return #e2c08d;
+        }
+        if status == "offline" {
+            return #f48771;
+        }
+        return #8a8a8a;
+    }
+
+    function status-color(status: string) -> color {
+        if status == "M" {
+            return #e2c08d;
+        }
+        if status == "A" {
+            return #81b88b;
+        }
+        if status == "D" {
+            return #c74e39;
+        }
+        if status == "R" || status == "C" || status == "U" {
+            return #73c991;
+        }
+        return #cccccc;
+    }
+
+    measure := Text {
+        x: 0px;
+        y: 0px;
+        width: root.width - 92px;
+        text: root.message;
+        font-size: 12.5px;
+        wrap: word-wrap;
+        opacity: 0;
+        accessible-role: none;
+    }
+
+    focus-root := FocusScope {
+        width: 100%;
+        height: 100%;
+        focus-on-click: true;
+
+        VerticalLayout {
+            Rectangle {
+                height: 44px;
+            background: #181818;
+            border-width: 1px;
+            border-color: #2b2b2b;
+
+            WindowMoveArea {
+                title-background := TouchArea {
+                    width: 100%;
+                    height: 100%;
+                    clicked => { focus-root.focus(); }
+                    double-clicked => { root.maximized = !root.maximized; }
+                }
+
+                HorizontalLayout {
+                    padding-left: 12px;
+                    padding-right: 0px;
+                    spacing: 10px;
+
+                    VerticalLayout {
+                        vertical-stretch: 1;
+                        alignment: center;
+
+                        Image {
+                            source: @image-url("../assets/tray-32.png");
+                            width: 18px;
+                            height: 18px;
+                            image-fit: contain;
+                        }
+                    }
+
+                    Text {
+                        text: "CommitQuill";
+                        font-size: 12px;
+                        font-weight: 600;
+                        color: #d8d8d8;
+                        vertical-alignment: center;
+                    }
+
+                    VerticalLayout {
+                        vertical-stretch: 1;
+                        alignment: center;
+
+                        Rectangle {
+                            width: 1px;
+                            height: 16px;
+                            background: #333333;
+                        }
+                    }
+
+                    VerticalLayout {
+                        horizontal-stretch: 1;
+                        vertical-stretch: 1;
+                        alignment: center;
+
+                        Rectangle {
+                            width: 100%;
+                            height: 30px;
+                            border-radius: 5px;
+                            border-width: 1px;
+                            border-color: repo-area.has-hover && !root.busy ? #3a3a3a : #2f2f2f;
+                            background: repo-area.has-hover && !root.busy ? #252525 : #202020;
+                            accessible-role: button;
+                            accessible-label: "Choose project folder";
+
+                        repo-area := TouchArea {
+                            width: 100%;
+                            height: 100%;
+                            mouse-cursor: pointer;
+                            clicked => {
+                                focus-root.focus();
+                                if (!root.busy) { root.choose-repo(); }
+                            }
+                        }
+
+                        HorizontalLayout {
+                            padding-left: 10px;
+                            padding-right: 8px;
+                            spacing: 7px;
+
+                            VerticalLayout {
+                                vertical-stretch: 1;
+                                alignment: center;
+
+                                Text {
+                                    text: "\u{E8B7}";
+                                    font-family: "Segoe Fluent Icons";
+                                    font-size: 14px;
+                                    color: #9d9d9d;
+                                    width: 16px;
+                                    height: 16px;
+                                    horizontal-alignment: center;
+                                    vertical-alignment: center;
+                                }
+                            }
+
+                            Text {
+                                text: root.repo-name;
+                                font-size: 12px;
+                                font-weight: 600;
+                                color: #d8d8d8;
+                                overflow: elide;
+                                max-width: 200px;
+                                height: 30px;
+                                vertical-alignment: center;
+                            }
+
+                            VerticalLayout {
+                                height: 30px;
+                                vertical-stretch: 1;
+                                alignment: center;
+
+                                Rectangle {
+                                    height: 18px;
+                                    border-radius: 3px;
+                                    background: #2a2a2a;
+                                    visible: root.branch != "";
+
+                                    HorizontalLayout {
+                                        padding-left: 6px;
+                                        padding-right: 6px;
+
+                                        Text {
+                                            text: root.branch;
+                                            font-size: 9.5px;
+                                            color: #9d9d9d;
+                                            overflow: elide;
+                                            max-width: 100px;
+                                            height: 18px;
+                                            vertical-alignment: center;
+                                        }
+                                    }
+                                }
+                            }
+
+                            Rectangle {
+                                horizontal-stretch: 1;
+                            }
+
+                            Text {
+                                text: "Change";
+                                font-size: 9.5px;
+                                color: repo-area.has-hover && !root.busy ? #d8d8d8 : #8a8a8a;
+                                height: 30px;
+                                vertical-alignment: center;
+                            }
+
+                            VerticalLayout {
+                                vertical-stretch: 1;
+                                alignment: center;
+
+                                Text {
+                                    text: "\u{E76C}";
+                                    font-family: "Segoe Fluent Icons";
+                                    font-size: 9px;
+                                    color: #8a8a8a;
+                                    width: 10px;
+                                    height: 16px;
+                                    horizontal-alignment: center;
+                                    vertical-alignment: center;
+                                }
+                            }
+                        }
+                        }
+                    }
+
+                    Rectangle {
+                        width: 24px;
+                        height: 44px;
+                        background: #00000000;
+                    }
+
+                    HorizontalLayout {
+                        spacing: 0px;
+                        alignment: end;
+
+                        WindowControl {
+                            glyph: "\u{E921}";
+                            label: "Minimize";
+                            clicked => { root.minimized = true; }
+                        }
+
+                        WindowControl {
+                            glyph: root.maximized ? "\u{E923}" : "\u{E922}";
+                            label: root.maximized ? "Restore" : "Maximize";
+                            clicked => { root.maximized = !root.maximized; }
+                        }
+
+                        WindowControl {
+                            glyph: "\u{E8BB}";
+                            label: "Close";
+                            danger: true;
+                            clicked => { root.hide(); }
+                        }
+                    }
+                }
+            }
+        }
+
+        VerticalLayout {
+            padding-left: 16px;
+            padding-right: 16px;
+            padding-top: 14px;
+            padding-bottom: 12px;
+            spacing: 10px;
+
+            Rectangle {
+                height: root.composer-height;
+                vertical-stretch: 0;
+                border-radius: 6px;
+                background: #252526;
+                border-width: 1px;
+                border-color: #333333;
+
+                card-background := TouchArea {
+                    width: 100%;
+                    height: 100%;
+                    clicked => { focus-root.focus(); }
+                }
+
+                VerticalLayout {
+                    padding: 10px;
+                    spacing: 8px;
+                    alignment: start;
+
+                    Rectangle {
+                        height: 20px;
+
+                        HorizontalLayout {
+                            spacing: 8px;
+                            alignment: space-between;
+
+                            HorizontalLayout {
+                                spacing: 6px;
+                                alignment: start;
+
+                                Text {
+                                    text: "\u{E70F}";
+                                    font-family: "Segoe Fluent Icons";
+                                    font-size: 12px;
+                                    color: #8a8a8a;
+                                    width: 12px;
+                                    height: 20px;
+                                    horizontal-alignment: center;
+                                    vertical-alignment: center;
+                                }
+
+                                Text {
+                                    text: "COMMIT MESSAGE";
+                                    font-size: 10.5px;
+                                    font-weight: 600;
+                                    color: #9d9d9d;
+                                    letter-spacing: 0.6px;
+                                    vertical-alignment: center;
+                                }
+                            }
+
+                            HorizontalLayout {
+                                spacing: 8px;
+                                alignment: end;
+
+                                HorizontalLayout {
+                                    spacing: 4px;
+                                    alignment: start;
+
+                                    Text {
+                                        text: "\u{E8D2}";
+                                        font-family: "Segoe Fluent Icons";
+                                        font-size: 10px;
+                                        color: root.counter-over ? #f48771 : #8a8a8a;
+                                        width: 10px;
+                                        height: 20px;
+                                        horizontal-alignment: center;
+                                        vertical-alignment: center;
+                                    }
+
+                                    Text {
+                                        text: root.counter;
+                                        font-size: 10.5px;
+                                        color: root.counter-over ? #f48771 : #8a8a8a;
+                                        vertical-alignment: center;
+                                    }
+                                }
+
+                                VerticalLayout {
+                                    vertical-stretch: 1;
+                                    alignment: center;
+
+                                    Rectangle {
+                                        width: 1px;
+                                        height: 12px;
+                                        background: #3a3a3a;
+                                    }
+                                }
+
+                                HorizontalLayout {
+                                    spacing: 4px;
+                                    alignment: start;
+
+                                    Text {
+                                        text: "\u{E8FD}";
+                                        font-family: "Segoe Fluent Icons";
+                                        font-size: 10px;
+                                        color: #8a8a8a;
+                                        width: 10px;
+                                        height: 20px;
+                                        horizontal-alignment: center;
+                                        vertical-alignment: center;
+                                    }
+
+                                    Text {
+                                        text: root.detailed-mode ? "Detailed" : "50/72";
+                                        font-size: 9.5px;
+                                        color: #8a8a8a;
+                                        vertical-alignment: center;
+                                    }
+                                }
+
+                                IconButton {
+                                    width: 20px;
+                                    height: 20px;
+                                    glyph: "\u{E713}";
+                                    label: "Message style";
+                                    bordered: true;
+                                    enabled: !root.busy;
+                                    clicked => {
+                                        focus-root.focus();
+                                        root.model-menu-open = false;
+                                        root.style-menu-open = !root.style-menu-open;
+                                    }
+                                }
+                            }
+                        }
+
+                        header-touch := TouchArea {
+                            width: parent.width - 150px;
+                            height: 100%;
+                            clicked => { focus-root.focus(); }
+                        }
+                    }
+
+                    Rectangle {
+                        height: root.editor-height;
+                        background: #1e1e1e;
+                        border-radius: 4px;
+                        border-width: 1px;
+                        border-color: editor.has-focus ? #37e0c8 : #3c3c3c;
+
+                        editor := TextEdit {
+                            x: 8px;
+                            y: 6px;
+                            width: parent.width - 16px;
+                            height: parent.height - 12px;
+                            text <=> root.message;
+                            edited => { root.message-edited(); }
+                            placeholder-text: "Write a commit message, or generate one from the diff.";
+                            font-size: 12.5px;
+                            wrap: word-wrap;
+                            read-only: root.busy;
+                        }
+                    }
+
+                    if root.busy : Rectangle {
+                        height: 42px;
+                        background: #1f1f1f;
+                        border-radius: 4px;
+                        border-width: 1px;
+                        border-color: #333333;
+
+                        VerticalLayout {
+                            padding-left: 8px;
+                            padding-right: 8px;
+                            padding-top: 6px;
+                            padding-bottom: 6px;
+                            spacing: 5px;
+
+                            HorizontalLayout {
+                                alignment: space-between;
+
+                                HorizontalLayout {
+                                    spacing: 6px;
+                                    alignment: start;
+
+                                    Text {
+                                        text: "\u{E895}";
+                                        font-family: "Segoe Fluent Icons";
+                                        font-size: 12px;
+                                        color: #37e0c8;
+                                        width: 12px;
+                                        height: 12px;
+                                        horizontal-alignment: center;
+                                        vertical-alignment: center;
+                                    }
+
+                                    Text {
+                                        text: root.generating-stage;
+                                        font-size: 10px;
+                                        color: #d4d4d4;
+                                        vertical-alignment: center;
+                                    }
+
+                                    Text {
+                                        text: root.generating-elapsed;
+                                        font-size: 9.5px;
+                                        color: #8a8a8a;
+                                        vertical-alignment: center;
+                                    }
+                                }
+
+                                Text {
+                                    text: root.generating-percent;
+                                    font-size: 10px;
+                                    color: #8a8a8a;
+                                    visible: !root.generating-done;
+                                    vertical-alignment: center;
+                                }
+
+                                Text {
+                                    text: "\u{E73E}";
+                                    font-family: "Segoe Fluent Icons";
+                                    font-size: 14px;
+                                    color: #37e0c8;
+                                    width: 14px;
+                                    height: 20px;
+                                    horizontal-alignment: center;
+                                    vertical-alignment: center;
+                                    opacity: root.generating-done ? 1 : 0;
+                                    animate opacity { duration: 220ms; easing: ease-out; }
+                                }
+                            }
+
+                            Rectangle {
+                                height: 3px;
+                                background: #333333;
+                                border-radius: 1.5px;
+
+                                Rectangle {
+                                    x: 0px;
+                                    width: parent.width * root.generating-progress;
+                                    height: 3px;
+                                    background: #37e0c8;
+                                    border-radius: 1.5px;
+                                    animate width { duration: 450ms; easing: ease-out; }
+                                }
+                            }
+                        }
+                    }
+
+                    HorizontalLayout {
+                        spacing: 6px;
+
+                        PrimaryButton {
+                            horizontal-stretch: 7;
+                            label: root.busy ? "Generating..." : "Generate";
+                            icon: "\u{E945}";
+                            enabled: !root.busy;
+                            clicked => {
+                                focus-root.focus();
+                                root.generate();
+                            }
+                        }
+
+                        SecondaryButton {
+                            horizontal-stretch: 3;
+                            max-width: 210px;
+                            label: "Copy";
+                            icon: "\u{E8C8}";
+                            enabled: !root.busy;
+                            clicked => {
+                                focus-root.focus();
+                                root.copy-message();
+                            }
+                        }
+                    }
+                }
+            }
+
+            HorizontalLayout {
+                spacing: 4px;
+
+                Rectangle {
+                    horizontal-stretch: 1;
+                    vertical-stretch: 1;
+                    clip: true;
+
+                    scroll := ScrollView {
+                        width: 100%;
+                        height: 100%;
+                        vertical-scrollbar-policy: ScrollBarPolicy.always-off;
+                        horizontal-scrollbar-policy: ScrollBarPolicy.always-off;
+
+                        VerticalLayout {
+                            width: parent.width;
+                            spacing: 2px;
+
+                    Rectangle {
+                        height: 30px;
+
+                        HorizontalLayout {
+                            alignment: space-between;
+
+                            HorizontalLayout {
+                                spacing: 6px;
+                                alignment: start;
+
+                                Text {
+                                    text: "\u{E8A5}";
+                                    font-family: "Segoe Fluent Icons";
+                                    font-size: 12px;
+                                    color: #8a8a8a;
+                                    width: 12px;
+                                    height: 30px;
+                                    horizontal-alignment: center;
+                                    vertical-alignment: center;
+                                }
+
+                                Text {
+                                    text: root.changes-label;
+                                    font-size: 10.5px;
+                                    font-weight: 600;
+                                    color: #9d9d9d;
+                                    letter-spacing: 0.6px;
+                                    vertical-alignment: center;
+                                }
+                            }
+
+                            IconButton {
+                                width: 26px;
+                                height: 24px;
+                                glyph: "\u{E72C}";
+                                label: "Refresh changes";
+                                bordered: false;
+                                enabled: !root.busy;
+                                clicked => {
+                                    focus-root.focus();
+                                    root.refresh();
+                                }
+                            }
+                        }
+                    }
+
+                    if root.change-total == 0 : Rectangle {
+                        height: 48px;
+
+                        HorizontalLayout {
+                            padding-left: 8px;
+                            spacing: 8px;
+                            alignment: start;
+
+                            VerticalLayout {
+                                vertical-stretch: 1;
+                                alignment: center;
+
+                                Text {
+                                    text: "\u{E946}";
+                                    font-family: "Segoe Fluent Icons";
+                                    font-size: 13px;
+                                    color: #8a8a8a;
+                                    width: 16px;
+                                    height: 16px;
+                                    horizontal-alignment: center;
+                                    vertical-alignment: center;
+                                }
+                            }
+
+                            Text {
+                                text: "No changes in this repository.";
+                                font-size: 11px;
+                                color: #8a8a8a;
+                                vertical-alignment: center;
+                            }
+                        }
+                    }
+
+                    for change in root.changes : Rectangle {
+                        height: 28px;
+                        border-radius: 3px;
+                        background: change-row.has-hover ? #2a2d2e : #00000000;
+
+                        change-row := TouchArea {
+                            width: 100%;
+                            height: 100%;
+                            clicked => { focus-root.focus(); }
+                        }
+
+                        HorizontalLayout {
+                            padding-left: 8px;
+                            padding-right: 8px;
+                            spacing: 8px;
+
+                            VerticalLayout {
+                                vertical-stretch: 1;
+                                alignment: center;
+
+                                Text {
+                                    text: "\u{E8A5}";
+                                    font-family: "Segoe Fluent Icons";
+                                    font-size: 12px;
+                                    color: #8a8a8a;
+                                    width: 14px;
+                                    height: 16px;
+                                    horizontal-alignment: center;
+                                    vertical-alignment: center;
+                                }
+                            }
+
+                            Text {
+                                text: change.name;
+                                font-size: 12.5px;
+                                color: #d4d4d4;
+                                overflow: elide;
+                                horizontal-stretch: 1;
+                                vertical-alignment: center;
+                            }
+
+                            Text {
+                                text: change.status;
+                                font-size: 10px;
+                                font-weight: 700;
+                                color: status-color(change.status);
+                                width: 14px;
+                                height: 28px;
+                                horizontal-alignment: center;
+                                vertical-alignment: center;
+                            }
+                        }
+                    }
+
+                    Rectangle {
+                        height: 8px;
+                    }
+
+                    Rectangle {
+                        height: 30px;
+
+                        HorizontalLayout {
+                            spacing: 6px;
+                            alignment: start;
+
+                            Text {
+                                text: "\u{E81C}";
+                                font-family: "Segoe Fluent Icons";
+                                font-size: 12px;
+                                color: #8a8a8a;
+                                width: 12px;
+                                height: 30px;
+                                horizontal-alignment: center;
+                                vertical-alignment: center;
+                            }
+
+                            Text {
+                                text: root.commits-label;
+                                font-size: 10.5px;
+                                font-weight: 600;
+                                color: #9d9d9d;
+                                letter-spacing: 0.6px;
+                                vertical-alignment: center;
+                            }
+                        }
+                    }
+
+                    if root.commit-total == 0 : Rectangle {
+                        height: 48px;
+
+                        HorizontalLayout {
+                            padding-left: 8px;
+                            spacing: 8px;
+                            alignment: start;
+
+                            VerticalLayout {
+                                vertical-stretch: 1;
+                                alignment: center;
+
+                                Text {
+                                    text: "\u{E946}";
+                                    font-family: "Segoe Fluent Icons";
+                                    font-size: 13px;
+                                    color: #8a8a8a;
+                                    width: 16px;
+                                    height: 16px;
+                                    horizontal-alignment: center;
+                                    vertical-alignment: center;
+                                }
+                            }
+
+                            Text {
+                                text: "No commits yet.";
+                                font-size: 11px;
+                                color: #8a8a8a;
+                                vertical-alignment: center;
+                            }
+                        }
+                    }
+
+                    for commit in root.commits : Rectangle {
+                        height: 30px;
+                        border-radius: 3px;
+                        background: commit-row.has-hover ? #232323 : #00000000;
+
+                        commit-row := TouchArea {
+                            width: 100%;
+                            height: 100%;
+                            clicked => { focus-root.focus(); }
+                        }
+
+                        HorizontalLayout {
+                            padding-left: 8px;
+                            padding-right: 8px;
+                            spacing: 10px;
+
+                            Text {
+                                text: commit.subject;
+                                font-size: 12.5px;
+                                color: #d4d4d4;
+                                overflow: elide;
+                                horizontal-stretch: 1;
+                                vertical-alignment: center;
+                            }
+
+                            HorizontalLayout {
+                                spacing: 6px;
+                                alignment: end;
+
+                                Text {
+                                    text: commit.hash;
+                                    font-family: "Cascadia Mono";
+                                    font-size: 10px;
+                                    color: #8a8a8a;
+                                    vertical-alignment: center;
+                                }
+
+                                Text {
+                                    text: "·";
+                                    font-size: 10px;
+                                    color: #5a5a5a;
+                                    vertical-alignment: center;
+                                }
+
+                                Text {
+                                    text: commit.when;
+                                    font-size: 10px;
+                                    color: #8a8a8a;
+                                    vertical-alignment: center;
+                                }
+                            }
+                        }
+                    }
+
+                    Rectangle {
+                        height: 4px;
+                    }
+                }
+            }
+                }
+
+                ThinScrollBar {
+                    width: 10px;
+                    vertical-stretch: 1;
+                    value <=> scroll.content-y;
+                    maximum: scroll.content-height - scroll.visible-height;
+                    page-size: scroll.visible-height;
+                    content-size: scroll.content-height;
+                }
+            }
+        }
+
+        Rectangle {
+            height: 32px;
+            background: #181818;
+            border-width: 1px;
+            border-color: #2b2b2b;
+
+            HorizontalLayout {
+                padding-left: 16px;
+                padding-right: 16px;
+                spacing: 8px;
+
+                HorizontalLayout {
+                    horizontal-stretch: 1;
+                    spacing: 6px;
+                    alignment: start;
+
+                    VerticalLayout {
+                        vertical-stretch: 1;
+                        alignment: center;
+
+                        Text {
+                            text: "\u{E946}";
+                            font-family: "Segoe Fluent Icons";
+                            font-size: 12px;
+                            color: root.status-error ? #f48771 : #8a8a8a;
+                            width: 14px;
+                            height: 14px;
+                            horizontal-alignment: center;
+                            vertical-alignment: center;
+                        }
+                    }
+
+                    Text {
+                        text: root.status;
+                        font-size: 11px;
+                        color: root.status-error ? #f48771 : #9d9d9d;
+                        overflow: elide;
+                        horizontal-stretch: 1;
+                        vertical-alignment: center;
+                    }
+                }
+
+                Text {
+                    text: root.app-version;
+                    font-size: 9.5px;
+                    color: #6f6f6f;
+                    vertical-alignment: center;
+                }
+
+                HorizontalLayout {
+                    horizontal-stretch: 1;
+                    alignment: end;
+
+                    VerticalLayout {
+                        vertical-stretch: 1;
+                        alignment: center;
+
+                        Rectangle {
+                            height: 24px;
+                        min-width: 120px;
+                        max-width: 260px;
+                        border-radius: 4px;
+                        border-width: 1px;
+                        border-color: model-button.has-hover ? #454545 : #333333;
+                        background: model-button.has-hover ? #252525 : #202020;
+                        accessible-role: button;
+                        accessible-label: "Choose Ollama model";
+
+                        model-button := TouchArea {
+                            width: 100%;
+                            height: 100%;
+                            mouse-cursor: pointer;
+                            clicked => {
+                                focus-root.focus();
+                                root.style-menu-open = false;
+                                root.model-menu-open = !root.model-menu-open;
+                                if (root.model-menu-open) {
+                                    root.models-loading = true;
+                                    root.models-error = "";
+                                    root.refresh-models();
+                                }
+                            }
+                        }
+
+                        HorizontalLayout {
+                            padding-left: 8px;
+                            padding-right: 7px;
+                            spacing: 6px;
+
+                            VerticalLayout {
+                                height: 24px;
+                                alignment: center;
+
+                                Rectangle {
+                                    width: 6px;
+                                    height: 6px;
+                                    border-radius: 3px;
+                                    background: model-color(root.model-status);
+                                }
+                            }
+
+                            Text {
+                                text: root.model == "" ? "Choose model" : root.model;
+                                font-size: 10.5px;
+                                color: #b8b8b8;
+                                overflow: elide;
+                                horizontal-stretch: 1;
+                                height: 24px;
+                                vertical-alignment: center;
+                            }
+
+                            Text {
+                                text: root.model-menu-open ? "\u{E70E}" : "\u{E70D}";
+                                font-family: "Segoe Fluent Icons";
+                                font-size: 9px;
+                                color: #8a8a8a;
+                                width: 10px;
+                                height: 24px;
+                                horizontal-alignment: center;
+                                vertical-alignment: center;
+                            }
+                        }
+                    }
+                }
+            }
+            }
+        }
+        }
+
+        if root.style-menu-open : TouchArea {
+            width: 100%;
+            height: 100%;
+            clicked => { root.style-menu-open = false; }
+        }
+
+        if root.style-menu-open : Rectangle {
+            x: root.width - 270px;
+            y: 92px;
+            width: 246px;
+            height: 120px;
+            border-radius: 6px;
+            background: #252526;
+            border-width: 1px;
+            border-color: #3c3c3c;
+
+            VerticalLayout {
+                padding: 8px;
+                spacing: 4px;
+
+                Text {
+                    text: "MESSAGE STYLE";
+                    font-size: 9.5px;
+                    font-weight: 600;
+                    color: #8a8a8a;
+                    letter-spacing: 0.7px;
+                }
+
+                Rectangle {
+                    height: 40px;
+                    border-radius: 4px;
+                    background: !root.detailed-mode ? #123a36 : (standard.has-hover ? #2a2d2e : #00000000);
+
+                    standard := TouchArea {
+                        width: 100%;
+                        height: 100%;
+                        mouse-cursor: pointer;
+                        clicked => {
+                            root.detailed-mode = false;
+                            root.style-menu-open = false;
+                            root.commit-style-changed(false);
+                        }
+                    }
+
+                    HorizontalLayout {
+                        padding-left: 8px;
+                        padding-right: 8px;
+                        spacing: 8px;
+
+                        Text {
+                            text: "\u{E73E}";
+                            font-family: "Segoe Fluent Icons";
+                            font-size: 12px;
+                            color: !root.detailed-mode ? #37e0c8 : #00000000;
+                            width: 14px;
+                            height: 40px;
+                            horizontal-alignment: center;
+                            vertical-alignment: center;
+                        }
+
+                        VerticalLayout {
+                            spacing: 1px;
+
+                            Text {
+                                text: "50/72 rule";
+                                font-size: 11.5px;
+                                font-weight: 600;
+                                color: #f0f0f0;
+                            }
+
+                            Text {
+                                text: "50 char subject, 72 char body";
+                                font-size: 9.5px;
+                                color: #8a8a8a;
+                            }
+                        }
+                    }
+                }
+
+                Rectangle {
+                    height: 40px;
+                    border-radius: 4px;
+                    background: root.detailed-mode ? #123a36 : (detailed.has-hover ? #2a2d2e : #00000000);
+
+                    detailed := TouchArea {
+                        width: 100%;
+                        height: 100%;
+                        mouse-cursor: pointer;
+                        clicked => {
+                            root.detailed-mode = true;
+                            root.style-menu-open = false;
+                            root.commit-style-changed(true);
+                        }
+                    }
+
+                    HorizontalLayout {
+                        padding-left: 8px;
+                        padding-right: 8px;
+                        spacing: 8px;
+
+                        Text {
+                            text: "\u{E73E}";
+                            font-family: "Segoe Fluent Icons";
+                            font-size: 12px;
+                            color: root.detailed-mode ? #37e0c8 : #00000000;
+                            width: 14px;
+                            height: 40px;
+                            horizontal-alignment: center;
+                            vertical-alignment: center;
+                        }
+
+                        VerticalLayout {
+                            spacing: 1px;
+
+                            Text {
+                                text: "Detailed message";
+                                font-size: 11.5px;
+                                font-weight: 600;
+                                color: #f0f0f0;
+                            }
+
+                            Text {
+                                text: "No limit, richer body, emojis";
+                                font-size: 9.5px;
+                                color: #8a8a8a;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        if root.model-menu-open : TouchArea {
+            width: 100%;
+            height: 100%;
+            clicked => { root.model-menu-open = false; }
+        }
+
+        if root.model-menu-open : Rectangle {
+            x: root.width - 316px;
+            y: root.height - 252px;
+            width: 300px;
+            height: 208px;
+            border-radius: 6px;
+            background: #252526;
+            border-width: 1px;
+            border-color: #3c3c3c;
+
+            VerticalLayout {
+                padding: 8px;
+                spacing: 4px;
+
+                HorizontalLayout {
+                    alignment: space-between;
+
+                    Text {
+                        text: "LOCAL MODELS";
+                        font-size: 9.5px;
+                        font-weight: 600;
+                        color: #8a8a8a;
+                        letter-spacing: 0.7px;
+                        vertical-alignment: center;
+                    }
+
+                    IconButton {
+                        width: 20px;
+                        height: 20px;
+                        glyph: "\u{E72C}";
+                        label: "Refresh models";
+                        bordered: true;
+                        enabled: !root.models-loading;
+                        clicked => {
+                            root.models-loading = true;
+                            root.models-error = "";
+                            root.refresh-models();
+                        }
+                    }
+                }
+
+                if root.models-loading : Rectangle {
+                    height: 54px;
+
+                    HorizontalLayout {
+                        spacing: 7px;
+                        alignment: center;
+
+                        Text {
+                            text: "\u{E895}";
+                            font-family: "Segoe Fluent Icons";
+                            font-size: 13px;
+                            color: #37e0c8;
+                            width: 14px;
+                            height: 20px;
+                            horizontal-alignment: center;
+                            vertical-alignment: center;
+                        }
+
+                        Text {
+                            text: "Checking Ollama...";
+                            font-size: 10.5px;
+                            color: #b8b8b8;
+                            vertical-alignment: center;
+                        }
+                    }
+                }
+
+                if !root.models-loading && root.models-error != "" : Rectangle {
+                    height: 70px;
+
+                    VerticalLayout {
+                        spacing: 4px;
+
+                        Text {
+                            text: "Ollama is unavailable";
+                            font-size: 11px;
+                            font-weight: 600;
+                            color: #f48771;
+                        }
+
+                        Text {
+                            text: root.models-error;
+                            font-size: 9.5px;
+                            color: #a0a0a0;
+                            wrap: word-wrap;
+                        }
+                    }
+                }
+
+                if !root.models-loading && root.models-error == "" && root.model-count == 0 : Rectangle {
+                    height: 70px;
+
+                    VerticalLayout {
+                        spacing: 4px;
+
+                        Text {
+                            text: "No models installed";
+                            font-size: 11px;
+                            font-weight: 600;
+                            color: #e2c08d;
+                        }
+
+                        Text {
+                            text: "Run: ollama pull qwen2.5-coder:7b";
+                            font-size: 9.5px;
+                            color: #a0a0a0;
+                            wrap: word-wrap;
+                        }
+                    }
+                }
+
+                if !root.models-loading && root.models-error == "" && root.model-count > 0 : ScrollView {
+                    vertical-stretch: 1;
+                    vertical-scrollbar-policy: ScrollBarPolicy.as-needed;
+                    horizontal-scrollbar-policy: ScrollBarPolicy.always-off;
+
+                    VerticalLayout {
+                        width: parent.width;
+                        padding-right: 16px;
+                        spacing: 2px;
+
+                        for model in root.ollama-models : Rectangle {
+                            height: 30px;
+                            border-radius: 3px;
+                            background: model == root.model ? #123a36 : (model-row.has-hover ? #2a2d2e : #00000000);
+
+                            model-row := TouchArea {
+                                width: 100%;
+                                height: 100%;
+                                mouse-cursor: pointer;
+                                clicked => {
+                                    root.model = model;
+                                    root.model-status = "online";
+                                    root.model-menu-open = false;
+                                    root.choose-model(model);
+                                }
+                            }
+
+                            HorizontalLayout {
+                                padding-left: 8px;
+                                padding-right: 8px;
+                                spacing: 7px;
+
+                                Text {
+                                    text: "\u{E73E}";
+                                    font-family: "Segoe Fluent Icons";
+                                    font-size: 12px;
+                                    color: model == root.model ? #37e0c8 : #00000000;
+                                    width: 14px;
+                                    height: 30px;
+                                    horizontal-alignment: center;
+                                    vertical-alignment: center;
+                                }
+
+                                Text {
+                                    text: model;
+                                    font-size: 11px;
+                                    color: #d4d4d4;
+                                    overflow: elide;
+                                    horizontal-stretch: 1;
+                                    vertical-alignment: center;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+export component TrayIcon inherits SystemTrayIcon {
+    callback open-window();
+    callback exit-app();
+
+    icon: @image-url("../assets/tray-32.png");
+    tooltip: "CommitQuill";
+    visible: true;
+
+    clicked => { root.open-window(); }
+
+    Menu {
+        MenuItem {
+            title: "Open CommitQuill";
+            activated => { root.open-window(); }
+        }
+        MenuSeparator { }
+        MenuItem {
+            title: "Exit";
+            activated => { root.exit-app(); }
+        }
+    }
+}
+
+
+

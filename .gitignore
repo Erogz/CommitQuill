@@ -1,0 +1,8 @@
+target/
+AGENTS.md
+DESIGN.md
+PRODUCT.md
+.vscode/
+tools/
+build-setup.ps1
+dist/

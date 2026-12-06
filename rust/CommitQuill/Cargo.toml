@@ -1,0 +1,47 @@
+[package]
+name = "commitquill"
+version = "1.7.2"
+edition = "2024"
+
+[[bin]]
+name = "CommitQuill"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0.105"
+arboard = "3.7.0"
+dirs = "7.0.0"
+rfd = "0.18.0"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+slint = { version = "1.19.1", default-features = false, features = [
+    "std",
+    "backend-winit",
+    "renderer-software",
+    "compat-1-2",
+    "accessibility",
+    "system-tray",
+    "image-default-formats",
+] }
+ureq = { version = "3.6.0", default-features = false, features = ["json"] }
+windows-sys = { version = "0.101.0", features = ["Win32_UI_WindowsAndMessaging", "Win32_Foundation", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Shell", "Win32_System_Threading", "Win32_Graphics_Dwm"] }
+
+[build-dependencies]
+slint-build = "1.19.1"
+winres = "0.1"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+
+
+
+
+
+
+
+
