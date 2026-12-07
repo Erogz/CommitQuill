@@ -22,7 +22,7 @@ It is for developers who want a quick, clean Conventional Commits message withou
 - 🔒 **Local by design.** Model requests go to local servers on `127.0.0.1`. One HTTPS request checks GitHub Releases for updates; the Store build skips it.
 - ⌨️ **One shortcut.** `Ctrl+Alt+G` opens the panel anywhere.
 - 🪶 **Fits the workflow.** Works with a terminal, another editor, GitHub Desktop, or a folder that has no git repository yet.
-- 🎯 **Your choice of style.** A strict 50/72 message or a detailed, emoji-rich message.
+- 🎯 **Your choice of style.** A strict 50/72 message or a detailed message with optional emoji.
 
 ## 📥 Install
 
@@ -98,7 +98,7 @@ See [Build from source](#-build-from-source) for the full toolchain.
 - 🧩 The footer model button shows the active server next to the model.
 - 🔔 A footer badge appears when a newer GitHub release is available. The check can be turned off in settings.
 - 📏 50/72 and Detailed message styles.
-- 🌍 English and Turkish interface, plus a separate commit message language.
+- 🌍 Five languages for the interface and the commit message, set separately: English, Turkish, German, Spanish, and French.
 - ⚙️ General settings from the title bar gear or `Ctrl+,`.
 - 📋 One-click copy.
 
@@ -115,10 +115,12 @@ See [Build from source](#-build-from-source) for the full toolchain.
 
 - No character limit.
 - Type and scope are still validated.
-- The subject gets an emoji, and every body bullet gets its own relevant emoji. Repeated emojis are varied, and the same emoji is never used more than twice.
+- The subject gets an emoji, and every body bullet gets its own relevant emoji. Repeated emojis are varied, and the same emoji is never used more than twice. The `Emoji in detailed messages` switch turns all of it off.
 - Invalid model output is retried once with a correction request. A second failure is shown as an error.
 
 Types and scopes are normalized: uppercase is lowercased, spaces become hyphens, and common Turkish characters are transliterated. `feat(UI/Theme)` becomes `feat(ui/theme)`.
+
+A `docs` subject is retried when the diff also changes code, and a scope that only repeats the repository name is dropped before the message is shown.
 
 ## 🖼️ Screenshots
 

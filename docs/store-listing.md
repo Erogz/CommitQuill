@@ -8,7 +8,7 @@ Copy for Partner Center. Keep the wording in this file as the source of truth.
 - Category: Developer tools
 - Subcategory: Development
 - Price: Free
-- Languages: English, Turkish
+- Languages: English, Turkish, German, Spanish, French
 
 ## Short description
 
@@ -27,8 +27,8 @@ CommitQuill works with a repository, with staged changes only, or with a folder 
 - One global shortcut: Ctrl+Alt+G opens the panel from any app.
 - Local model servers: Ollama, LM Studio, Jan, KoboldCpp, and llama.cpp `llama-server`.
 - Auto-detect picks the running server that has your selected model.
-- 50/72 or detailed message style, with emoji in detailed mode.
-- Separate interface and commit message languages: English, Turkish, or match the repository history.
+- 50/72 or detailed message style, with optional emoji in detailed mode.
+- Separate interface and commit message languages: English, Turkish, German, Spanish, French, or match the repository history.
 - Changed file list, recent commit timeline, and live generation progress.
 - First commit support for folders without a repository.
 - Settings for language, model server, and the update check.
