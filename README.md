@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Erogz/CommitQuill/releases"><img src="https://img.shields.io/badge/version-1.9.1-0f766e?style=flat-square" alt="Version" /></a>
+  <a href="https://github.com/Erogz/CommitQuill/releases"><img src="https://img.shields.io/badge/version-1.10.0-0f766e?style=flat-square" alt="Version" /></a>
   <img src="https://img.shields.io/badge/Windows-11-0078d4?style=flat-square" alt="Windows 11" />
   <img src="https://img.shields.io/badge/Linux-x64-fcc624?style=flat-square&logo=linux&logoColor=black" alt="Linux" />
   <img src="https://img.shields.io/badge/Rust-1.100-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust" />
@@ -96,7 +96,7 @@ See [Build from source](#-build-from-source) for the full toolchain.
 - 📦 First-commit support for untracked files and folders that are not git repositories yet.
 - 🤖 Local model server picker with auto-detect, plus online, missing-model, empty, and offline states. Auto picks the server that has your selected model.
 - 🧩 The footer model button shows the active server next to the model.
-- 🔔 A footer badge appears when a newer GitHub release is available.
+- 🔔 A footer badge appears when a newer GitHub release is available. The check can be turned off in settings.
 - 📏 50/72 and Detailed message styles.
 - 🌍 English and Turkish interface, plus a separate commit message language.
 - ⚙️ General settings from the title bar gear or `Ctrl+,`.
@@ -186,6 +186,7 @@ cargo build --release
 | Refresh changes and history | Refresh button next to `Changes` |
 | Change the message style | Message style button next to Copy |
 | Change the app or commit language | Settings, or `Ctrl+,` |
+| Turn the update check on or off | Settings, `Check for updates` |
 | Choose a model | Model button in the footer, with the active server next to the model |
 | Generate a message | `Ctrl+Enter` or `Generate` |
 | Copy the message | `Copy` |
@@ -198,7 +199,7 @@ The app remembers the last project folder in its settings file.
 
 ## 🔧 Configuration
 
-Settings live in `%APPDATA%\CommitQuill\settings.json`:
+Settings live in `%APPDATA%\CommitQuill\settings.json` on Windows and `~/.local/share/CommitQuill/settings.json` on Linux:
 
 ```json
 {
@@ -207,7 +208,8 @@ Settings live in `%APPDATA%\CommitQuill\settings.json`:
   "Language": "auto",
   "CommitStyle": "50/72",
   "UiLanguage": "en",
-  "Provider": "auto"
+  "Provider": "auto",
+  "CheckUpdates": true
 }
 ```
 
@@ -215,6 +217,7 @@ Settings live in `%APPDATA%\CommitQuill\settings.json`:
 - `UiLanguage`: interface language. `en` or `tr`.
 - `CommitStyle`: `50/72` or `detailed`.
 - `Provider`: `auto`, `ollama`, `lmstudio`, `jan`, `koboldcpp`, or `llamacpp`.
+- `CheckUpdates`: `true` asks GitHub Releases for the latest version at startup. `false` skips the request.
 - `Model`: any model exposed by the selected local server.
 
 ## 🔒 Privacy

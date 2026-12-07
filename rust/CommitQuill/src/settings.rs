@@ -26,6 +26,8 @@ pub struct Settings {
     pub ui_language: String,
     #[serde(rename = "Provider")]
     pub provider: String,
+    #[serde(rename = "CheckUpdates")]
+    pub check_updates: bool,
 }
 
 impl Default for Settings {
@@ -37,6 +39,7 @@ impl Default for Settings {
             commit_style: CommitStyle::FiftySeventy,
             ui_language: "en".to_string(),
             provider: "auto".to_string(),
+            check_updates: true,
         }
     }
 }
@@ -91,6 +94,13 @@ mod tests {
         assert_eq!(settings.language, "auto");
         assert_eq!(settings.provider, "auto");
         assert_eq!(settings.commit_style, CommitStyle::FiftySeventy);
+        assert!(settings.check_updates);
+    }
+
+    #[test]
+    fn reads_the_update_preference() {
+        let settings: Settings = serde_json::from_str(r#"{"CheckUpdates":false}"#).expect("settings");
+        assert!(!settings.check_updates);
     }
 
     #[test]

@@ -35,6 +35,7 @@ fn main() -> anyhow::Result<()> {
     ui.set_ui_language(settings.borrow().ui_language.clone().into());
     ui.set_commit_language(settings.borrow().language.clone().into());
     ui.set_provider_setting(settings.borrow().provider.clone().into());
+    ui.set_check_updates(settings.borrow().check_updates);
     ui.set_app_version(concat!("v", env!("CARGO_PKG_VERSION")).into());
 
     // Ask for the system motion preference off the startup path. Nothing animates
@@ -481,6 +482,16 @@ fn main() -> anyhow::Result<()> {
         }
     });
 
+    ui.on_updates_changed({
+        let settings = settings.clone();
+
+        move |enabled| {
+            let mut settings = settings.borrow_mut();
+            settings.check_updates = enabled;
+            settings.save();
+        }
+    });
+
     ui.on_copy_ollama_command({
         let ui = ui.as_weak();
         let settings = settings.clone();
@@ -619,7 +630,7 @@ fn main() -> anyhow::Result<()> {
     ui.invoke_refresh_models();
     spawn_hotkey(ui.as_weak());
 
-    if !is_packaged() {
+    if settings.borrow().check_updates && !is_packaged() {
         let ui_weak = ui.as_weak();
         std::thread::spawn(move || {
             if let Some(update) = update::check(env!("CARGO_PKG_VERSION")) {

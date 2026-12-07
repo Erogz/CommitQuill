@@ -2,6 +2,18 @@
 
 All notable changes to CommitQuill are documented here. The project adheres to [Semantic Versioning 2.0.0](https://semver.org/).
 
+## [1.10.0] - 2026-12-07
+
+### Added
+
+- The settings screen is rebuilt as a row list: an icon, a title, a description, and a dropdown or switch on the right of each row.
+- A `Check for updates` switch. Turning it off removes the GitHub request at startup. The `CheckUpdates` setting is new and defaults to `true`.
+
+### Changed
+
+- Settings rows follow the Windows 11 settings pattern and the screen scrolls when the window is short.
+- A dropdown opens in place of its button, with the selected option occupying the button position and the rest extending below.
+
 ## [1.9.1] - 2026-12-07
 
 ### Added

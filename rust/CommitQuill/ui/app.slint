@@ -346,17 +346,116 @@ component GenStep inherits Rectangle {
     }
 }
 
-component ChoiceChip inherits Rectangle {
+component SettingGlyph inherits Rectangle {
+    in property <image> source;
+
+    width: 26px;
+    height: 26px;
+    background: #00000000;
+
+    Icon {
+        x: (parent.width - self.width) / 2;
+        y: (parent.height - self.height) / 2;
+        source: root.source;
+        size: 18px;
+        tint: #b8b8b8;
+    }
+}
+
+component Switch inherits Rectangle {
+    in-out property <bool> checked: false;
+    in property <bool> motion: true;
+    callback toggled(bool);
+
+    width: 40px;
+    height: 22px;
+    border-radius: 11px;
+    border-width: 1px;
+    border-color: checked ? #37e0c8 : #4a4a4a;
+    background: checked ? #37e0c8 : #2a2a2a;
+    accessible-role: switch;
+    accessible-checkable: true;
+    accessible-checked: checked;
+
+    TouchArea {
+        width: 100%;
+        height: 100%;
+        mouse-cursor: pointer;
+        clicked => {
+            root.checked = !root.checked;
+            root.toggled(root.checked);
+        }
+    }
+
+    Rectangle {
+        x: root.checked ? parent.width - 19px : 3px;
+        y: 3px;
+        width: 15px;
+        height: 15px;
+        border-radius: 8px;
+        background: root.checked ? #0b2b27 : #f5f5f5;
+        animate x { duration: root.motion ? 150ms : 0ms; easing: ease-out; }    }
+}
+
+component DropDown inherits Rectangle {
+    in property <string> value;
+    in property <bool> open: false;
+    callback pressed;
+
+    width: 150px;
+    height: 30px;
+    border-radius: 6px;
+    border-width: 1px;
+    border-color: open || area.has-hover ? #4a4a4a : #3c3c3c;
+    background: area.has-hover ? #303030 : #2a2a2a;
+    accessible-role: combobox;
+    accessible-label: root.value;
+    accessible-value: root.value;
+
+    area := TouchArea {
+        width: 100%;
+        height: 100%;
+        mouse-cursor: pointer;
+        clicked => { root.pressed(); }
+    }
+
+    HorizontalLayout {
+        padding-left: 10px;
+        padding-right: 9px;
+        spacing: 6px;
+
+        Text {
+            text: root.value;
+            font-size: 11.5px;
+            color: #e8e8e8;
+            overflow: elide;
+            horizontal-stretch: 1;
+            vertical-alignment: center;
+        }
+
+        VerticalLayout {
+            vertical-stretch: 1;
+            alignment: center;
+
+            Icon {
+                source: open
+                    ? @image-url("../assets/icons/chevron-up.svg")
+                    : @image-url("../assets/icons/chevron-down.svg");
+                size: 10px;
+                tint: #9d9d9d;
+            }
+        }
+    }
+}
+
+component MenuRow inherits Rectangle {
     in property <string> label;
     in property <bool> selected: false;
     callback clicked;
 
-    height: 30px;
-    min-width: 92px;
+    height: 28px;
     border-radius: 4px;
-    border-width: 1px;
-    border-color: selected ? #2b5a54 : #3c3c3c;
-    background: selected ? #123a36 : (area.has-hover ? #2a2d2e : #00000000);
+    background: selected ? #303030 : (area.has-hover ? #2a2d2e : #00000000);
     accessible-role: button;
     accessible-label: root.label;
 
@@ -367,15 +466,37 @@ component ChoiceChip inherits Rectangle {
         clicked => { root.clicked(); }
     }
 
-    Text {
-        text: root.label;
-        font-size: 11.5px;
-        font-weight: 600;
-        color: selected ? #37e0c8 : #d4d4d4;
-        width: 100%;
-        height: 100%;
-        horizontal-alignment: center;
-        vertical-alignment: center;
+    HorizontalLayout {
+        padding-left: 9px;
+        spacing: 8px;
+
+        VerticalLayout {
+            vertical-stretch: 1;
+            alignment: center;
+
+            Rectangle {
+                width: 3px;
+                height: 14px;
+                border-radius: 2px;
+                background: selected ? #37e0c8 : #00000000;
+            }
+        }
+
+        VerticalLayout {
+            vertical-stretch: 1;
+            alignment: center;
+
+            Text {
+                text: root.label;
+                font-size: 11.5px;
+                color: selected ? #f0f0f0 : #d4d4d4;
+                vertical-alignment: center;
+            }
+        }
+
+        Rectangle {
+            horizontal-stretch: 1;
+        }
     }
 }
 
@@ -399,6 +520,7 @@ export component AppWindow inherits Window {
 
     in-out property <bool> first-run: true;
     in-out property <bool> settings-open: false;
+    in-out property <string> settings-menu: "";
     in-out property <string> ui-language: "en";
     in-out property <string> commit-language: "auto";
     in-out property <string> repo-name: "No repository";
@@ -423,6 +545,7 @@ export component AppWindow inherits Window {
     in-out property <string> model-status: "unknown";
     in-out property <bool> ollama-help-dismissed: false;
     in-out property <string> provider-setting: "auto";
+    in-out property <bool> check-updates: true;
     in-out property <string> provider-id: "";
     in-out property <string> provider-label: "";
     property <[ProviderItem]> provider-list: [
@@ -459,6 +582,7 @@ export component AppWindow inherits Window {
     callback copy-ollama-command();
     callback open-provider-download(string);
     callback provider-changed(string);
+    callback updates-changed(bool);
     callback open-update();
     callback ui-language-changed(string);
     callback commit-language-changed(string);
@@ -520,6 +644,7 @@ export component AppWindow inherits Window {
             if (event.modifiers.control && event.text == Key.Comma) {
                 root.style-menu-open = false;
                 root.model-menu-open = false;
+                root.settings-menu = "";
                 root.settings-open = !root.settings-open;
                 return accept;
             }
@@ -528,7 +653,11 @@ export component AppWindow inherits Window {
                 return accept;
             }
             if (root.settings-open && event.text == Key.Escape) {
-                root.settings-open = false;
+                if (root.settings-menu != "") {
+                    root.settings-menu = "";
+                } else {
+                    root.settings-open = false;
+                }
                 return accept;
             }
             reject
@@ -599,6 +728,7 @@ export component AppWindow inherits Window {
                                 focus-root.focus();
                                 root.style-menu-open = false;
                                 root.model-menu-open = false;
+                                root.settings-menu = "";
                                 root.settings-open = !root.settings-open;
                             }
                         }
@@ -910,7 +1040,11 @@ export component AppWindow inherits Window {
                                     return accept;
                                 }
                                 if (root.settings-open && event.text == Key.Escape) {
-                                    root.settings-open = false;
+                                    if (root.settings-menu != "") {
+                                        root.settings-menu = "";
+                                    } else {
+                                        root.settings-open = false;
+                                    }
                                     return accept;
                                 }
                                 reject
@@ -2291,269 +2425,541 @@ export component AppWindow inherits Window {
                 height: 100%;
             }
 
-            VerticalLayout {
-                padding-left: 28px;
-                padding-right: 28px;
-                padding-top: 18px;
-                padding-bottom: 18px;
-                spacing: 16px;
+            ScrollView {
+                width: 100%;
+                height: 100%;
+                vertical-scrollbar-policy: ScrollBarPolicy.as-needed;
+                horizontal-scrollbar-policy: ScrollBarPolicy.always-off;
 
-                HorizontalLayout {
-                    height: 44px;
-                    spacing: 12px;
+                VerticalLayout {
+                    width: parent.width;
+                    padding-left: 28px;
+                    padding-right: 28px;
+                    padding-top: 18px;
+                    padding-bottom: 18px;
+                    spacing: 14px;
 
-                    VerticalLayout {
+                    HorizontalLayout {
+                        height: 44px;
+                        spacing: 12px;
+
+                        VerticalLayout {
+                            vertical-stretch: 1;
+                            alignment: center;
+
+                            IconButton {
+                                width: 30px;
+                                height: 30px;
+                                icon: @image-url("../assets/icons/arrow-left.svg");
+                                label: root.t("Back", "Geri");
+                                clicked => { root.settings-open = false; }
+                            }
+                        }
+
+                        VerticalLayout {
+                            vertical-stretch: 1;
+                            alignment: center;
+                            spacing: 1px;
+
+                            Text {
+                                text: root.t("Settings", "Ayarlar");
+                                font-size: 22px;
+                                font-weight: 600;
+                                color: #f5f5f5;
+                            }
+
+                            Text {
+                                text: root.t(
+                                    "Language, model server, and updates.",
+                                    "Dil, model sunucusu ve güncellemeler."
+                                );
+                                font-size: 11px;
+                                color: #9d9d9d;
+                            }
+                        }
+                    }
+
+                    Text {
+                        text: root.t("General", "Genel");
+                        height: 16px;
+                        font-size: 12px;
+                        font-weight: 600;
+                        color: #9d9d9d;
+                    }
+
+                    Rectangle {
+                        vertical-stretch: 0;
+                        border-radius: 8px;
+                        border-width: 1px;
+                        border-color: #333333;
+                        background: #252526;
+
+                        VerticalLayout {
+                            VerticalLayout {
+                                vertical-stretch: 0;
+                                height: 70px;
+                                padding-top: 14px;
+                                padding-bottom: 14px;
+                                padding-left: 16px;
+                                padding-right: 16px;
+
+                                HorizontalLayout {
+                                    spacing: 14px;
+
+                                    VerticalLayout {
+                                        vertical-stretch: 1;
+                                        alignment: center;
+
+                                        SettingGlyph {
+                                            source: @image-url("../assets/icons/type.svg");
+                                        }
+                                    }
+
+                                    VerticalLayout {
+                                        horizontal-stretch: 1;
+                                        vertical-stretch: 1;
+                                        alignment: center;
+                                        spacing: 2px;
+
+                                        Text {
+                                            text: root.t("App language", "Uygulama dili");
+                                            font-size: 13px;
+                                            font-weight: 600;
+                                            color: #e8e8e8;
+                                        }
+
+                                        Text {
+                                            text: root.t(
+                                                "Language of buttons and labels.",
+                                                "Butonların ve etiketlerin dili."
+                                            );
+                                            font-size: 10.5px;
+                                            color: #9d9d9d;
+                                            wrap: word-wrap;
+                                        }
+                                    }
+
+                                    VerticalLayout {
+                                        vertical-stretch: 1;
+                                        alignment: center;
+
+                                        DropDown {
+                                            width: 150px;
+                                            value: root.ui-language == "tr" ? "Türkçe" : "English";
+                                            open: root.settings-menu == "ui";
+                                            pressed => {
+                                                focus-root.focus();
+                                                root.settings-menu = root.settings-menu == "ui" ? "" : "ui";
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+
+                            Rectangle {
+                                height: 1px;
+                                background: #333333;
+                            }
+
+                            VerticalLayout {
+                                vertical-stretch: 0;
+                                height: 70px;
+                                padding-top: 14px;
+                                padding-bottom: 14px;
+                                padding-left: 16px;
+                                padding-right: 16px;
+
+                                HorizontalLayout {
+                                    spacing: 14px;
+
+                                    VerticalLayout {
+                                        vertical-stretch: 1;
+                                        alignment: center;
+
+                                        SettingGlyph {
+                                            source: @image-url("../assets/icons/pencil.svg");
+                                        }
+                                    }
+
+                                    VerticalLayout {
+                                        horizontal-stretch: 1;
+                                        vertical-stretch: 1;
+                                        alignment: center;
+                                        spacing: 2px;
+
+                                        Text {
+                                            text: root.t("Commit language", "Commit dili");
+                                            font-size: 13px;
+                                            font-weight: 600;
+                                            color: #e8e8e8;
+                                        }
+
+                                        Text {
+                                            text: root.t(
+                                                "Language of generated messages.",
+                                                "Üretilen mesajların dili."
+                                            );
+                                            font-size: 10.5px;
+                                            color: #9d9d9d;
+                                            wrap: word-wrap;
+                                        }
+                                    }
+
+                                    VerticalLayout {
+                                        vertical-stretch: 1;
+                                        alignment: center;
+
+                                        DropDown {
+                                            width: 150px;
+                                            value: root.commit-language == "auto"
+                                                ? root.t("Auto", "Otomatik")
+                                                : (root.commit-language == "tr"
+                                                    ? "Türkçe"
+                                                    : root.t("English", "İngilizce"));
+                                            open: root.settings-menu == "commit";
+                                            pressed => {
+                                                focus-root.focus();
+                                                root.settings-menu = root.settings-menu == "commit" ? "" : "commit";
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+
+                            Rectangle {
+                                height: 1px;
+                                background: #333333;
+                            }
+
+                            VerticalLayout {
+                                vertical-stretch: 0;
+                                height: 70px;
+                                padding-top: 14px;
+                                padding-bottom: 14px;
+                                padding-left: 16px;
+                                padding-right: 16px;
+                                spacing: 10px;
+
+                                HorizontalLayout {
+                                    spacing: 14px;
+
+                                    VerticalLayout {
+                                        vertical-stretch: 1;
+                                        alignment: center;
+
+                                        SettingGlyph {
+                                            source: @image-url("../assets/icons/square-stack.svg");
+                                        }
+                                    }
+
+                                    VerticalLayout {
+                                        horizontal-stretch: 1;
+                                        vertical-stretch: 1;
+                                        alignment: center;
+                                        spacing: 2px;
+
+                                        Text {
+                                            text: root.t("Model server", "Model sunucusu");
+                                            font-size: 13px;
+                                            font-weight: 600;
+                                            color: #e8e8e8;
+                                        }
+
+                                        Text {
+                                            text: root.t(
+                                                "Where CommitQuill sends the prompt.",
+                                                "CommitQuill istemi hangi sunucuya gönderir."
+                                            );
+                                            font-size: 10.5px;
+                                            color: #9d9d9d;
+                                            wrap: word-wrap;
+                                        }
+                                    }
+
+                                    VerticalLayout {
+                                        vertical-stretch: 1;
+                                        alignment: center;
+
+                                        DropDown {
+                                            width: 150px;
+                                            value: root.provider-setting == "auto"
+                                                ? root.t("Auto", "Otomatik")
+                                                : (root.provider-setting == "ollama"
+                                                    ? "Ollama"
+                                                    : (root.provider-setting == "lmstudio"
+                                                        ? "LM Studio"
+                                                        : (root.provider-setting == "jan"
+                                                            ? "Jan"
+                                                            : (root.provider-setting == "koboldcpp"
+                                                                ? "KoboldCpp"
+                                                                : "llama.cpp"))));
+                                            open: root.settings-menu == "model";
+                                            pressed => {
+                                                focus-root.focus();
+                                                root.settings-menu = root.settings-menu == "model" ? "" : "model";
+                                            }
+                                        }
+                                    }
+                                }
+
+                            }
+
+                            Rectangle {
+                                height: 1px;
+                                background: #333333;
+                            }
+
+                            VerticalLayout {
+                                vertical-stretch: 0;
+                                height: 70px;
+                                padding-top: 14px;
+                                padding-bottom: 14px;
+                                padding-left: 16px;
+                                padding-right: 16px;
+
+                                HorizontalLayout {
+                                    spacing: 14px;
+
+                                    VerticalLayout {
+                                        vertical-stretch: 1;
+                                        alignment: center;
+
+                                        SettingGlyph {
+                                            source: @image-url("../assets/icons/refresh-cw.svg");
+                                        }
+                                    }
+
+                                    VerticalLayout {
+                                        horizontal-stretch: 1;
+                                        vertical-stretch: 1;
+                                        alignment: center;
+                                        spacing: 2px;
+
+                                        Text {
+                                            text: root.t("Check for updates", "Güncellemeleri kontrol et");
+                                            font-size: 13px;
+                                            font-weight: 600;
+                                            color: #e8e8e8;
+                                        }
+
+                                        Text {
+                                            text: root.t(
+                                                "Ask GitHub Releases once at startup.",
+                                                "Açılışta GitHub Releases'e bir kez sorar."
+                                            );
+                                            font-size: 10.5px;
+                                            color: #9d9d9d;
+                                            wrap: word-wrap;
+                                        }
+                                    }
+
+                                    VerticalLayout {
+                                        vertical-stretch: 1;
+                                        alignment: center;
+
+                                        HorizontalLayout {
+                                            spacing: 8px;
+                                            alignment: end;
+
+                                            VerticalLayout {
+                                                vertical-stretch: 1;
+                                                alignment: center;
+
+                                                Text {
+                                                    text: root.check-updates
+                                                        ? root.t("On", "Açık")
+                                                        : root.t("Off", "Kapalı");
+                                                    font-size: 11px;
+                                                    color: #9d9d9d;
+                                                    vertical-alignment: center;
+                                                }
+                                            }
+
+                                            Switch {
+                                                checked <=> root.check-updates;
+                                                motion: root.motion;
+                                                accessible-label: root.t("Check for updates", "Güncellemeleri kontrol et");
+                                                toggled(value) => {
+                                                    focus-root.focus();
+                                                    root.updates-changed(value);
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    Text {
+                        text: root.t(
+                            "Settings are saved automatically.",
+                            "Ayarlar otomatik kaydedilir."
+                        );
+                        font-size: 10.5px;
+                        color: #8a8a8a;
+                    }
+
+                    Rectangle {
                         vertical-stretch: 1;
-                        alignment: center;
-
-                        IconButton {
-                            width: 30px;
-                            height: 30px;
-                            icon: @image-url("../assets/icons/arrow-left.svg");
-                            label: root.t("Back", "Geri");
-                            clicked => { root.settings-open = false; }
-                        }
                     }
 
-                    VerticalLayout {
-                        vertical-stretch: 1;
-                        alignment: center;
-                        spacing: 1px;
 
-                        Text {
-                            text: root.t("Settings", "Ayarlar");
-                            font-size: 24px;
-                            font-weight: 600;
-                            color: #f5f5f5;
-                        }
-
-                        Text {
-                            text: root.t("General preferences", "Genel tercihler");
-                            font-size: 11px;
-                            color: #8a8a8a;
-                        }
-                    }
-                }
-
-                Rectangle {
-                    height: 340px;
-                    border-radius: 7px;
-                    border-width: 1px;
-                    border-color: #333333;
-                    background: #252526;
-
-                    VerticalLayout {
-                        padding: 20px;
-                        spacing: 16px;
-
-                        VerticalLayout {
-                            spacing: 3px;
-
-                            Text {
-                                text: root.t("App language", "Uygulama dili");
-                                font-size: 13px;
-                                font-weight: 600;
-                                color: #e8e8e8;
-                            }
-
-                            Text {
-                                text: root.t(
-                                    "Changes the interface language.",
-                                    "Arayüz dilini değiştirir."
-                                );
-                                font-size: 10.5px;
-                                color: #8a8a8a;
-                            }
-
-                            HorizontalLayout {
-                                spacing: 8px;
-
-                                ChoiceChip {
-                                    label: "English";
-                                    selected: root.ui-language == "en";
-                                    clicked => {
-                                        focus-root.focus();
-                                        root.ui-language = "en";
-                                        root.ui-language-changed("en");
-                                    }
-                                }
-
-                                ChoiceChip {
-                                    label: "Türkçe";
-                                    selected: root.ui-language == "tr";
-                                    clicked => {
-                                        focus-root.focus();
-                                        root.ui-language = "tr";
-                                        root.ui-language-changed("tr");
-                                    }
-                                }
-                            }
-                        }
-
-                        Rectangle {
-                            height: 1px;
-                            background: #333333;
-                        }
-
-                        VerticalLayout {
-                            spacing: 3px;
-
-                            Text {
-                                text: root.t("Commit language", "Commit dili");
-                                font-size: 13px;
-                                font-weight: 600;
-                                color: #e8e8e8;
-                            }
-
-                            Text {
-                                text: root.t(
-                                    "Language used for generated commit messages.",
-                                    "Üretilen commit mesajlarının dili."
-                                );
-                                font-size: 10.5px;
-                                color: #8a8a8a;
-                            }
-
-                            HorizontalLayout {
-                                spacing: 8px;
-
-                                ChoiceChip {
-                                    label: root.t("Auto", "Otomatik");
-                                    selected: root.commit-language == "auto";
-                                    clicked => {
-                                        focus-root.focus();
-                                        root.commit-language = "auto";
-                                        root.commit-language-changed("auto");
-                                    }
-                                }
-
-                                ChoiceChip {
-                                    label: root.t("English", "İngilizce");
-                                    selected: root.commit-language == "en";
-                                    clicked => {
-                                        focus-root.focus();
-                                        root.commit-language = "en";
-                                        root.commit-language-changed("en");
-                                    }
-                                }
-
-                                ChoiceChip {
-                                    label: "Türkçe";
-                                    selected: root.commit-language == "tr";
-                                    clicked => {
-                                        focus-root.focus();
-                                        root.commit-language = "tr";
-                                        root.commit-language-changed("tr");
-                                    }
-                                }
-                            }
-                        }
-
-                        Rectangle {
-                            height: 1px;
-                            background: #333333;
-                        }
-
-                        VerticalLayout {
-                            spacing: 3px;
-
-                            Text {
-                                text: root.t("Model server", "Model sunucusu");
-                                font-size: 13px;
-                                font-weight: 600;
-                                color: #e8e8e8;
-                            }
-
-                            Text {
-                                text: root.t(
-                                    "Where CommitQuill sends the prompt.",
-                                    "CommitQuill istemi hangi sunucuya gönderir."
-                                );
-                                font-size: 10.5px;
-                                color: #8a8a8a;
-                            }
-
-                            HorizontalLayout {
-                                spacing: 8px;
-
-                                ChoiceChip {
-                                    label: root.t("Auto", "Otomatik");
-                                    selected: root.provider-setting == "auto";
-                                    clicked => {
-                                        focus-root.focus();
-                                        root.provider-setting = "auto";
-                                        root.provider-changed("auto");
-                                    }
-                                }
-
-                                ChoiceChip {
-                                    label: "Ollama";
-                                    selected: root.provider-setting == "ollama";
-                                    clicked => {
-                                        focus-root.focus();
-                                        root.provider-setting = "ollama";
-                                        root.provider-changed("ollama");
-                                    }
-                                }
-
-                                ChoiceChip {
-                                    label: "LM Studio";
-                                    selected: root.provider-setting == "lmstudio";
-                                    clicked => {
-                                        focus-root.focus();
-                                        root.provider-setting = "lmstudio";
-                                        root.provider-changed("lmstudio");
-                                    }
-                                }
-
-                                ChoiceChip {
-                                    label: "Jan";
-                                    selected: root.provider-setting == "jan";
-                                    clicked => {
-                                        focus-root.focus();
-                                        root.provider-setting = "jan";
-                                        root.provider-changed("jan");
-                                    }
-                                }
-
-                                ChoiceChip {
-                                    label: "KoboldCpp";
-                                    selected: root.provider-setting == "koboldcpp";
-                                    clicked => {
-                                        focus-root.focus();
-                                        root.provider-setting = "koboldcpp";
-                                        root.provider-changed("koboldcpp");
-                                    }
-                                }
-
-                                ChoiceChip {
-                                    label: "llama.cpp";
-                                    selected: root.provider-setting == "llamacpp";
-                                    clicked => {
-                                        focus-root.focus();
-                                        root.provider-setting = "llamacpp";
-                                        root.provider-changed("llamacpp");
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-
-                Text {
-                    text: root.t(
-                        "Settings are saved automatically.",
-                        "Ayarlar otomatik kaydedilir."
-                    );
-                    font-size: 10.5px;
-                    color: #8a8a8a;
-                }
-
-                Rectangle {
-                    vertical-stretch: 1;
                 }
             }
-        }
+
+            if root.settings-menu != "" : TouchArea {
+                width: 100%;
+                height: 100%;
+                clicked => { root.settings-menu = ""; }
+            }
+
+            if root.settings-menu != "" : Rectangle {
+                x: root.width - 44px - 150px;
+                y: root.settings-menu == "ui"
+                    ? 122px
+                    : (root.settings-menu == "commit" ? 193px : 264px);
+                width: 150px;
+                height: root.settings-menu == "ui"
+                    ? 64px
+                    : (root.settings-menu == "commit" ? 92px : 176px);
+                border-radius: 6px;
+                border-width: 1px;
+                border-color: #3c3c3c;
+                background: #252526;
+
+                VerticalLayout {
+                    padding: 4px;
+
+                    if root.settings-menu == "ui" : VerticalLayout {
+                        MenuRow {
+                            label: "English";
+                            selected: root.ui-language == "en";
+                            clicked => {
+                                focus-root.focus();
+                                root.ui-language = "en";
+                                root.ui-language-changed("en");
+                                root.settings-menu = "";
+                            }
+                        }
+
+                        MenuRow {
+                            label: "Türkçe";
+                            selected: root.ui-language == "tr";
+                            clicked => {
+                                focus-root.focus();
+                                root.ui-language = "tr";
+                                root.ui-language-changed("tr");
+                                root.settings-menu = "";
+                            }
+                        }
+                    }
+
+                    if root.settings-menu == "commit" : VerticalLayout {
+                        MenuRow {
+                            label: root.t("Auto", "Otomatik");
+                            selected: root.commit-language == "auto";
+                            clicked => {
+                                focus-root.focus();
+                                root.commit-language = "auto";
+                                root.commit-language-changed("auto");
+                                root.settings-menu = "";
+                            }
+                        }
+
+                        MenuRow {
+                            label: root.t("English", "İngilizce");
+                            selected: root.commit-language == "en";
+                            clicked => {
+                                focus-root.focus();
+                                root.commit-language = "en";
+                                root.commit-language-changed("en");
+                                root.settings-menu = "";
+                            }
+                        }
+
+                        MenuRow {
+                            label: "Türkçe";
+                            selected: root.commit-language == "tr";
+                            clicked => {
+                                focus-root.focus();
+                                root.commit-language = "tr";
+                                root.commit-language-changed("tr");
+                                root.settings-menu = "";
+                            }
+                        }
+                    }
+
+                    if root.settings-menu == "model" : VerticalLayout {
+                        MenuRow {
+                            label: root.t("Auto", "Otomatik");
+                            selected: root.provider-setting == "auto";
+                            clicked => {
+                                focus-root.focus();
+                                root.provider-setting = "auto";
+                                root.provider-changed("auto");
+                                root.settings-menu = "";
+                            }
+                        }
+
+                        MenuRow {
+                            label: "Ollama";
+                            selected: root.provider-setting == "ollama";
+                            clicked => {
+                                focus-root.focus();
+                                root.provider-setting = "ollama";
+                                root.provider-changed("ollama");
+                                root.settings-menu = "";
+                            }
+                        }
+
+                        MenuRow {
+                            label: "LM Studio";
+                            selected: root.provider-setting == "lmstudio";
+                            clicked => {
+                                focus-root.focus();
+                                root.provider-setting = "lmstudio";
+                                root.provider-changed("lmstudio");
+                                root.settings-menu = "";
+                            }
+                        }
+
+                        MenuRow {
+                            label: "Jan";
+                            selected: root.provider-setting == "jan";
+                            clicked => {
+                                focus-root.focus();
+                                root.provider-setting = "jan";
+                                root.provider-changed("jan");
+                                root.settings-menu = "";
+                            }
+                        }
+
+                        MenuRow {
+                            label: "KoboldCpp";
+                            selected: root.provider-setting == "koboldcpp";
+                            clicked => {
+                                focus-root.focus();
+                                root.provider-setting = "koboldcpp";
+                                root.provider-changed("koboldcpp");
+                                root.settings-menu = "";
+                            }
+                        }
+
+                        MenuRow {
+                            label: "llama.cpp";
+                            selected: root.provider-setting == "llamacpp";
+                            clicked => {
+                                focus-root.focus();
+                                root.provider-setting = "llamacpp";
+                                root.provider-changed("llamacpp");
+                                root.settings-menu = "";
+                            }
+                        }
+                    }
+                }
+            }        }
+
     }
 }
 
