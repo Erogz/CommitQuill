@@ -2,6 +2,29 @@
 
 All notable changes to CommitQuill are documented here. The project adheres to [Semantic Versioning 2.0.0](https://semver.org/).
 
+## [1.9.0] - 2026-12-07
+
+### Added
+
+- Linux x64 support: tray icon, global `Ctrl+Alt+G`, file picker, clipboard, and the same model providers. A `.deb` package is available for Debian and Ubuntu based systems.
+- The `Ctrl+Alt+G` shortcut is registered through the desktop portal on Wayland and through `RegisterHotKey` style X11 handling on Xorg. When the portal cannot grant the shortcut, the footer says so.
+- Automatic update check against GitHub Releases. A footer badge appears when a newer release exists and opens the release page. Store builds skip the check.
+- A monochrome icon set replaces the Segoe Fluent glyphs, so the interface looks the same on Windows and Linux.
+
+### Changed
+
+- The app makes one HTTPS request to GitHub at startup for the update check. It is skipped in the Store build.
+- Windows only dependencies are limited to the Windows target build.
+
+### Removed
+
+- macOS is no longer a target. Windows 11 x64 and Linux x64 are the supported platforms.
+
+### Fixed
+
+- Auto-detect prefers the server that has the selected model, so a second running server does not take over the selection.
+- The update check no longer panics on Linux when TLS support is selected.
+
 ## [1.8.0] - 2026-12-07
 
 ### Added
@@ -17,10 +40,6 @@ All notable changes to CommitQuill are documented here. The project adheres to [
 - The model menu and the setup screen are provider-neutral.
 - The footer model button shows the active server next to the model.
 - The model menu header names the active server.
-
-### Fixed
-
-- Auto-detect prefers the server that has the selected model, so a second running server does not take over the selection.
 
 ## [1.7.7] - 2026-12-07
 

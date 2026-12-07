@@ -3,8 +3,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Erogz/CommitQuill/releases"><img src="https://img.shields.io/badge/version-1.8.0-0f766e?style=flat-square" alt="Version" /></a>
+  <a href="https://github.com/Erogz/CommitQuill/releases"><img src="https://img.shields.io/badge/version-1.9.0-0f766e?style=flat-square" alt="Version" /></a>
   <img src="https://img.shields.io/badge/Windows-11-0078d4?style=flat-square" alt="Windows 11" />
+  <img src="https://img.shields.io/badge/Linux-x64-fcc624?style=flat-square&logo=linux&logoColor=black" alt="Linux" />
   <img src="https://img.shields.io/badge/Rust-1.100-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust" />
   <img src="https://img.shields.io/badge/Slint-1.19-2379f4?style=flat-square" alt="Slint" />
   <img src="https://img.shields.io/badge/inference-local-000000?style=flat-square" alt="Local inference" />
@@ -13,12 +14,12 @@
 
 ## 🪶 What is CommitQuill?
 
-**CommitQuill is a small Windows tray app that writes commit messages from your git diff with a local model server.**
+**CommitQuill is a small Windows 11 and Linux tray app that writes commit messages from your git diff with a local model server.**
 
 It is for developers who want a quick, clean Conventional Commits message without opening an editor, paying for a subscription, or sending code to a cloud service.
 
-- 🖥️ **Windows 11 native.** Rust and Slint. No WebView, no Electron, no background timers.
-- 🔒 **Local by design.** The only network calls go to local model servers on `127.0.0.1`.
+- 🖥️ **Native desktop.** Rust and Slint on Windows 11 and Linux. No WebView, no Electron, no background timers.
+- 🔒 **Local by design.** Model requests go to local servers on `127.0.0.1`. One HTTPS request checks GitHub Releases for updates; the Store build skips it.
 - ⌨️ **One shortcut.** `Ctrl+Alt+G` opens the panel anywhere.
 - 🪶 **Fits the workflow.** Works with a terminal, another editor, GitHub Desktop, or a folder that has no git repository yet.
 - 🎯 **Your choice of style.** A strict 50/72 message or a detailed, emoji-rich message.
@@ -46,6 +47,18 @@ The installer is not code-signed. Windows SmartScreen may ask you to confirm the
 
 The installed app lives in `%LOCALAPPDATA%\Programs\CommitQuill` by default. You can choose another folder in setup. Uninstall it from **Settings > Apps > Installed apps**.
 
+### Linux
+
+Download **`CommitQuill-<version>-amd64.deb`** from [Releases](https://github.com/Erogz/CommitQuill/releases) and install it:
+
+```sh
+sudo apt install ./CommitQuill-<version>-amd64.deb
+```
+
+Then start CommitQuill from the app grid and pick a project folder the same way.
+
+The `Ctrl+Alt+G` shortcut is registered through the desktop portal on Wayland, so the system asks for permission once. Start the app from the app menu, not from a terminal: a process started from a shell has no desktop identity, and the portal refuses the shortcut. The app shows a footer note when that happens. Ubuntu 25.10 and newer only ship a Wayland session, because Xorg was removed upstream.
+
 ## 🤝 Contributing
 
 Issues and focused pull requests are welcome. Please open an issue before a larger pull request so the scope is clear.
@@ -63,7 +76,7 @@ Before opening a pull request:
 - Run `.\build.cmd test` and make sure all tests pass.
 - Follow Conventional Commits for commit messages.
 - Do not add cloud services, telemetry, or a WebView.
-- Keep Windows 11 x64 as the target.
+- Keep Windows 11 x64 and Linux x64 as the targets. macOS is out of scope.
 
 See [Build from source](#-build-from-source) for the full toolchain.
 
@@ -83,6 +96,7 @@ See [Build from source](#-build-from-source) for the full toolchain.
 - 📦 First-commit support for untracked files and folders that are not git repositories yet.
 - 🤖 Local model server picker with auto-detect, plus online, missing-model, empty, and offline states. Auto picks the server that has your selected model.
 - 🧩 The footer model button shows the active server next to the model.
+- 🔔 A footer badge appears when a newer GitHub release is available.
 - 📏 50/72 and Detailed message styles.
 - 🌍 English and Turkish interface, plus a separate commit message language.
 - ⚙️ General settings from the title bar gear or `Ctrl+,`.
@@ -154,6 +168,15 @@ cd CommitQuill/rust/CommitQuill
 
 `build.cmd` adds `%USERPROFILE%\.cargo\bin` and loads `vcvars64.bat` before calling Cargo. The release executable is `target\release\CommitQuill.exe`.
 
+On Linux, install the toolchain and the desktop libraries first:
+
+```sh
+sudo apt install build-essential pkg-config libxkbcommon-dev libwayland-dev libssl-dev libfontconfig1-dev
+cargo build --release
+```
+
+`sh packaging/build-deb.sh` builds a `.deb` into `dist/`.
+
 ## 🎛️ Usage
 
 | Action | How |
@@ -196,7 +219,8 @@ Settings live in `%APPDATA%\CommitQuill\settings.json`:
 
 ## 🔒 Privacy
 
-- The only network calls go to local model servers on `127.0.0.1`: Ollama `11434`, LM Studio `1234`, Jan `1337`, KoboldCpp `5001`, llama.cpp `8080`.
+- The only model requests go to local servers on `127.0.0.1`: Ollama `11434`, LM Studio `1234`, Jan `1337`, KoboldCpp `5001`, llama.cpp `8080`.
+- At startup the app checks GitHub Releases once for a newer version. The request goes to `api.github.com` and sends no personal data. The Microsoft Store build skips this check.
 - Diffs are held in memory and discarded after generation. They are never logged or written to disk.
 - No analytics, crash reporting, or update checks.
 - No account, API key, or cloud fallback.
