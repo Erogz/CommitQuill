@@ -2,6 +2,27 @@
 
 All notable changes to CommitQuill are documented here. The project adheres to [Semantic Versioning 2.0.0](https://semver.org/).
 
+## [1.9.1] - 2026-12-07
+
+### Added
+
+- `Ctrl+O` opens the project folder picker.
+- A `Set up a local server` row in the model menu reopens the setup screen after it was dismissed.
+
+### Changed
+
+- Reduced motion follows the system setting. The progress bar, the settings slide, and the composer resize turn off when the system asks for less motion.
+- Generate is disabled when there are no changes, and Copy is disabled when the message is empty.
+- Closing the window hides it. The tray menu exits the app.
+- The footer no longer repeats the empty repository message.
+- The update badge reads `Update available: vX`.
+
+### Fixed
+
+- Interface text, runtime errors, and accessible names follow the selected interface language.
+- Validation and model errors are localized instead of staying English.
+- The progress bar no longer lags behind the stage text.
+
 ## [1.9.0] - 2026-12-07
 
 ### Added
