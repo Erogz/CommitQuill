@@ -2,6 +2,13 @@
 
 All notable changes to CommitQuill are documented here. The project adheres to [Semantic Versioning 2.0.0](https://semver.org/).
 
+## [1.7.6] - 2026-12-07
+
+### Fixed
+
+- Uninstall removes the whole install folder, including `Uninstall.exe`, when the uninstaller runs from inside that folder.
+- Uninstall cleanup runs on every close path, and it waits longer before giving up on a locked file.
+
 ## [1.7.5] - 2026-12-07
 
 ### Added
