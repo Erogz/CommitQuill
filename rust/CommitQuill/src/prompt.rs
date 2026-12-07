@@ -118,7 +118,7 @@ mod tests {
 
     fn snapshot(staged: bool, truncated: bool) -> DiffSnapshot {
         DiffSnapshot {
-            repo: PathBuf::from(r"C:\repos\demo"),
+            repo: PathBuf::from("repos").join("demo"),
             branch: "main".into(),
             staged,
             text: "+let x = 1;".into(),
