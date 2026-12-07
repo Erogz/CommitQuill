@@ -18,7 +18,7 @@ pub fn system_prompt(style: CommitStyle) -> String {
         CommitStyle::Detailed => {
             r#"- The first line has no character limit. Keep it clear and specific.
 - The subject must contain at least one relevant emoji.
-- Always add a detailed body with 2 to 5 short paragraphs or bullet points. Explain what changed, why, and the impact. Start each body bullet with a different relevant emoji.
+- Always add a detailed body with 2 to 5 short paragraphs or bullet points. Explain what changed, why, and the impact. Start each body bullet with a different relevant emoji. Never repeat the same emoji more than twice in the whole message, and never use the same emoji in consecutive bullets.
 - There is no character limit. Avoid repetition and file lists."#
         }
     };

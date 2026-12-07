@@ -29,6 +29,8 @@ fn main() -> anyhow::Result<()> {
         .and_then(|path| git::find_root(Path::new(path)));
 
     ui.set_model(settings.borrow().model.clone().into());
+    ui.set_ui_language(settings.borrow().ui_language.clone().into());
+    ui.set_commit_language(settings.borrow().language.clone().into());
     ui.set_app_version(concat!("v", env!("CARGO_PKG_VERSION")).into());
     let initial_style = settings.borrow().commit_style;
     ui.set_detailed_mode(initial_style == CommitStyle::Detailed);
@@ -39,8 +41,11 @@ fn main() -> anyhow::Result<()> {
     if let Some(root) = initial {
         *repo.borrow_mut() = Some(root.clone());
         let model = settings.borrow().model.clone();
+        ui.set_first_run(false);
         ui.set_repo_name(repo_name(&root).into());
         refresh(ui.as_weak(), root, model);
+    } else {
+        ui.set_status("Choose a project folder to start.".into());
     }
 
     ui.on_choose_repo({
@@ -74,6 +79,7 @@ fn main() -> anyhow::Result<()> {
                 settings.model.clone()
             };
 
+            ui.set_first_run(false);
             ui.set_repo_name(repo_name(&root).into());
             ui.set_branch("".into());
             ui.set_changes(ModelRc::new(VecModel::from(Vec::<ChangeItem>::new())));
@@ -119,6 +125,7 @@ fn main() -> anyhow::Result<()> {
             ui.set_generating_elapsed("0s".into());
             ui.set_generating_percent("0%".into());
             ui.set_generating_progress(0.12);
+            ui.set_generating_step(0);
             ui.set_generating_done(false);
             ui.set_busy(true);
             set_status(&ui, "Generating...", false);
@@ -159,11 +166,21 @@ fn main() -> anyhow::Result<()> {
                         let stage = stage.to_string();
                         let _ = slint::invoke_from_event_loop(move || {
                             if let Some(ui) = ui.upgrade() {
+                                let step = if value < 0.3 {
+                                    0
+                                } else if value < 0.5 {
+                                    1
+                                } else if value < 0.9 {
+                                    2
+                                } else {
+                                    3
+                                };
                                 ui.set_generating_stage(stage.into());
                                 ui.set_generating_progress(value);
                                 ui.set_generating_percent(
                                     format!("{}%", (value * 100.0).round() as i32).into(),
                                 );
+                                ui.set_generating_step(step);
                             }
                         });
                     },
@@ -183,6 +200,7 @@ fn main() -> anyhow::Result<()> {
                             ui.set_generating_done(true);
                             ui.set_generating_progress(1.0);
                             ui.set_generating_percent("100%".into());
+                            ui.set_generating_step(3);
                             ui.set_generating_elapsed("".into());
                             ui.set_generating_stage("Message ready".into());
                             set_status(&ui, "Ready", false);
@@ -281,6 +299,16 @@ fn main() -> anyhow::Result<()> {
         }
     });
 
+    ui.on_commit_language_changed({
+        let settings = settings.clone();
+
+        move |language| {
+            let mut settings = settings.borrow_mut();
+            settings.language = language.to_string();
+            settings.save();
+        }
+    });
+
     ui.on_refresh_models({
         let ui = ui.as_weak();
         let settings = settings.clone();
@@ -367,7 +395,11 @@ fn main() -> anyhow::Result<()> {
             };
 
             let Some(path) = repo.borrow().clone() else {
-                set_status(&ui, "Choose a repository first.", true);
+                if ui.get_first_run() {
+                    set_status(&ui, "Choose a project folder to start.", false);
+                } else {
+                    set_status(&ui, "Choose a repository first.", true);
+                }
                 return;
             };
 
@@ -378,6 +410,20 @@ fn main() -> anyhow::Result<()> {
     });
 
     let tray = TrayIcon::new()?;
+    tray.set_ui_language(settings.borrow().ui_language.clone().into());
+    ui.on_ui_language_changed({
+        let settings = settings.clone();
+        let tray = tray.as_weak();
+
+        move |language| {
+            let mut settings = settings.borrow_mut();
+            settings.ui_language = language.to_string();
+            settings.save();
+            if let Some(tray) = tray.upgrade() {
+                tray.set_ui_language(language.clone());
+            }
+        }
+    });
     tray.on_open_window({
         let ui = ui.as_weak();
         move || {
@@ -391,8 +437,15 @@ fn main() -> anyhow::Result<()> {
         let _ = slint::quit_event_loop();
     });
 
+    let center = ui.get_first_run() || std::env::args().any(|arg| arg == "--center");
     ui.show()?;
-    slint::Timer::single_shot(std::time::Duration::from_millis(150), configure_window);
+    slint::Timer::single_shot(std::time::Duration::from_millis(220), move || {
+        configure_window();
+        if center {
+            center_window();
+        }
+        focus_window();
+    });
     ui.invoke_refresh_models();
     spawn_hotkey(ui.as_weak());
     slint::run_event_loop()?;
@@ -779,4 +832,75 @@ fn configure_window() {
 
 #[cfg(not(windows))]
 fn configure_window() {}
+
+#[cfg(windows)]
+fn center_window() {
+    use windows_sys::Win32::Foundation::RECT;
+    use windows_sys::Win32::UI::WindowsAndMessaging::{
+        GetSystemMetrics, GetWindowRect, HWND_TOP, SM_CXSCREEN, SM_CYSCREEN, SWP_NOSIZE, SetWindowPos,
+    };
+
+    let hwnd = app_window();
+    if hwnd.is_null() {
+        return;
+    }
+
+    unsafe {
+        let mut rect: RECT = std::mem::zeroed();
+        if GetWindowRect(hwnd, &mut rect) == 0 {
+            return;
+        }
+
+        let width = rect.right - rect.left;
+        let height = rect.bottom - rect.top;
+        if width <= 0 || height <= 0 {
+            return;
+        }
+
+        let x = (GetSystemMetrics(SM_CXSCREEN) - width) / 2;
+        let y = (GetSystemMetrics(SM_CYSCREEN) - height) / 2;
+        SetWindowPos(hwnd, HWND_TOP, x.max(0), y.max(0), 0, 0, SWP_NOSIZE);
+    }
+}
+
+#[cfg(not(windows))]
+fn center_window() {}
+
+#[cfg(windows)]
+fn focus_window() {
+    use windows_sys::Win32::System::Threading::{AttachThreadInput, GetCurrentThreadId};
+    use windows_sys::Win32::UI::Input::KeyboardAndMouse::SetFocus;
+    use windows_sys::Win32::UI::WindowsAndMessaging::{
+        BringWindowToTop, GetForegroundWindow, GetWindowThreadProcessId, SetForegroundWindow,
+    };
+
+    let hwnd = app_window();
+    if hwnd.is_null() {
+        return;
+    }
+
+    unsafe {
+        let foreground = GetForegroundWindow();
+        let foreground_thread = if foreground.is_null() {
+            0
+        } else {
+            GetWindowThreadProcessId(foreground, std::ptr::null_mut())
+        };
+        let current_thread = GetCurrentThreadId();
+        let attached = foreground_thread != 0 && foreground_thread != current_thread;
+
+        if attached {
+            AttachThreadInput(foreground_thread, current_thread, 1);
+        }
+        BringWindowToTop(hwnd);
+        SetForegroundWindow(hwnd);
+        SetFocus(hwnd);
+        if attached {
+            AttachThreadInput(foreground_thread, current_thread, 0);
+        }
+    }
+}
+
+#[cfg(not(windows))]
+fn focus_window() {}
 

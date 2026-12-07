@@ -2,6 +2,42 @@
 
 All notable changes to CommitQuill are documented here. The project adheres to [Semantic Versioning 2.0.0](https://semver.org/).
 
+## [1.7.5] - 2026-12-07
+
+### Added
+
+- First-run onboarding with a single-page, three-step guide and a large project folder action.
+- Install folder can be edited or browsed in the setup installer.
+- Generate panel uses the setup progress style with a 6 px bar, percentage, and four-step checklist.
+- Recent commits use a vertical timeline with connected nodes.
+- General settings screen with app language and commit language, opened from the title bar gear or `Ctrl+,`.
+- English and Turkish interface labels.
+- README pipeline, performance, and feature overview diagrams generated with Python.
+
+### Changed
+
+- README diagrams use transparent PNG backgrounds.
+- Recent commits timeline is continuous, with lines touching each node.
+- The title bar settings gear has a visible border.
+- Composer actions use a 50/30/20 layout: Generate, Copy, Message style.
+- Message style moved from the commit header to the new bottom action.
+- The project selector leaves a gap before the window controls and gains a settings gear on its left.
+- Detailed messages vary body emojis and never repeat the same emoji more than twice.
+- Setup shows an invalid install path inline instead of switching to the error screen.
+- Setup progress starts at 0% and visibly fills to 100% before the success screen.
+- Open from setup brings the app to the front and centers it once.
+- Setup topbar and install location icons are vertically centered with their text.
+- Browse button is sized to match the install path field.
+- Result screens place the status icon beside the heading instead of above it.
+- README version badge uses a darker teal for readable text.
+
+### Fixed
+
+- Progress fill is anchored to the left edge.
+- Uninstall removes the full install folder, including Uninstall.exe and custom install locations.
+- Uninstall cleanup waits for the uninstaller process to exit and retries locked files.
+- Performance diagram footer text is fully visible.
+
 ## [1.7.4] - 2026-12-07
 
 ### Added

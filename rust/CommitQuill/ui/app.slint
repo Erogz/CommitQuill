@@ -224,6 +224,131 @@ component ThinScrollBar inherits Rectangle {
     }
 }
 
+component OnboardStep inherits Rectangle {
+    in property <string> number;
+    in property <string> title;
+    in property <string> detail;
+
+    height: 40px;
+
+    HorizontalLayout {
+        spacing: 12px;
+        alignment: start;
+
+        VerticalLayout {
+            vertical-stretch: 1;
+            alignment: center;
+
+            Rectangle {
+                width: 26px;
+                height: 26px;
+                border-radius: 13px;
+                background: #123a36;
+                border-width: 1px;
+                border-color: #2b5a54;
+
+                Text {
+                    text: root.number;
+                    font-size: 11.5px;
+                    font-weight: 600;
+                    color: #37e0c8;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+            }
+        }
+
+        VerticalLayout {
+            vertical-stretch: 1;
+            alignment: center;
+            spacing: 1px;
+
+            Text {
+                text: root.title;
+                font-size: 12.5px;
+                font-weight: 600;
+                color: #e8e8e8;
+            }
+
+            Text {
+                text: root.detail;
+                font-size: 10.5px;
+                color: #8a8a8a;
+                overflow: elide;
+            }
+        }
+    }
+}
+
+component GenStep inherits Rectangle {
+    in property <string> label;
+    // 0 = pending, 1 = active, 2 = done
+    in property <int> state: 0;
+
+    height: 18px;
+
+    HorizontalLayout {
+        spacing: 7px;
+        alignment: start;
+
+        VerticalLayout {
+            vertical-stretch: 1;
+            alignment: center;
+
+            Text {
+                text: root.state == 2 ? "\u{E73E}" : (root.state == 1 ? "\u{E895}" : "\u{E738}");
+                font-family: "Segoe Fluent Icons";
+                font-size: 9px;
+                color: root.state == 2 ? #73c991 : (root.state == 1 ? #37e0c8 : #5f5f5f);
+                width: 12px;
+                height: 12px;
+                horizontal-alignment: center;
+                vertical-alignment: center;
+            }
+        }
+
+        Text {
+            text: root.label;
+            font-size: 9.5px;
+            color: root.state == 2 ? #a0a0a0 : (root.state == 1 ? #f0f0f0 : #6f6f6f);
+            vertical-alignment: center;
+        }
+    }
+}
+
+component ChoiceChip inherits Rectangle {
+    in property <string> label;
+    in property <bool> selected: false;
+    callback clicked;
+
+    height: 30px;
+    min-width: 92px;
+    border-radius: 4px;
+    border-width: 1px;
+    border-color: selected ? #2b5a54 : #3c3c3c;
+    background: selected ? #123a36 : (area.has-hover ? #2a2d2e : #00000000);
+    accessible-role: button;
+    accessible-label: root.label;
+
+    area := TouchArea {
+        width: 100%;
+        height: 100%;
+        mouse-cursor: pointer;
+        clicked => { root.clicked(); }
+    }
+
+    Text {
+        text: root.label;
+        font-size: 11.5px;
+        font-weight: 600;
+        color: selected ? #37e0c8 : #d4d4d4;
+        width: 100%;
+        height: 100%;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+}
+
 export component AppWindow inherits Window {
     title: "CommitQuill";
     preferred-width: 760px;
@@ -236,6 +361,10 @@ export component AppWindow inherits Window {
     default-font-family: "Segoe UI Variable Text";
     default-font-size: 13px;
 
+    in-out property <bool> first-run: true;
+    in-out property <bool> settings-open: false;
+    in-out property <string> ui-language: "en";
+    in-out property <string> commit-language: "auto";
     in-out property <string> repo-name: "No repository";
     in-out property <string> branch: "";
     in-out property <string> model: "";
@@ -258,9 +387,10 @@ export component AppWindow inherits Window {
     in-out property <string> generating-elapsed: "0s";
     in-out property <string> generating-percent: "0%";
     in-out property <float> generating-progress: 0.0;
+    in-out property <int> generating-step: 0;
     in-out property <bool> generating-done: false;
     property <length> editor-height: max(78px, measure.preferred-height + 36px);
-    property <length> composer-height: 88px + editor-height + (root.busy ? 50px : 0px);
+    property <length> composer-height: 88px + editor-height + (root.busy ? 146px : 0px);
     in-out property <int> change-total: 0;
     in-out property <int> commit-total: 0;
     in-out property <string> changes-label: "CHANGES · 0";
@@ -276,6 +406,86 @@ export component AppWindow inherits Window {
     callback commit-style-changed(bool);
     callback refresh-models();
     callback choose-model(string);
+    callback ui-language-changed(string);
+    callback commit-language-changed(string);
+
+    function t(en: string, tr: string) -> string {
+        return root.ui-language == "tr" ? tr : en;
+    }
+
+    function stage-label(stage: string) -> string {
+        if root.ui-language != "tr" {
+            return stage;
+        }
+        if stage == "Reading changes" {
+            return "Değişiklikler okunuyor";
+        }
+        if stage == "Preparing prompt" {
+            return "İstem hazırlanıyor";
+        }
+        if stage == "Contacting local model" {
+            return "Yerel modele bağlanılıyor";
+        }
+        if stage == "Validating message" {
+            return "Mesaj doğrulanıyor";
+        }
+        if stage == "Retrying message" {
+            return "Mesaj yeniden deneniyor";
+        }
+        if stage == "Message ready" {
+            return "Mesaj hazır";
+        }
+        return stage;
+    }
+
+    function status-label(status: string) -> string {
+        if root.ui-language != "tr" {
+            return status;
+        }
+        if status == "Ready" {
+            return "Hazır";
+        }
+        if status == "Generating..." {
+            return "Üretiliyor...";
+        }
+        if status == "Choose a project folder to start." {
+            return "Başlamak için proje klasörü seç.";
+        }
+        if status == "Choose a repository first." {
+            return "Önce bir depo seç.";
+        }
+        if status == "That folder is not inside a git repository." {
+            return "Bu klasör bir git deposunun içinde değil.";
+        }
+        if status == "Loading..." {
+            return "Yükleniyor...";
+        }
+        if status == "Refreshing..." {
+            return "Yenileniyor...";
+        }
+        if status == "Nothing to copy." {
+            return "Kopyalanacak bir şey yok.";
+        }
+        if status == "Copied to clipboard." {
+            return "Panoya kopyalandı.";
+        }
+        if status == "Could not access the clipboard." {
+            return "Panoya erişilemedi.";
+        }
+        if status == "Ctrl+Alt+G is already used by another app." {
+            return "Ctrl+Alt+G başka bir uygulama tarafından kullanılıyor.";
+        }
+        if status == "No files in this folder." {
+            return "Bu klasörde dosya yok.";
+        }
+        if status == "No changes in this repository." {
+            return "Bu depoda değişiklik yok.";
+        }
+        if status == "No tracked changes to generate from." {
+            return "Üretilecek izlenen değişiklik yok.";
+        }
+        return status;
+    }
 
     function model-color(status: string) -> color {
         if status == "online" {
@@ -321,6 +531,24 @@ export component AppWindow inherits Window {
         width: 100%;
         height: 100%;
         focus-on-click: true;
+
+        key-pressed(event) => {
+            if (event.modifiers.control && event.text == Key.Return && !root.busy) {
+                root.generate();
+                return accept;
+            }
+            if (event.modifiers.control && event.text == Key.Comma) {
+                root.style-menu-open = false;
+                root.model-menu-open = false;
+                root.settings-open = !root.settings-open;
+                return accept;
+            }
+            if (root.settings-open && event.text == Key.Escape) {
+                root.settings-open = false;
+                return accept;
+            }
+            reject
+        }
 
         VerticalLayout {
             Rectangle {
@@ -374,6 +602,25 @@ export component AppWindow inherits Window {
                     }
 
                     VerticalLayout {
+                        vertical-stretch: 1;
+                        alignment: center;
+
+                        IconButton {
+                            width: 30px;
+                            height: 30px;
+                            glyph: "\u{E713}";
+                            label: root.t("Settings", "Ayarlar");
+                            bordered: true;
+                            clicked => {
+                                focus-root.focus();
+                                root.style-menu-open = false;
+                                root.model-menu-open = false;
+                                root.settings-open = !root.settings-open;
+                            }
+                        }
+                    }
+
+                    VerticalLayout {
                         horizontal-stretch: 1;
                         vertical-stretch: 1;
                         alignment: center;
@@ -420,7 +667,9 @@ export component AppWindow inherits Window {
                             }
 
                             Text {
-                                text: root.repo-name;
+                                text: root.repo-name == "No repository"
+                                    ? root.t("No repository", "Depo seçilmedi")
+                                    : root.repo-name;
                                 font-size: 12px;
                                 font-weight: 600;
                                 color: #d8d8d8;
@@ -463,7 +712,7 @@ export component AppWindow inherits Window {
                             }
 
                             Text {
-                                text: "Change";
+                                text: root.t("Change", "Değiştir");
                                 font-size: 9.5px;
                                 color: repo-area.has-hover && !root.busy ? #d8d8d8 : #8a8a8a;
                                 height: 30px;
@@ -490,7 +739,7 @@ export component AppWindow inherits Window {
                     }
 
                     Rectangle {
-                        width: 24px;
+                        width: 42px;
                         height: 44px;
                         background: #00000000;
                     }
@@ -522,7 +771,7 @@ export component AppWindow inherits Window {
             }
         }
 
-        VerticalLayout {
+        if !root.first-run : VerticalLayout {
             padding-left: 16px;
             padding-right: 16px;
             padding-top: 14px;
@@ -571,7 +820,7 @@ export component AppWindow inherits Window {
                                 }
 
                                 Text {
-                                    text: "COMMIT MESSAGE";
+                                    text: root.t("COMMIT MESSAGE", "COMMIT MESAJI");
                                     font-size: 10.5px;
                                     font-weight: 600;
                                     color: #9d9d9d;
@@ -634,24 +883,12 @@ export component AppWindow inherits Window {
                                     }
 
                                     Text {
-                                        text: root.detailed-mode ? "Detailed" : "50/72";
+                                        text: root.detailed-mode
+                                            ? root.t("Detailed", "Detaylı")
+                                            : "50/72";
                                         font-size: 9.5px;
                                         color: #8a8a8a;
                                         vertical-alignment: center;
-                                    }
-                                }
-
-                                IconButton {
-                                    width: 20px;
-                                    height: 20px;
-                                    glyph: "\u{E713}";
-                                    label: "Message style";
-                                    bordered: true;
-                                    enabled: !root.busy;
-                                    clicked => {
-                                        focus-root.focus();
-                                        root.model-menu-open = false;
-                                        root.style-menu-open = !root.style-menu-open;
                                     }
                                 }
                             }
@@ -678,7 +915,26 @@ export component AppWindow inherits Window {
                             height: parent.height - 12px;
                             text <=> root.message;
                             edited => { root.message-edited(); }
-                            placeholder-text: "Write a commit message, or generate one from the diff.";
+                            key-pressed(event) => {
+                                if (event.modifiers.control && event.text == Key.Return) {
+                                    root.generate();
+                                    return accept;
+                                }
+                                if (event.modifiers.control && event.text == Key.Comma) {
+                                    root.settings-open = !root.settings-open;
+                                    return accept;
+                                }
+                                if (root.settings-open && event.text == Key.Escape) {
+                                    root.settings-open = false;
+                                    return accept;
+                                }
+                                reject
+                            }
+                            init => { self.focus(); }
+                            placeholder-text: root.t(
+                                "Write a commit message, or generate one from the diff.",
+                                "Bir commit mesajı yaz veya diff'ten üret."
+                            );
                             font-size: 12.5px;
                             wrap: word-wrap;
                             read-only: root.busy;
@@ -686,7 +942,7 @@ export component AppWindow inherits Window {
                     }
 
                     if root.busy : Rectangle {
-                        height: 42px;
+                        height: 138px;
                         background: #1f1f1f;
                         border-radius: 4px;
                         border-width: 1px;
@@ -706,19 +962,24 @@ export component AppWindow inherits Window {
                                     spacing: 6px;
                                     alignment: start;
 
-                                    Text {
-                                        text: "\u{E895}";
-                                        font-family: "Segoe Fluent Icons";
-                                        font-size: 12px;
-                                        color: #37e0c8;
-                                        width: 12px;
-                                        height: 12px;
-                                        horizontal-alignment: center;
-                                        vertical-alignment: center;
+                                    VerticalLayout {
+                                        vertical-stretch: 1;
+                                        alignment: center;
+
+                                        Text {
+                                            text: "\u{E895}";
+                                            font-family: "Segoe Fluent Icons";
+                                            font-size: 12px;
+                                            color: #37e0c8;
+                                            width: 12px;
+                                            height: 12px;
+                                            horizontal-alignment: center;
+                                            vertical-alignment: center;
+                                        }
                                     }
 
                                     Text {
-                                        text: root.generating-stage;
+                                        text: root.stage-label(root.generating-stage);
                                         font-size: 10px;
                                         color: #d4d4d4;
                                         vertical-alignment: center;
@@ -755,18 +1016,38 @@ export component AppWindow inherits Window {
                             }
 
                             Rectangle {
-                                height: 3px;
+                                height: 6px;
                                 background: #333333;
-                                border-radius: 1.5px;
+                                border-radius: 3px;
 
                                 Rectangle {
                                     x: 0px;
                                     width: parent.width * root.generating-progress;
-                                    height: 3px;
+                                    height: 6px;
                                     background: #37e0c8;
-                                    border-radius: 1.5px;
-                                    animate width { duration: 450ms; easing: ease-out; }
+                                    border-radius: 3px;
+                                    animate width { duration: 650ms; easing: ease-out; }
                                 }
+                            }
+
+                            GenStep {
+                                label: root.t("Reading changes", "Değişiklikler okunuyor");
+                                state: root.generating-step > 0 ? 2 : (root.generating-step == 0 ? 1 : 0);
+                            }
+
+                            GenStep {
+                                label: root.t("Preparing prompt", "İstem hazırlanıyor");
+                                state: root.generating-step > 1 ? 2 : (root.generating-step == 1 ? 1 : 0);
+                            }
+
+                            GenStep {
+                                label: root.t("Contacting local model", "Yerel modele bağlanılıyor");
+                                state: root.generating-step > 2 ? 2 : (root.generating-step == 2 ? 1 : 0);
+                            }
+
+                            GenStep {
+                                label: root.t("Validating message", "Mesaj doğrulanıyor");
+                                state: root.generating-progress >= 1.0 ? 2 : (root.generating-step == 3 ? 1 : 0);
                             }
                         }
                     }
@@ -774,26 +1055,57 @@ export component AppWindow inherits Window {
                     HorizontalLayout {
                         spacing: 6px;
 
-                        PrimaryButton {
-                            horizontal-stretch: 7;
-                            label: root.busy ? "Generating..." : "Generate";
-                            icon: "\u{E945}";
-                            enabled: !root.busy;
-                            clicked => {
-                                focus-root.focus();
-                                root.generate();
+                        Rectangle {
+                            horizontal-stretch: 50;
+                            height: 32px;
+
+                            PrimaryButton {
+                                width: 100%;
+                                height: 100%;
+                                label: root.busy
+                                    ? root.t("Generating...", "Üretiliyor...")
+                                    : root.t("Generate", "Üret");
+                                icon: "\u{E945}";
+                                enabled: !root.busy;
+                                clicked => {
+                                    focus-root.focus();
+                                    root.generate();
+                                }
                             }
                         }
 
-                        SecondaryButton {
-                            horizontal-stretch: 3;
-                            max-width: 210px;
-                            label: "Copy";
-                            icon: "\u{E8C8}";
-                            enabled: !root.busy;
-                            clicked => {
-                                focus-root.focus();
-                                root.copy-message();
+                        Rectangle {
+                            horizontal-stretch: 30;
+                            height: 32px;
+
+                            SecondaryButton {
+                                width: 100%;
+                                height: 100%;
+                                label: root.t("Copy", "Kopyala");
+                                icon: "\u{E8C8}";
+                                enabled: !root.busy;
+                                clicked => {
+                                    focus-root.focus();
+                                    root.copy-message();
+                                }
+                            }
+                        }
+
+                        Rectangle {
+                            horizontal-stretch: 20;
+                            height: 32px;
+
+                            SecondaryButton {
+                                width: 100%;
+                                height: 100%;
+                                label: root.t("Message style", "Mesaj stili");
+                                icon: "\u{E713}";
+                                enabled: !root.busy;
+                                clicked => {
+                                    focus-root.focus();
+                                    root.model-menu-open = false;
+                                    root.style-menu-open = !root.style-menu-open;
+                                }
                             }
                         }
                     }
@@ -840,7 +1152,7 @@ export component AppWindow inherits Window {
                                 }
 
                                 Text {
-                                    text: root.changes-label;
+                                    text: root.t("CHANGES", "DEĞİŞİKLİKLER") + " · " + root.change-total;
                                     font-size: 10.5px;
                                     font-weight: 600;
                                     color: #9d9d9d;
@@ -889,7 +1201,7 @@ export component AppWindow inherits Window {
                             }
 
                             Text {
-                                text: "No changes in this repository.";
+                                text: root.t("No changes in this repository.", "Bu depoda değişiklik yok.");
                                 font-size: 11px;
                                 color: #8a8a8a;
                                 vertical-alignment: center;
@@ -974,7 +1286,7 @@ export component AppWindow inherits Window {
                             }
 
                             Text {
-                                text: root.commits-label;
+                                text: root.t("RECENT COMMITS", "SON COMMITLER") + " · " + root.commit-total;
                                 font-size: 10.5px;
                                 font-weight: 600;
                                 color: #9d9d9d;
@@ -1009,7 +1321,7 @@ export component AppWindow inherits Window {
                             }
 
                             Text {
-                                text: "No commits yet.";
+                                text: root.t("No commits yet.", "Henüz commit yok.");
                                 font-size: 11px;
                                 color: #8a8a8a;
                                 vertical-alignment: center;
@@ -1017,8 +1329,12 @@ export component AppWindow inherits Window {
                         }
                     }
 
-                    for commit in root.commits : Rectangle {
-                        height: 30px;
+                    VerticalLayout {
+                        width: 100%;
+                        spacing: 0;
+
+                    for commit[index] in root.commits : Rectangle {
+                        height: 44px;
                         border-radius: 3px;
                         background: commit-row.has-hover ? #232323 : #00000000;
 
@@ -1028,8 +1344,47 @@ export component AppWindow inherits Window {
                             clicked => { focus-root.focus(); }
                         }
 
+                        Rectangle {
+                            x: 8px;
+                            y: 0px;
+                            width: 18px;
+                            height: 44px;
+
+                            Rectangle {
+                                x: 8px;
+                                y: -6px;
+                                width: 2px;
+                                height: 28px;
+                                background: #2b5a54;
+                                visible: index > 0;
+                            }
+
+                            Rectangle {
+                                x: 8px;
+                                y: 22px;
+                                width: 2px;
+                                height: 28px;
+                                background: #2b5a54;
+                                visible: index < root.commit-total - 1;
+                            }
+
+                            Rectangle {
+                                x: 3px;
+                                y: 16px;
+                                width: 12px;
+                                height: 12px;
+                                border-radius: 6px;
+                                border-width: index == 0 ? 2px : 0px;
+                                border-color: #37e0c8;
+                                background: index == 0
+                                    ? (commit-row.has-hover ? #232323 : #1e1e1e)
+                                    : #37e0c8;
+                            }
+                        }
+
                         HorizontalLayout {
-                            padding-left: 8px;
+                            height: 100%;
+                            padding-left: 36px;
                             padding-right: 8px;
                             spacing: 10px;
 
@@ -1070,6 +1425,7 @@ export component AppWindow inherits Window {
                             }
                         }
                     }
+                    }
 
                     Rectangle {
                         height: 4px;
@@ -1085,6 +1441,167 @@ export component AppWindow inherits Window {
                     maximum: scroll.content-height - scroll.visible-height;
                     page-size: scroll.visible-height;
                     content-size: scroll.content-height;
+                }
+            }
+        }
+
+        if root.first-run : VerticalLayout {
+            padding-left: 32px;
+            padding-right: 32px;
+            padding-top: 22px;
+            padding-bottom: 18px;
+            spacing: 14px;
+
+            Rectangle {
+                vertical-stretch: 1;
+            }
+
+            HorizontalLayout {
+                spacing: 16px;
+
+                VerticalLayout {
+                    vertical-stretch: 1;
+                    alignment: center;
+
+                    Image {
+                        source: @image-url("../assets/logo.png");
+                        width: 58px;
+                        height: 58px;
+                        image-fit: contain;
+                    }
+                }
+
+                VerticalLayout {
+                    vertical-stretch: 1;
+                    alignment: center;
+                    spacing: 4px;
+
+                    Text {
+                        text: root.t(
+                            "Turn changes into commit messages",
+                            "Değişiklikleri commit mesajına çevir"
+                        );
+                        font-size: 26px;
+                        font-weight: 600;
+                        color: #f5f5f5;
+                        wrap: word-wrap;
+                    }
+
+                    Text {
+                        text: root.t(
+                            "CommitQuill reads your git diff and drafts a Conventional Commits message with a local model.",
+                            "CommitQuill git diff'ini okur ve yerel bir modelle Conventional Commits mesajı yazar."
+                        );
+                        font-size: 12.5px;
+                        color: #9d9d9d;
+                        wrap: word-wrap;
+                    }
+                }
+            }
+
+            HorizontalLayout {
+                spacing: 12px;
+                alignment: start;
+
+                PrimaryButton {
+                    width: 268px;
+                    height: 44px;
+                    label: root.t("Select project folder", "Proje klasörü seç");
+                    icon: "\u{E8B7}";
+                    clicked => {
+                        focus-root.focus();
+                        root.choose-repo();
+                    }
+                }
+
+                Text {
+                    text: root.t(
+                        "Start here. Nothing is generated until you pick a folder.",
+                        "Buradan başla. Klasör seçmeden hiçbir şey üretilmez."
+                    );
+                    font-size: 11px;
+                    color: #8a8a8a;
+                    vertical-alignment: center;
+                    horizontal-stretch: 1;
+                    wrap: word-wrap;
+                }
+            }
+
+            Rectangle {
+                height: 190px;
+                border-radius: 7px;
+                border-width: 1px;
+                border-color: #333333;
+                background: #252526;
+
+                VerticalLayout {
+                    padding: 16px;
+                    spacing: 3px;
+
+                    Text {
+                        text: root.t("HOW IT WORKS", "NASIL ÇALIŞIR");
+                        font-size: 10.5px;
+                        font-weight: 600;
+                        color: #8a8a8a;
+                        letter-spacing: 0.7px;
+                    }
+
+                    OnboardStep {
+                        number: "1";
+                        title: root.t("Choose a project folder", "Proje klasörü seç");
+                        detail: root.t(
+                            "Any folder inside a git repository. CommitQuill remembers it.",
+                            "Git deposu içindeki herhangi bir klasör. CommitQuill onu hatırlar."
+                        );
+                    }
+
+                    OnboardStep {
+                        number: "2";
+                        title: root.t("Pick a local model", "Yerel model seç");
+                        detail: root.t(
+                            "Ollama runs on this PC. Your diff never leaves it.",
+                            "Ollama bu bilgisayarda çalışır. Diff'in dışarı çıkmaz."
+                        );
+                    }
+
+                    OnboardStep {
+                        number: "3";
+                        title: root.t("Generate, review, copy", "Üret, gözden geçir, kopyala");
+                        detail: root.t(
+                            "Edit the message if needed, then copy it or commit.",
+                            "Gerekirse mesajı düzenle, sonra kopyala veya commit et."
+                        );
+                    }
+                }
+            }
+
+            Rectangle {
+                vertical-stretch: 1;
+            }
+
+            HorizontalLayout {
+                spacing: 7px;
+                alignment: start;
+
+                Text {
+                    text: "\u{E946}";
+                    font-family: "Segoe Fluent Icons";
+                    font-size: 12px;
+                    color: #8a8a8a;
+                    width: 14px;
+                    height: 16px;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+
+                Text {
+                    text: root.t(
+                        "Press Ctrl+Alt+G any time to open CommitQuill.",
+                        "CommitQuill'i açmak için istediğin zaman Ctrl+Alt+G'ye bas."
+                    );
+                    font-size: 10.5px;
+                    color: #8a8a8a;
+                    vertical-alignment: center;
                 }
             }
         }
@@ -1122,7 +1639,7 @@ export component AppWindow inherits Window {
                     }
 
                     Text {
-                        text: root.status;
+                        text: root.status-label(root.status);
                         font-size: 11px;
                         color: root.status-error ? #f48771 : #9d9d9d;
                         overflow: elide;
@@ -1191,7 +1708,7 @@ export component AppWindow inherits Window {
                             }
 
                             Text {
-                                text: root.model == "" ? "Choose model" : root.model;
+                                text: root.model == "" ? root.t("Choose model", "Model seç") : root.model;
                                 font-size: 10.5px;
                                 color: #b8b8b8;
                                 overflow: elide;
@@ -1226,7 +1743,7 @@ export component AppWindow inherits Window {
 
         if root.style-menu-open : Rectangle {
             x: root.width - 270px;
-            y: 92px;
+            y: 44px + 14px + root.composer-height + 6px;
             width: 246px;
             height: 120px;
             border-radius: 6px;
@@ -1239,7 +1756,7 @@ export component AppWindow inherits Window {
                 spacing: 4px;
 
                 Text {
-                    text: "MESSAGE STYLE";
+                    text: root.t("MESSAGE STYLE", "MESAJ STİLİ");
                     font-size: 9.5px;
                     font-weight: 600;
                     color: #8a8a8a;
@@ -1282,14 +1799,17 @@ export component AppWindow inherits Window {
                             spacing: 1px;
 
                             Text {
-                                text: "50/72 rule";
+                                text: root.t("50/72 rule", "50/72 kuralı");
                                 font-size: 11.5px;
                                 font-weight: 600;
                                 color: #f0f0f0;
                             }
 
                             Text {
-                                text: "50 char subject, 72 char body";
+                                text: root.t(
+                                    "50 char subject, 72 char body",
+                                    "50 karakter konu, 72 karakter gövde"
+                                );
                                 font-size: 9.5px;
                                 color: #8a8a8a;
                             }
@@ -1333,14 +1853,17 @@ export component AppWindow inherits Window {
                             spacing: 1px;
 
                             Text {
-                                text: "Detailed message";
+                                text: root.t("Detailed message", "Detaylı mesaj");
                                 font-size: 11.5px;
                                 font-weight: 600;
                                 color: #f0f0f0;
                             }
 
                             Text {
-                                text: "No limit, richer body, emojis";
+                                text: root.t(
+                                    "No limit, richer body, emojis",
+                                    "Sınır yok, zengin gövde, emojiler"
+                                );
                                 font-size: 9.5px;
                                 color: #8a8a8a;
                             }
@@ -1374,7 +1897,7 @@ export component AppWindow inherits Window {
                     alignment: space-between;
 
                     Text {
-                        text: "LOCAL MODELS";
+                        text: root.t("LOCAL MODELS", "YEREL MODELLER");
                         font-size: 9.5px;
                         font-weight: 600;
                         color: #8a8a8a;
@@ -1416,7 +1939,7 @@ export component AppWindow inherits Window {
                         }
 
                         Text {
-                            text: "Checking Ollama...";
+                            text: root.t("Checking Ollama...", "Ollama kontrol ediliyor...");
                             font-size: 10.5px;
                             color: #b8b8b8;
                             vertical-alignment: center;
@@ -1431,7 +1954,7 @@ export component AppWindow inherits Window {
                         spacing: 4px;
 
                         Text {
-                            text: "Ollama is unavailable";
+                            text: root.t("Ollama is unavailable", "Ollama kullanılamıyor");
                             font-size: 11px;
                             font-weight: 600;
                             color: #f48771;
@@ -1453,14 +1976,17 @@ export component AppWindow inherits Window {
                         spacing: 4px;
 
                         Text {
-                            text: "No models installed";
+                            text: root.t("No models installed", "Kurulu model yok");
                             font-size: 11px;
                             font-weight: 600;
                             color: #e2c08d;
                         }
 
                         Text {
-                            text: "Run: ollama pull qwen2.5-coder:7b";
+                            text: root.t(
+                                "Run: ollama pull qwen2.5-coder:7b",
+                                "Çalıştır: ollama pull qwen2.5-coder:7b"
+                            );
                             font-size: 9.5px;
                             color: #a0a0a0;
                             wrap: word-wrap;
@@ -1525,12 +2051,202 @@ export component AppWindow inherits Window {
                 }
             }
         }
+
+        Rectangle {
+            x: root.settings-open ? 0px : root.width;
+            y: 44px;
+            width: root.width;
+            height: root.height - 76px;
+            background: #1e1e1e;
+            animate x { duration: 280ms; easing: ease-out; }
+
+            TouchArea {
+                width: 100%;
+                height: 100%;
+            }
+
+            VerticalLayout {
+                padding-left: 28px;
+                padding-right: 28px;
+                padding-top: 18px;
+                padding-bottom: 18px;
+                spacing: 16px;
+
+                HorizontalLayout {
+                    height: 44px;
+                    spacing: 12px;
+
+                    VerticalLayout {
+                        vertical-stretch: 1;
+                        alignment: center;
+
+                        IconButton {
+                            width: 30px;
+                            height: 30px;
+                            glyph: "\u{E72B}";
+                            label: root.t("Back", "Geri");
+                            clicked => { root.settings-open = false; }
+                        }
+                    }
+
+                    VerticalLayout {
+                        vertical-stretch: 1;
+                        alignment: center;
+                        spacing: 1px;
+
+                        Text {
+                            text: root.t("Settings", "Ayarlar");
+                            font-size: 24px;
+                            font-weight: 600;
+                            color: #f5f5f5;
+                        }
+
+                        Text {
+                            text: root.t("General preferences", "Genel tercihler");
+                            font-size: 11px;
+                            color: #8a8a8a;
+                        }
+                    }
+                }
+
+                Rectangle {
+                    height: 236px;
+                    border-radius: 7px;
+                    border-width: 1px;
+                    border-color: #333333;
+                    background: #252526;
+
+                    VerticalLayout {
+                        padding: 20px;
+                        spacing: 16px;
+
+                        VerticalLayout {
+                            spacing: 3px;
+
+                            Text {
+                                text: root.t("App language", "Uygulama dili");
+                                font-size: 13px;
+                                font-weight: 600;
+                                color: #e8e8e8;
+                            }
+
+                            Text {
+                                text: root.t(
+                                    "Changes the interface language.",
+                                    "Arayüz dilini değiştirir."
+                                );
+                                font-size: 10.5px;
+                                color: #8a8a8a;
+                            }
+
+                            HorizontalLayout {
+                                spacing: 8px;
+
+                                ChoiceChip {
+                                    label: "English";
+                                    selected: root.ui-language == "en";
+                                    clicked => {
+                                        focus-root.focus();
+                                        root.ui-language = "en";
+                                        root.ui-language-changed("en");
+                                    }
+                                }
+
+                                ChoiceChip {
+                                    label: "Türkçe";
+                                    selected: root.ui-language == "tr";
+                                    clicked => {
+                                        focus-root.focus();
+                                        root.ui-language = "tr";
+                                        root.ui-language-changed("tr");
+                                    }
+                                }
+                            }
+                        }
+
+                        Rectangle {
+                            height: 1px;
+                            background: #333333;
+                        }
+
+                        VerticalLayout {
+                            spacing: 3px;
+
+                            Text {
+                                text: root.t("Commit language", "Commit dili");
+                                font-size: 13px;
+                                font-weight: 600;
+                                color: #e8e8e8;
+                            }
+
+                            Text {
+                                text: root.t(
+                                    "Language used for generated commit messages.",
+                                    "Üretilen commit mesajlarının dili."
+                                );
+                                font-size: 10.5px;
+                                color: #8a8a8a;
+                            }
+
+                            HorizontalLayout {
+                                spacing: 8px;
+
+                                ChoiceChip {
+                                    label: root.t("Auto", "Otomatik");
+                                    selected: root.commit-language == "auto";
+                                    clicked => {
+                                        focus-root.focus();
+                                        root.commit-language = "auto";
+                                        root.commit-language-changed("auto");
+                                    }
+                                }
+
+                                ChoiceChip {
+                                    label: root.t("English", "İngilizce");
+                                    selected: root.commit-language == "en";
+                                    clicked => {
+                                        focus-root.focus();
+                                        root.commit-language = "en";
+                                        root.commit-language-changed("en");
+                                    }
+                                }
+
+                                ChoiceChip {
+                                    label: "Türkçe";
+                                    selected: root.commit-language == "tr";
+                                    clicked => {
+                                        focus-root.focus();
+                                        root.commit-language = "tr";
+                                        root.commit-language-changed("tr");
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                Text {
+                    text: root.t(
+                        "Changes are saved automatically.",
+                        "Değişiklikler otomatik kaydedilir."
+                    );
+                    font-size: 10.5px;
+                    color: #8a8a8a;
+                }
+
+                Rectangle {
+                    vertical-stretch: 1;
+                }
+            }
+        }
     }
 }
 
 export component TrayIcon inherits SystemTrayIcon {
     callback open-window();
     callback exit-app();
+
+    in property <string> ui-language: "en";
 
     icon: @image-url("../assets/tray-32.png");
     tooltip: "CommitQuill";
@@ -1540,12 +2256,12 @@ export component TrayIcon inherits SystemTrayIcon {
 
     Menu {
         MenuItem {
-            title: "Open CommitQuill";
+            title: root.ui-language == "tr" ? "CommitQuill'i Aç" : "Open CommitQuill";
             activated => { root.open-window(); }
         }
         MenuSeparator { }
         MenuItem {
-            title: "Exit";
+            title: root.ui-language == "tr" ? "Çıkış" : "Exit";
             activated => { root.exit-app(); }
         }
     }

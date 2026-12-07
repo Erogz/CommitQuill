@@ -131,6 +131,7 @@ pub fn ensure_detailed_emoji(message: String) -> String {
     }
 
     let emojis = body_emojis(kind);
+    let mut used: Vec<(String, usize)> = Vec::new();
     let mut bullet_index = 0;
     for line in lines.iter_mut().skip(1) {
         let trimmed = line.trim_start();
@@ -141,10 +142,21 @@ pub fn ensure_detailed_emoji(message: String) -> String {
             continue;
         };
 
-        if !rest.chars().next().is_some_and(is_emoji) {
-            let indent = line.len() - trimmed.len();
-            let emoji = emojis[bullet_index % emojis.len()];
+        let indent = line.len() - trimmed.len();
+        if let Some((emoji, after)) = split_leading_emoji(rest) {
+            if bump_emoji(&mut used, &emoji) > 2 {
+                let replacement = pick_emoji(emojis, &used, bullet_index);
+                *line = format!(
+                    "{}{marker}{replacement} {}",
+                    " ".repeat(indent),
+                    after.trim_start()
+                );
+                bump_emoji(&mut used, replacement);
+            }
+        } else {
+            let emoji = pick_emoji(emojis, &used, bullet_index);
             *line = format!("{}{marker}{emoji} {rest}", " ".repeat(indent));
+            bump_emoji(&mut used, emoji);
         }
         bullet_index += 1;
     }
@@ -160,6 +172,52 @@ pub fn ensure_detailed_emoji(message: String) -> String {
     }
 
     lines.join("\n")
+}
+
+fn split_leading_emoji(text: &str) -> Option<(String, &str)> {
+    let mut chars = text.char_indices();
+    let (_, first) = chars.next()?;
+    if !is_emoji(first) {
+        return None;
+    }
+
+    let mut end = first.len_utf8();
+    for (index, value) in chars {
+        if is_emoji(value) || value == '\u{200D}' || value == '\u{FE0F}' {
+            end = index + value.len_utf8();
+        } else {
+            break;
+        }
+    }
+    Some((text[..end].to_string(), &text[end..]))
+}
+
+fn bump_emoji(used: &mut Vec<(String, usize)>, emoji: &str) -> usize {
+    if let Some((_, count)) = used.iter_mut().find(|(value, _)| value == emoji) {
+        *count += 1;
+        return *count;
+    }
+    used.push((emoji.to_string(), 1));
+    1
+}
+
+fn pick_emoji(
+    pool: &'static [&'static str],
+    used: &[(String, usize)],
+    start: usize,
+) -> &'static str {
+    for offset in 0..pool.len() {
+        let candidate = pool[(start + offset) % pool.len()];
+        let count = used
+            .iter()
+            .find(|(value, _)| value == candidate)
+            .map(|(_, count)| *count)
+            .unwrap_or(0);
+        if count < 2 {
+            return candidate;
+        }
+    }
+    pool[start % pool.len()]
 }
 
 fn subject_emoji(kind: &str) -> &'static str {
@@ -181,18 +239,54 @@ fn subject_emoji(kind: &str) -> &'static str {
 
 fn body_emojis(kind: &str) -> &'static [&'static str] {
     match kind {
-        "feat" => &["\u{1F680}", "\u{1F9E9}", "\u{2728}", "\u{1F6E0}\u{FE0F}", "\u{1F4E6}"],
-        "fix" => &["\u{1F41B}", "\u{1F6E0}\u{FE0F}", "\u{1F512}", "\u{2705}", "\u{1F9EA}"],
-        "docs" => &["\u{1F4DD}", "\u{1F4DA}", "\u{1F50D}", "\u{1F9ED}", "\u{2705}"],
-        "style" => &["\u{1F3A8}", "\u{1F484}", "\u{1F50D}", "\u{2728}", "\u{2705}"],
-        "refactor" => &["\u{1F9E9}", "\u{1F6E0}\u{FE0F}", "\u{1F50D}", "\u{2728}", "\u{2705}"],
-        "perf" => &["\u{1F684}", "\u{26A1}", "\u{1F50D}", "\u{1F4C8}", "\u{2705}"],
-        "test" => &["\u{1F9EA}", "\u{2705}", "\u{1F50D}", "\u{1F41B}", "\u{1F680}"],
-        "build" => &["\u{1F3D7}\u{FE0F}", "\u{1F4E6}", "\u{1F6E0}\u{FE0F}", "\u{2705}", "\u{1F680}"],
-        "ci" => &["\u{2699}\u{FE0F}", "\u{1F916}", "\u{1F50D}", "\u{2705}", "\u{1F680}"],
-        "chore" => &["\u{1F9F9}", "\u{1F527}", "\u{1F4E6}", "\u{2705}", "\u{2728}"],
-        "revert" => &["\u{1F504}", "\u{23EA}", "\u{1F6E0}\u{FE0F}", "\u{2705}", "\u{1F680}"],
-        _ => &["\u{1F680}", "\u{1F9E9}", "\u{2728}", "\u{2705}", "\u{1F4E6}"],
+        "feat" => &[
+            "\u{1F680}", "\u{1F9E9}", "\u{2728}", "\u{1F6E0}\u{FE0F}", "\u{1F4E6}",
+            "\u{1F3AF}", "\u{1F9ED}", "\u{1F31F}",
+        ],
+        "fix" => &[
+            "\u{1F41B}", "\u{1F6E0}\u{FE0F}", "\u{1F512}", "\u{2705}", "\u{1F9EA}",
+            "\u{1F691}", "\u{1FA79}", "\u{1F50D}",
+        ],
+        "docs" => &[
+            "\u{1F4DD}", "\u{1F4DA}", "\u{1F50D}", "\u{1F9ED}", "\u{2705}",
+            "\u{1F5C2}\u{FE0F}", "\u{1F4CC}", "\u{270D}\u{FE0F}",
+        ],
+        "style" => &[
+            "\u{1F3A8}", "\u{1F484}", "\u{1F50D}", "\u{2728}", "\u{2705}",
+            "\u{1F58C}\u{FE0F}", "\u{1F9F5}", "\u{1F4D0}",
+        ],
+        "refactor" => &[
+            "\u{1F9E9}", "\u{1F6E0}\u{FE0F}", "\u{1F50D}", "\u{2728}", "\u{2705}",
+            "\u{267B}\u{FE0F}", "\u{1F9F9}", "\u{1F9F1}",
+        ],
+        "perf" => &[
+            "\u{1F684}", "\u{26A1}", "\u{1F50D}", "\u{1F4C8}", "\u{2705}",
+            "\u{1F3CE}\u{FE0F}", "\u{1F9CA}", "\u{1F4CA}",
+        ],
+        "test" => &[
+            "\u{1F9EA}", "\u{2705}", "\u{1F50D}", "\u{1F41B}", "\u{1F680}",
+            "\u{1F9F7}", "\u{1F4CB}", "\u{1F6E1}\u{FE0F}",
+        ],
+        "build" => &[
+            "\u{1F3D7}\u{FE0F}", "\u{1F4E6}", "\u{1F6E0}\u{FE0F}", "\u{2705}", "\u{1F680}",
+            "\u{1F9F1}", "\u{1F529}", "\u{1F4D0}",
+        ],
+        "ci" => &[
+            "\u{2699}\u{FE0F}", "\u{1F916}", "\u{1F50D}", "\u{2705}", "\u{1F680}",
+            "\u{1F6F0}\u{FE0F}", "\u{1F9EA}", "\u{1F4E6}",
+        ],
+        "chore" => &[
+            "\u{1F9F9}", "\u{1F527}", "\u{1F4E6}", "\u{2705}", "\u{2728}",
+            "\u{1F5C2}\u{FE0F}", "\u{1F9FD}", "\u{1F4CC}",
+        ],
+        "revert" => &[
+            "\u{1F504}", "\u{23EA}", "\u{1F6E0}\u{FE0F}", "\u{2705}", "\u{1F680}",
+            "\u{1F9EF}", "\u{1FA79}", "\u{1F4CC}",
+        ],
+        _ => &[
+            "\u{1F680}", "\u{1F9E9}", "\u{2728}", "\u{2705}", "\u{1F4E6}",
+            "\u{1F3AF}", "\u{1F50D}", "\u{1F31F}",
+        ],
     }
 }
 
@@ -351,5 +445,30 @@ mod tests {
                 .next()
                 .is_some_and(is_emoji)
         }));
+    }
+
+    #[test]
+    fn varies_repeated_body_emojis() {
+        let message = "feat(ui): \u{2728} add the panel\n\n- \u{1F504} One\n- \u{1F504} Two\n- \u{1F504} Three\n- \u{1F504} Four\n- \u{1F504} Five".to_string();
+        let result = ensure_detailed_emoji(message);
+        let bullets: Vec<&str> = result
+            .lines()
+            .filter(|line| line.starts_with("- "))
+            .collect();
+
+        assert_eq!(bullets.len(), 5);
+        assert!(
+            bullets
+                .iter()
+                .filter(|line| line.contains("\u{1F504}"))
+                .count()
+                <= 2
+        );
+
+        let distinct: std::collections::HashSet<_> = bullets
+            .iter()
+            .map(|line| line.trim_start_matches("- ").chars().next().unwrap())
+            .collect();
+        assert!(distinct.len() >= 3);
     }
 }

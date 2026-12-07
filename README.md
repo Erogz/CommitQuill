@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Erogz/CommitQuill/releases"><img src="https://img.shields.io/badge/version-1.7.4-37e0c8?style=flat-square" alt="Version" /></a>
+  <a href="https://github.com/Erogz/CommitQuill/releases"><img src="https://img.shields.io/badge/version-1.7.5-0f766e?style=flat-square" alt="Version" /></a>
   <img src="https://img.shields.io/badge/Windows-11-0078d4?style=flat-square" alt="Windows 11" />
   <img src="https://img.shields.io/badge/Rust-1.100-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust" />
   <img src="https://img.shields.io/badge/Slint-1.19-2379f4?style=flat-square" alt="Slint" />
@@ -26,7 +26,7 @@ It is for developers who want a quick, clean Conventional Commits message withou
 ## 📥 Install
 
 1. Download the latest **`CommitQuill-<version>-setup.exe`** from [Releases](https://github.com/Erogz/CommitQuill/releases).
-2. Run the setup. It installs for the current Windows account and does not need administrator rights.
+2. Run the setup. It installs for the current Windows account and does not need administrator rights. You can change the install folder before you continue.
 3. The setup creates a Start Menu shortcut and, if selected, a desktop shortcut.
 4. Install [Ollama](https://ollama.com/), then pull a model:
 
@@ -34,13 +34,13 @@ It is for developers who want a quick, clean Conventional Commits message withou
    ollama pull qwen2.5-coder:7b
    ```
 
-5. Start CommitQuill from the tray, the Start Menu, or with `Ctrl+Alt+G`.
+5. Start CommitQuill from the tray, the Start Menu, or with `Ctrl+Alt+G`. On first launch, select your project folder.
 
 Some releases also include a portable `CommitQuill-<version>.exe`. It runs without installation. The setup is recommended for most users because it creates shortcuts and an uninstall entry.
 
 The installer is not code-signed. Windows SmartScreen may ask you to confirm the publisher the first time.
 
-The installed app lives in `%LOCALAPPDATA%\Programs\CommitQuill`. Uninstall it from **Settings > Apps > Installed apps**.
+The installed app lives in `%LOCALAPPDATA%\Programs\CommitQuill` by default. You can choose another folder in setup. Uninstall it from **Settings > Apps > Installed apps**.
 
 ## 🤝 Contributing
 
@@ -65,7 +65,12 @@ See [Build from source](#-build-from-source) for the full toolchain.
 
 ## ✨ What it does
 
+<p align="center">
+  <img src="docs/what-it-does.png" width="980" alt="CommitQuill feature overview: shortcut, local model, message rules, progress, timeline, and languages" />
+</p>
+
 - 🖥️ Tray icon and a global `Ctrl+Alt+G` shortcut.
+- 🚀 First-run guide with one clear project folder action. No sample data.
 - 📁 Full-width project selector in a custom Windows title bar.
 - 📝 Commit composer that grows with the message. No inner scrollbar.
 - 📊 Live generation stages, elapsed time, and a percentage bar that finishes with a check mark.
@@ -74,6 +79,8 @@ See [Build from source](#-build-from-source) for the full toolchain.
 - 📦 First-commit support for untracked files and folders that are not git repositories yet.
 - 🤖 Ollama model picker with online, missing-model, empty, and offline states.
 - 📏 50/72 and Detailed message styles.
+- 🌍 English and Turkish interface, plus a separate commit message language.
+- ⚙️ General settings from the title bar gear or `Ctrl+,`.
 - 📋 One-click copy.
 
 ## 📏 Message rules
@@ -89,7 +96,7 @@ See [Build from source](#-build-from-source) for the full toolchain.
 
 - No character limit.
 - Type and scope are still validated.
-- The subject gets an emoji, and every body bullet gets its own relevant emoji.
+- The subject gets an emoji, and every body bullet gets its own relevant emoji. Repeated emojis are varied, and the same emoji is never used more than twice.
 - Invalid model output is retried once with a correction request. A second failure is shown as an error.
 
 Types and scopes are normalized: uppercase is lowercased, spaces become hyphens, and common Turkish characters are transliterated. `feat(UI/Theme)` becomes `feat(ui/theme)`.
@@ -106,9 +113,9 @@ Types and scopes are normalized: uppercase is lowercased, spaces become hyphens,
 
 ## ⚙️ How it works
 
-```text
-git diff -> context builder -> Ollama (localhost) -> validator -> copy or commit
-```
+<p align="center">
+  <img src="docs/how-it-works.png" width="940" alt="CommitQuill pipeline: git diff, context builder, local Ollama, validator, copy or commit" />
+</p>
 
 The validator accepts Conventional Commits, strips code fences, normalizes the scope, and checks the selected character rules. If the first result is invalid, the request is repeated once with the validation error. A second failure is returned as an error.
 
@@ -116,13 +123,9 @@ The validator accepts Conventional Commits, strips code fences, normalizes the s
 
 Measured on the target Windows 11 machine with the Release build:
 
-| Metric | Value |
-| --- | --- |
-| Private memory | 7.2 MB |
-| Working set | 28.2 MB |
-| Warm start | 483 ms |
-| Idle CPU | 0.00% |
-| Processes | 1 |
+<p align="center">
+  <img src="docs/performance.png" width="940" alt="CommitQuill memory, startup, and idle CPU against its budgets" />
+</p>
 
 The software renderer keeps the binary small and avoids a WebView process tree.
 
@@ -153,9 +156,10 @@ cd CommitQuill/rust/CommitQuill
 | Open or hide the panel | `Ctrl+Alt+G` |
 | Choose a project folder | Project selector in the title bar |
 | Refresh changes and history | Refresh button next to `Changes` |
-| Change the message style | Gear button in the commit message header |
+| Change the message style | Message style button next to Copy |
+| Change the app or commit language | Settings, or `Ctrl+,` |
 | Choose an Ollama model | Model button in the footer |
-| Generate a message | `Generate` |
+| Generate a message | `Ctrl+Enter` or `Generate` |
 | Copy the message | `Copy` |
 | Move the window | Drag the empty title bar area |
 | Minimize, maximize, close | Title bar controls |
@@ -173,11 +177,13 @@ Settings live in `%APPDATA%\CommitQuill\settings.json`:
   "LastRepo": "C:\\path\\to\\repo",
   "Model": "qwen2.5-coder:7b",
   "Language": "auto",
-  "CommitStyle": "50/72"
+  "CommitStyle": "50/72",
+  "UiLanguage": "en"
 }
 ```
 
-- `Language`: `auto`, `en`, or `tr`.
+- `Language`: commit message language. `auto`, `en`, or `tr`.
+- `UiLanguage`: interface language. `en` or `tr`.
 - `CommitStyle`: `50/72` or `detailed`.
 - `Model`: any model installed in Ollama.
 
@@ -208,4 +214,3 @@ The interface is built with [Slint](https://slint.dev) under the Slint Royalty-f
 <p>
   <a href="https://slint.dev"><img src="docs/made-with-slint.png" alt="Made with Slint" height="48" /></a>
 </p>
-

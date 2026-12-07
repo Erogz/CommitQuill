@@ -22,6 +22,8 @@ pub struct Settings {
     pub language: String,
     #[serde(rename = "CommitStyle")]
     pub commit_style: CommitStyle,
+    #[serde(rename = "UiLanguage")]
+    pub ui_language: String,
 }
 
 impl Default for Settings {
@@ -31,6 +33,7 @@ impl Default for Settings {
             model: "qwen2.5-coder:7b".to_string(),
             language: "auto".to_string(),
             commit_style: CommitStyle::FiftySeventy,
+            ui_language: "en".to_string(),
         }
     }
 }
