@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Erogz/CommitQuill/releases"><img src="https://img.shields.io/badge/version-1.7.7-0f766e?style=flat-square" alt="Version" /></a>
+  <a href="https://github.com/Erogz/CommitQuill/releases"><img src="https://img.shields.io/badge/version-1.8.0-0f766e?style=flat-square" alt="Version" /></a>
   <img src="https://img.shields.io/badge/Windows-11-0078d4?style=flat-square" alt="Windows 11" />
   <img src="https://img.shields.io/badge/Rust-1.100-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust" />
   <img src="https://img.shields.io/badge/Slint-1.19-2379f4?style=flat-square" alt="Slint" />
@@ -13,12 +13,12 @@
 
 ## 🪶 What is CommitQuill?
 
-**CommitQuill is a small Windows tray app that writes commit messages from your git diff with a local Ollama model.**
+**CommitQuill is a small Windows tray app that writes commit messages from your git diff with a local model server.**
 
 It is for developers who want a quick, clean Conventional Commits message without opening an editor, paying for a subscription, or sending code to a cloud service.
 
 - 🖥️ **Windows 11 native.** Rust and Slint. No WebView, no Electron, no background timers.
-- 🔒 **Local by design.** The only network call goes to `127.0.0.1:11434`.
+- 🔒 **Local by design.** The only network calls go to local model servers on `127.0.0.1`.
 - ⌨️ **One shortcut.** `Ctrl+Alt+G` opens the panel anywhere.
 - 🪶 **Fits the workflow.** Works with a terminal, another editor, GitHub Desktop, or a folder that has no git repository yet.
 - 🎯 **Your choice of style.** A strict 50/72 message or a detailed, emoji-rich message.
@@ -28,11 +28,15 @@ It is for developers who want a quick, clean Conventional Commits message withou
 1. Download the latest **`CommitQuill-<version>-setup.exe`** from [Releases](https://github.com/Erogz/CommitQuill/releases).
 2. Run the setup. It installs for the current Windows account and does not need administrator rights. You can change the install folder before you continue.
 3. The setup creates a Start Menu shortcut and, if selected, a desktop shortcut.
-4. Install [Ollama](https://ollama.com/), then pull a model:
-
-   ```powershell
-   ollama pull qwen2.5-coder:7b
-   ```
+4. Run one local model server. CommitQuill detects it automatically on its default port:
+   - [Ollama](https://ollama.com/) on `11434`, with a model pulled:
+     ```powershell
+     ollama pull qwen2.5-coder:7b
+     ```
+   - [LM Studio](https://lmstudio.ai/) on `1234`, with the local server started.
+   - [Jan](https://jan.ai/) on `1337`, with the local API server started.
+   - [KoboldCpp](https://github.com/LostRuins/koboldcpp/releases) on `5001`, with a model loaded.
+   - [llama.cpp](https://github.com/ggml-org/llama.cpp/releases) `llama-server` on `8080`.
 
 5. Start CommitQuill from the tray, the Start Menu, or with `Ctrl+Alt+G`. On first launch, select your project folder.
 
@@ -77,7 +81,8 @@ See [Build from source](#-build-from-source) for the full toolchain.
 - 🌿 Changed-file list with VS Code-style status colors.
 - 🕘 Recent commits with hash and relative time.
 - 📦 First-commit support for untracked files and folders that are not git repositories yet.
-- 🤖 Ollama model picker with online, missing-model, empty, and offline states.
+- 🤖 Local model server picker with auto-detect, plus online, missing-model, empty, and offline states. Auto picks the server that has your selected model.
+- 🧩 The footer model button shows the active server next to the model.
 - 📏 50/72 and Detailed message styles.
 - 🌍 English and Turkish interface, plus a separate commit message language.
 - ⚙️ General settings from the title bar gear or `Ctrl+,`.
@@ -114,7 +119,7 @@ Types and scopes are normalized: uppercase is lowercased, spaces become hyphens,
 ## ⚙️ How it works
 
 <p align="center">
-  <img src="docs/how-it-works.png" width="940" alt="CommitQuill pipeline: git diff, context builder, local Ollama, validator, copy or commit" />
+  <img src="docs/how-it-works.png" width="940" alt="CommitQuill pipeline: git diff, context builder, local model, validator, copy or commit" />
 </p>
 
 The validator accepts Conventional Commits, strips code fences, normalizes the scope, and checks the selected character rules. If the first result is invalid, the request is repeated once with the validation error. A second failure is returned as an error.
@@ -136,7 +141,7 @@ Requirements:
 - Windows 11 x64
 - [Rust](https://rustup.rs/) 1.100 or newer
 - Visual Studio Build Tools with the C++ workload. `build.cmd` loads it for you.
-- [Ollama](https://ollama.com/) for running the app
+- A local model server: [Ollama](https://ollama.com/), [LM Studio](https://lmstudio.ai/), [Jan](https://jan.ai/), [KoboldCpp](https://github.com/LostRuins/koboldcpp/releases), or llama.cpp `llama-server`
 
 ```powershell
 git clone https://github.com/Erogz/CommitQuill.git
@@ -158,7 +163,7 @@ cd CommitQuill/rust/CommitQuill
 | Refresh changes and history | Refresh button next to `Changes` |
 | Change the message style | Message style button next to Copy |
 | Change the app or commit language | Settings, or `Ctrl+,` |
-| Choose an Ollama model | Model button in the footer |
+| Choose a model | Model button in the footer, with the active server next to the model |
 | Generate a message | `Ctrl+Enter` or `Generate` |
 | Copy the message | `Copy` |
 | Move the window | Drag the empty title bar area |
@@ -178,18 +183,20 @@ Settings live in `%APPDATA%\CommitQuill\settings.json`:
   "Model": "qwen2.5-coder:7b",
   "Language": "auto",
   "CommitStyle": "50/72",
-  "UiLanguage": "en"
+  "UiLanguage": "en",
+  "Provider": "auto"
 }
 ```
 
 - `Language`: commit message language. `auto`, `en`, or `tr`.
 - `UiLanguage`: interface language. `en` or `tr`.
 - `CommitStyle`: `50/72` or `detailed`.
-- `Model`: any model installed in Ollama.
+- `Provider`: `auto`, `ollama`, `lmstudio`, `jan`, `koboldcpp`, or `llamacpp`.
+- `Model`: any model exposed by the selected local server.
 
 ## 🔒 Privacy
 
-- The only network call is to `http://127.0.0.1:11434` (Ollama).
+- The only network calls go to local model servers on `127.0.0.1`: Ollama `11434`, LM Studio `1234`, Jan `1337`, KoboldCpp `5001`, llama.cpp `8080`.
 - Diffs are held in memory and discarded after generation. They are never logged or written to disk.
 - No analytics, crash reporting, or update checks.
 - No account, API key, or cloud fallback.

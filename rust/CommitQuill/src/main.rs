@@ -1,7 +1,7 @@
 #![cfg_attr(all(windows, not(test)), windows_subsystem = "windows")]
 
 mod git;
-mod ollama;
+mod llm;
 mod prompt;
 mod settings;
 mod validate;
@@ -31,6 +31,7 @@ fn main() -> anyhow::Result<()> {
     ui.set_model(settings.borrow().model.clone().into());
     ui.set_ui_language(settings.borrow().ui_language.clone().into());
     ui.set_commit_language(settings.borrow().language.clone().into());
+    ui.set_provider_setting(settings.borrow().provider.clone().into());
     ui.set_app_version(concat!("v", env!("CARGO_PKG_VERSION")).into());
     let initial_style = settings.borrow().commit_style;
     ui.set_detailed_mode(initial_style == CommitStyle::Detailed);
@@ -108,10 +109,11 @@ fn main() -> anyhow::Result<()> {
                 return;
             };
 
-            let (model, language, style) = {
+            let (model, provider, language, style) = {
                 let settings = settings.borrow();
                 (
                     settings.model.clone(),
+                    settings.provider.clone(),
                     language(&settings.language),
                     settings.commit_style,
                 )
@@ -158,6 +160,7 @@ fn main() -> anyhow::Result<()> {
                 let progress_ui = ui_weak.clone();
                 let result = generate_message(
                     &path,
+                    &provider,
                     &model,
                     language,
                     style,
@@ -321,12 +324,22 @@ fn main() -> anyhow::Result<()> {
                 return;
             };
 
-            let current = settings.borrow().model.clone();
+            let (configured, current) = {
+                let settings = settings.borrow();
+                (settings.provider.clone(), settings.model.clone())
+            };
             ui.set_models_loading(true);
             let ui_weak = ui.as_weak();
 
             std::thread::spawn(move || {
-                let result = ollama::models();
+                let result = resolve_models(&configured, &current).map(|(provider, models)| {
+                    let model = if models.contains(&current) {
+                        current.clone()
+                    } else {
+                        models.first().cloned().unwrap_or_default()
+                    };
+                    (provider, models, model)
+                });
                 let _ = slint::invoke_from_event_loop(move || {
                     let Some(ui) = ui_weak.upgrade() else {
                         return;
@@ -335,16 +348,13 @@ fn main() -> anyhow::Result<()> {
                     ui.set_models_loading(false);
 
                     match result {
-                        Ok(models) => {
-                            let status = if models.is_empty() {
-                                "empty"
-                            } else if models.contains(&current) {
-                                "online"
-                            } else {
-                                "missing"
-                            };
+                        Ok((provider, models, model)) => {
+                            let status = if models.is_empty() { "empty" } else { "online" };
+                            ui.set_provider_id(provider.id().into());
+                            ui.set_provider_label(provider.label().into());
+                            ui.set_model(model.into());
                             ui.set_model_count(models.len() as i32);
-                            ui.set_ollama_models(ModelRc::new(VecModel::from(
+                            ui.set_model_list(ModelRc::new(VecModel::from(
                                 models
                                     .into_iter()
                                     .map(slint::SharedString::from)
@@ -355,15 +365,75 @@ fn main() -> anyhow::Result<()> {
                         }
                         Err(error) => {
                             ui.set_model_count(0);
-                            ui.set_ollama_models(ModelRc::new(VecModel::from(
+                            ui.set_model_list(ModelRc::new(VecModel::from(
                                 Vec::<slint::SharedString>::new(),
                             )));
                             ui.set_model_status("offline".into());
-                            ui.set_models_error(error.to_string().into());
+                            ui.set_models_error(error.clone().into());
+                            match llm::Provider::from_id(&configured) {
+                                Some(provider) => {
+                                    ui.set_provider_id(provider.id().into());
+                                    ui.set_provider_label(provider.label().into());
+                                }
+                                None => {
+                                    ui.set_provider_id("".into());
+                                    ui.set_provider_label("".into());
+                                }
+                            }
+                            set_status(&ui, &error, true);
                         }
                     }
                 });
             });
+        }
+    });
+
+    ui.on_open_provider_download({
+        move |provider| {
+            if let Some(provider) = llm::Provider::from_id(&provider) {
+                open_url(provider.download_url());
+            }
+        }
+    });
+
+    ui.on_provider_changed({
+        let ui = ui.as_weak();
+        let settings = settings.clone();
+
+        move |provider| {
+            let provider = provider.to_string();
+            {
+                let mut settings = settings.borrow_mut();
+                settings.provider = provider.clone();
+                settings.save();
+            }
+
+            if let Some(ui) = ui.upgrade() {
+                ui.set_provider_setting(provider.into());
+                ui.set_models_error("".into());
+                ui.invoke_refresh_models();
+            }
+        }
+    });
+
+    ui.on_copy_ollama_command({
+        let ui = ui.as_weak();
+        let settings = settings.clone();
+
+        move || {
+            let command = format!("ollama pull {}", settings.borrow().model);
+            match arboard::Clipboard::new().and_then(|mut clipboard| clipboard.set_text(command)) {
+                Ok(()) => {
+                    if let Some(ui) = ui.upgrade() {
+                        set_status(&ui, "Pull command copied.", false);
+                    }
+                }
+                Err(_) => {
+                    if let Some(ui) = ui.upgrade() {
+                        set_status(&ui, "Could not access the clipboard.", true);
+                    }
+                }
+            }
         }
     });
 
@@ -589,8 +659,22 @@ fn label(name: &str, count: usize) -> String {
     format!("{name} · {count}")
 }
 
+fn resolve_models(
+    configured: &str,
+    selected: &str,
+) -> Result<(llm::Provider, Vec<String>), String> {
+    match llm::Provider::from_id(configured) {
+        Some(provider) => llm::models(provider)
+            .map(|models| (provider, models))
+            .map_err(|error| error.to_string()),
+        None => llm::detect(selected)
+            .ok_or_else(|| "No local model server is running.".to_string()),
+    }
+}
+
 fn generate_message(
     path: &Path,
+    provider: &str,
     model: &str,
     language: Language,
     style: CommitStyle,
@@ -603,6 +687,18 @@ fn generate_message(
     }
 
     progress("Preparing prompt", 0.35);
+    let (provider, model) = {
+        let (provider, models) = resolve_models(provider, model)?;
+        let model = if models.contains(&model.to_string()) {
+            model.to_string()
+        } else {
+            models
+                .first()
+                .cloned()
+                .ok_or_else(|| format!("{} has no models loaded.", provider.label()))?
+        };
+        (provider, model)
+    };
     let subjects = git::recent_commits(&snapshot.repo, 10)
         .into_iter()
         .map(|commit| commit.subject)
@@ -620,13 +716,18 @@ fn generate_message(
             },
             if attempt == 0 { 0.55 } else { 0.92 },
         );
-        let raw = ollama::complete(model, &system_prompt, &user_prompt)
+        let raw = llm::complete(provider, &model, &system_prompt, &user_prompt)
             .map_err(|error| error.to_string())?;
 
         let raw = if language == Language::Turkish {
             progress("Translating message", 0.82);
-            ollama::complete(model, &prompt::translation_system_prompt(style), &raw)
-                .map_err(|error| error.to_string())?
+            llm::complete(
+                provider,
+                &model,
+                &prompt::translation_system_prompt(style),
+                &raw,
+            )
+            .map_err(|error| error.to_string())?
         } else {
             raw
         };
@@ -843,6 +944,30 @@ fn configure_window() {
 
 #[cfg(not(windows))]
 fn configure_window() {}
+
+fn open_url(url: &str) {
+    #[cfg(windows)]
+    {
+        use windows_sys::Win32::UI::Shell::ShellExecuteW;
+        use windows_sys::Win32::UI::WindowsAndMessaging::SW_SHOWNORMAL;
+
+        let verb: Vec<u16> = "open\0".encode_utf16().collect();
+        let target: Vec<u16> = url.encode_utf16().chain(std::iter::once(0)).collect();
+        unsafe {
+            ShellExecuteW(
+                std::ptr::null_mut(),
+                verb.as_ptr(),
+                target.as_ptr(),
+                std::ptr::null(),
+                std::ptr::null(),
+                SW_SHOWNORMAL,
+            );
+        }
+    }
+
+    #[cfg(not(windows))]
+    let _ = url;
+}
 
 #[cfg(windows)]
 fn center_window() {

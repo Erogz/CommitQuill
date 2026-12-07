@@ -2,6 +2,26 @@
 
 All notable changes to CommitQuill are documented here. The project adheres to [Semantic Versioning 2.0.0](https://semver.org/).
 
+## [1.8.0] - 2026-12-07
+
+### Added
+
+- Local model server support: Ollama, LM Studio, Jan, KoboldCpp, and llama.cpp (`llama-server`).
+- Auto-detect: the app picks the first running server on its default port.
+- Model server picker in settings, with `Auto` as the default.
+- The startup screen lists every supported local server with a download link and model instructions.
+
+### Changed
+
+- CommitQuill no longer requires Ollama. Any supported local server works, and the model list comes from the selected server.
+- The model menu and the setup screen are provider-neutral.
+- The footer model button shows the active server next to the model.
+- The model menu header names the active server.
+
+### Fixed
+
+- Auto-detect prefers the server that has the selected model, so a second running server does not take over the selection.
+
 ## [1.7.7] - 2026-12-07
 
 ### Changed

@@ -24,6 +24,8 @@ pub struct Settings {
     pub commit_style: CommitStyle,
     #[serde(rename = "UiLanguage")]
     pub ui_language: String,
+    #[serde(rename = "Provider")]
+    pub provider: String,
 }
 
 impl Default for Settings {
@@ -34,6 +36,7 @@ impl Default for Settings {
             language: "auto".to_string(),
             commit_style: CommitStyle::FiftySeventy,
             ui_language: "en".to_string(),
+            provider: "auto".to_string(),
         }
     }
 }
@@ -86,6 +89,7 @@ mod tests {
         let settings: Settings = serde_json::from_str("{}").expect("settings");
         assert_eq!(settings.model, "qwen2.5-coder:7b");
         assert_eq!(settings.language, "auto");
+        assert_eq!(settings.provider, "auto");
         assert_eq!(settings.commit_style, CommitStyle::FiftySeventy);
     }
 
