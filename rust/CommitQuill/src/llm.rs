@@ -84,7 +84,9 @@ pub enum LlmError {
     ModelMissing(Provider, String),
     Timeout(Provider),
     Rejected(Provider, String),
-    Other(String),
+    NeedsKey(Provider),
+    Empty(Provider),
+    BadResponse(Provider, String),
 }
 
 impl fmt::Display for LlmError {
@@ -110,7 +112,19 @@ impl fmt::Display for LlmError {
             Self::Rejected(provider, message) => {
                 write!(f, "{} rejected the request. {message}", provider.label())
             }
-            Self::Other(message) => write!(f, "{message}"),
+            Self::NeedsKey(provider) => write!(
+                f,
+                "{} requires an API key. Turn off the server password.",
+                provider.label()
+            ),
+            Self::Empty(provider) => {
+                write!(f, "{} returned an empty message.", provider.label())
+            }
+            Self::BadResponse(provider, message) => write!(
+                f,
+                "{} returned an unexpected response: {message}",
+                provider.label()
+            ),
         }
     }
 }
@@ -131,10 +145,7 @@ fn map_http_error(provider: Provider, model: Option<&str>, error: ureq::Error) -
             Some(model) => LlmError::ModelMissing(provider, model.to_string()),
             None => LlmError::Unavailable(provider),
         },
-        ureq::Error::StatusCode(401 | 403) => LlmError::Other(format!(
-            "{} requires an API key. Turn off the server password.",
-            provider.label()
-        )),
+        ureq::Error::StatusCode(401 | 403) => LlmError::NeedsKey(provider),
         ureq::Error::StatusCode(code) => LlmError::Rejected(
             provider,
             format!(
@@ -214,7 +225,7 @@ fn ollama_models() -> Result<Vec<String>, LlmError> {
         })?;
 
     let body: Value = response.body_mut().read_json().map_err(|error| {
-        LlmError::Other(format!("Ollama returned an unexpected response: {error}"))
+        LlmError::BadResponse(Provider::Ollama, error.to_string())
     })?;
 
     let mut names = body["models"]
@@ -248,13 +259,13 @@ fn ollama_complete(model: &str, system: &str, user: &str) -> Result<String, LlmE
         .map_err(|error| map_http_error(Provider::Ollama, Some(model), error))?;
 
     let body: Value = response.body_mut().read_json().map_err(|error| {
-        LlmError::Other(format!("Ollama returned an unexpected response: {error}"))
+        LlmError::BadResponse(Provider::Ollama, error.to_string())
     })?;
 
     let content = body["message"]["content"].as_str().unwrap_or("").trim();
 
     if content.is_empty() {
-        return Err(LlmError::Other("Ollama returned an empty response.".to_string()));
+        return Err(LlmError::Empty(Provider::Ollama));
     }
 
     Ok(content.to_string())
@@ -268,10 +279,7 @@ fn openai_models_at(provider: Provider, base: &str) -> Result<Vec<String>, LlmEr
         .map_err(|error| map_http_error(provider, None, error))?;
 
     let body: Value = response.body_mut().read_json().map_err(|error| {
-        LlmError::Other(format!(
-            "{} returned an unexpected response: {error}",
-            provider.label()
-        ))
+        LlmError::BadResponse(provider, error.to_string())
     })?;
 
     let mut names = body["data"]
@@ -312,10 +320,7 @@ fn openai_complete_at(
         .map_err(|error| map_http_error(provider, Some(model), error))?;
 
     let body: Value = response.body_mut().read_json().map_err(|error| {
-        LlmError::Other(format!(
-            "{} returned an unexpected response: {error}",
-            provider.label()
-        ))
+        LlmError::BadResponse(provider, error.to_string())
     })?;
 
     let content = body["choices"][0]["message"]["content"]
@@ -324,10 +329,7 @@ fn openai_complete_at(
         .trim();
 
     if content.is_empty() {
-        return Err(LlmError::Other(format!(
-            "{} returned an empty response.",
-            provider.label()
-        )));
+        return Err(LlmError::Empty(provider));
     }
 
     Ok(content.to_string())

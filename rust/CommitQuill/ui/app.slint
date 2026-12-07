@@ -405,7 +405,7 @@ export component AppWindow inherits Window {
     in-out property <string> branch: "";
     in-out property <string> model: "";
     in-out property <string> message;
-    in-out property <string> status: "Choose a repository to begin.";
+    in-out property <string> status: "";
     in-out property <string> app-version: "";
     in-out property <string> update-version: "";
     in-out property <string> update-url: "";
@@ -441,10 +441,10 @@ export component AppWindow inherits Window {
     in-out property <bool> generating-done: false;
     property <length> editor-height: max(78px, measure.preferred-height + 36px);
     property <length> composer-height: 88px + editor-height + (root.busy ? 146px : 0px);
+    animate composer-height { duration: root.motion ? 180ms : 0ms; easing: ease-out; }
     in-out property <int> change-total: 0;
     in-out property <int> commit-total: 0;
-    in-out property <string> changes-label: "CHANGES · 0";
-    in-out property <string> commits-label: "RECENT COMMITS · 0";
+    in-out property <bool> motion: true;
     in-out property <[ChangeItem]> changes: [];
     in-out property <[CommitItem]> commits: [];
 
@@ -465,80 +465,6 @@ export component AppWindow inherits Window {
 
     function t(en: string, tr: string) -> string {
         return root.ui-language == "tr" ? tr : en;
-    }
-
-    function stage-label(stage: string) -> string {
-        if root.ui-language != "tr" {
-            return stage;
-        }
-        if stage == "Reading changes" {
-            return "Değişiklikler okunuyor";
-        }
-        if stage == "Preparing prompt" {
-            return "İstem hazırlanıyor";
-        }
-        if stage == "Contacting local model" {
-            return "Yerel modele bağlanılıyor";
-        }
-        if stage == "Validating message" {
-            return "Mesaj doğrulanıyor";
-        }
-        if stage == "Retrying message" {
-            return "Mesaj yeniden deneniyor";
-        }
-        if stage == "Message ready" {
-            return "Mesaj hazır";
-        }
-        return stage;
-    }
-
-    function status-label(status: string) -> string {
-        if root.ui-language != "tr" {
-            return status;
-        }
-        if status == "Ready" {
-            return "Hazır";
-        }
-        if status == "Generating..." {
-            return "Üretiliyor...";
-        }
-        if status == "Choose a project folder to start." {
-            return "Başlamak için proje klasörü seç.";
-        }
-        if status == "Choose a repository first." {
-            return "Önce bir depo seç.";
-        }
-        if status == "That folder is not inside a git repository." {
-            return "Bu klasör bir git deposunun içinde değil.";
-        }
-        if status == "Loading..." {
-            return "Yükleniyor...";
-        }
-        if status == "Refreshing..." {
-            return "Yenileniyor...";
-        }
-        if status == "Nothing to copy." {
-            return "Kopyalanacak bir şey yok.";
-        }
-        if status == "Copied to clipboard." {
-            return "Panoya kopyalandı.";
-        }
-        if status == "Could not access the clipboard." {
-            return "Panoya erişilemedi.";
-        }
-        if status == "Ctrl+Alt+G is already used by another app." {
-            return "Ctrl+Alt+G başka bir uygulama tarafından kullanılıyor.";
-        }
-        if status == "No files in this folder." {
-            return "Bu klasörde dosya yok.";
-        }
-        if status == "No changes in this repository." {
-            return "Bu depoda değişiklik yok.";
-        }
-        if status == "No tracked changes to generate from." {
-            return "Üretilecek izlenen değişiklik yok.";
-        }
-        return status;
     }
 
     function model-color(status: string) -> color {
@@ -587,7 +513,7 @@ export component AppWindow inherits Window {
         focus-on-click: true;
 
         key-pressed(event) => {
-            if (event.modifiers.control && event.text == Key.Return && !root.busy) {
+            if (event.modifiers.control && event.text == Key.Return && !root.busy && root.change-total > 0) {
                 root.generate();
                 return accept;
             }
@@ -595,6 +521,10 @@ export component AppWindow inherits Window {
                 root.style-menu-open = false;
                 root.model-menu-open = false;
                 root.settings-open = !root.settings-open;
+                return accept;
+            }
+            if (event.modifiers.control && event.text == Key.O && !root.busy) {
+                root.choose-repo();
                 return accept;
             }
             if (root.settings-open && event.text == Key.Escape) {
@@ -687,7 +617,7 @@ export component AppWindow inherits Window {
                             border-color: repo-area.has-hover && !root.busy ? #3a3a3a : #2f2f2f;
                             background: repo-area.has-hover && !root.busy ? #252525 : #202020;
                             accessible-role: button;
-                            accessible-label: "Choose project folder";
+                            accessible-label: root.t("Choose project folder", "Proje klasörü seç");
 
                         repo-area := TouchArea {
                             width: 100%;
@@ -717,7 +647,7 @@ export component AppWindow inherits Window {
 
                             Text {
                                 text: root.repo-name == "No repository"
-                                    ? root.t("No repository", "Depo seçilmedi")
+                                    ? root.t("No project folder", "Proje klasörü yok")
                                     : root.repo-name;
                                 font-size: 12px;
                                 font-weight: 600;
@@ -761,7 +691,7 @@ export component AppWindow inherits Window {
                             }
 
                             Text {
-                                text: root.t("Change", "Değiştir");
+                                text: root.t("Change folder", "Klasörü değiştir");
                                 font-size: 9.5px;
                                 color: repo-area.has-hover && !root.busy ? #d8d8d8 : #8a8a8a;
                                 height: 30px;
@@ -794,7 +724,7 @@ export component AppWindow inherits Window {
 
                         WindowControl {
                             icon: @image-url("../assets/icons/minus.svg");
-                            label: "Minimize";
+                            label: root.t("Minimize", "Simge durumuna küçült");
                             clicked => { root.minimized = true; }
                         }
 
@@ -802,13 +732,15 @@ export component AppWindow inherits Window {
                             icon: root.maximized
                                 ? @image-url("../assets/icons/square-stack.svg")
                                 : @image-url("../assets/icons/square.svg");
-                            label: root.maximized ? "Restore" : "Maximize";
+                            label: root.maximized
+                                ? root.t("Restore", "Geri yükle")
+                                : root.t("Maximize", "Tam ekran");
                             clicked => { root.maximized = !root.maximized; }
                         }
 
                         WindowControl {
                             icon: @image-url("../assets/icons/x.svg");
-                            label: "Close";
+                            label: root.t("Hide window", "Pencereyi gizle");
                             danger: true;
                             clicked => { root.hide(); }
                         }
@@ -965,12 +897,16 @@ export component AppWindow inherits Window {
                             text <=> root.message;
                             edited => { root.message-edited(); }
                             key-pressed(event) => {
-                                if (event.modifiers.control && event.text == Key.Return) {
+                                if (event.modifiers.control && event.text == Key.Return && root.change-total > 0) {
                                     root.generate();
                                     return accept;
                                 }
                                 if (event.modifiers.control && event.text == Key.Comma) {
                                     root.settings-open = !root.settings-open;
+                                    return accept;
+                                }
+                                if (event.modifiers.control && event.text == Key.O && !root.busy) {
+                                    root.choose-repo();
                                     return accept;
                                 }
                                 if (root.settings-open && event.text == Key.Escape) {
@@ -1023,7 +959,7 @@ export component AppWindow inherits Window {
                                     }
 
                                     Text {
-                                        text: root.stage-label(root.generating-stage);
+                                        text: root.generating-stage;
                                         font-size: 10px;
                                         color: #d4d4d4;
                                         vertical-alignment: center;
@@ -1071,7 +1007,7 @@ export component AppWindow inherits Window {
                                     height: 6px;
                                     background: #37e0c8;
                                     border-radius: 3px;
-                                    animate width { duration: 650ms; easing: ease-out; }
+                                    animate width { duration: root.motion ? 200ms : 0ms; easing: linear; }
                                 }
                             }
 
@@ -1112,7 +1048,7 @@ export component AppWindow inherits Window {
                                     : root.t("Generate", "Üret");
                                 icon: @image-url("../assets/icons/sparkles.svg");
                                 has-icon: true;
-                                enabled: !root.busy;
+                                enabled: !root.busy && root.change-total > 0;
                                 clicked => {
                                     focus-root.focus();
                                     root.generate();
@@ -1130,7 +1066,7 @@ export component AppWindow inherits Window {
                                 label: root.t("Copy", "Kopyala");
                                 icon: @image-url("../assets/icons/copy.svg");
                                 has-icon: true;
-                                enabled: !root.busy;
+                                enabled: !root.busy && root.message != "";
                                 clicked => {
                                     focus-root.focus();
                                     root.copy-message();
@@ -1208,7 +1144,7 @@ export component AppWindow inherits Window {
                                 width: 26px;
                                 height: 24px;
                                 icon: @image-url("../assets/icons/refresh-cw.svg");
-                                label: "Refresh changes";
+                                label: root.t("Refresh changes", "Değişiklikleri yenile");
                                 bordered: false;
                                 enabled: !root.busy;
                                 clicked => {
@@ -1250,7 +1186,7 @@ export component AppWindow inherits Window {
                     for change in root.changes : Rectangle {
                         height: 28px;
                         border-radius: 3px;
-                        background: change-row.has-hover ? #2a2d2e : #00000000;
+                        background: #00000000;
 
                         change-row := TouchArea {
                             width: 100%;
@@ -1365,7 +1301,7 @@ export component AppWindow inherits Window {
                     for commit[index] in root.commits : Rectangle {
                         height: 44px;
                         border-radius: 3px;
-                        background: commit-row.has-hover ? #232323 : #00000000;
+                        background: #00000000;
 
                         commit-row := TouchArea {
                             width: 100%;
@@ -1535,7 +1471,7 @@ export component AppWindow inherits Window {
                 PrimaryButton {
                     width: 268px;
                     height: 44px;
-                    label: root.t("Select project folder", "Proje klasörü seç");
+                    label: root.t("Choose project folder", "Proje klasörü seç");
                     icon: @image-url("../assets/icons/folder.svg");
                     has-icon: true;
                     clicked => {
@@ -1580,8 +1516,8 @@ export component AppWindow inherits Window {
                         number: "1";
                         title: root.t("Choose a project folder", "Proje klasörü seç");
                         detail: root.t(
-                            "Any folder inside a git repository. CommitQuill remembers it.",
-                            "Git deposu içindeki herhangi bir klasör. CommitQuill onu hatırlar."
+                            "Any project folder, with or without git. CommitQuill remembers it.",
+                            "Git olsun olmasın her proje klasörü. CommitQuill onu hatırlar."
                         );
                     }
 
@@ -1598,11 +1534,21 @@ export component AppWindow inherits Window {
                         number: "3";
                         title: root.t("Generate, review, copy", "Üret, gözden geçir, kopyala");
                         detail: root.t(
-                            "Edit the message if needed, then copy it or commit.",
-                            "Gerekirse mesajı düzenle, sonra kopyala veya commit et."
+                            "Edit the message if needed, then copy it.",
+                            "Gerekirse mesajı düzenle, sonra kopyala."
                         );
                     }
                 }
+            }
+
+            Text {
+                text: root.t(
+                    "Ctrl+Alt+G opens this panel anywhere. Closing the window hides it. If a tray icon is present, exit from its menu.",
+                    "Ctrl+Alt+G bu paneli her yerden açar. Pencereyi kapatmak onu gizler. Tepsi simgesi varsa çıkış onun menüsündedir."
+                );
+                font-size: 10.5px;
+                color: #8a8a8a;
+                wrap: word-wrap;
             }
 
             Rectangle {
@@ -1670,7 +1616,7 @@ export component AppWindow inherits Window {
                         text: root.provider-id == ""
                             ? root.t("No local model server", "Yerel model sunucusu yok")
                             : (root.model-status == "empty"
-                                ? root.t("No models in ", "Model yok: ") + root.provider-label
+                                ? root.t("No models in this server", "Bu sunucuda model yok")
                                 : root.provider-label + root.t(" is not running", " çalışmıyor"));
                         font-size: 26px;
                         font-weight: 600;
@@ -1719,7 +1665,7 @@ export component AppWindow inherits Window {
                 SecondaryButton {
                     width: 236px;
                     height: 44px;
-                    label: root.t("Continue without generation", "Üretim olmadan devam et");
+                    label: root.t("Write the message myself", "Mesajı kendim yazayım");
                     clicked => { root.ollama-help-dismissed = true; }
                 }
             }
@@ -1829,7 +1775,7 @@ export component AppWindow inherits Window {
                     }
 
                     Text {
-                        text: root.status-label(root.status);
+                        text: root.status;
                         font-size: 11px;
                         color: root.status-error ? #f48771 : #9d9d9d;
                         overflow: elide;
@@ -1870,7 +1816,7 @@ export component AppWindow inherits Window {
                             padding-right: 8px;
 
                             Text {
-                                text: "🎉 " + root.t("New Update! ", "Yeni Sürüm! ") + "v" + root.update-version;
+                                text: root.t("Update available", "Güncelleme var") + ": v" + root.update-version;
                                 font-size: 9.5px;
                                 font-weight: 600;
                                 color: #37e0c8;
@@ -1897,7 +1843,7 @@ export component AppWindow inherits Window {
                         border-color: model-button.has-hover ? #454545 : #333333;
                         background: model-button.has-hover ? #252525 : #202020;
                         accessible-role: button;
-                        accessible-label: "Choose local model";
+                        accessible-label: root.t("Choose local model", "Yerel model seç");
 
                         model-button := TouchArea {
                             width: 100%;
@@ -2148,7 +2094,7 @@ export component AppWindow inherits Window {
                         width: 20px;
                         height: 20px;
                         icon: @image-url("../assets/icons/refresh-cw.svg");
-                        label: "Refresh models";
+                        label: root.t("Refresh models", "Modelleri yenile");
                         bordered: true;
                         enabled: !root.models-loading;
                         clicked => {
@@ -2289,6 +2235,46 @@ export component AppWindow inherits Window {
                         }
                     }
                 }
+
+                if !root.models-loading && root.model-status != "online" : Rectangle {
+                    height: 30px;
+                    border-radius: 3px;
+
+                    setup-row := TouchArea {
+                        width: 100%;
+                        height: 100%;
+                        mouse-cursor: pointer;
+                        clicked => {
+                            root.model-menu-open = false;
+                            root.ollama-help-dismissed = false;
+                        }
+                    }
+
+                    HorizontalLayout {
+                        padding-left: 8px;
+                        padding-right: 8px;
+                        spacing: 7px;
+
+                        VerticalLayout {
+                            width: 14px;
+                            vertical-stretch: 1;
+                            alignment: center;
+
+                            Icon {
+                                source: @image-url("../assets/icons/settings.svg");
+                                size: 13px;
+                                tint: #8a8a8a;
+                            }
+                        }
+
+                        Text {
+                            text: root.t("Set up a local server", "Yerel sunucu kur");
+                            font-size: 11px;
+                            color: setup-row.has-hover ? #d8d8d8 : #b8b8b8;
+                            vertical-alignment: center;
+                        }
+                    }
+                }
             }
         }
 
@@ -2298,7 +2284,7 @@ export component AppWindow inherits Window {
             width: root.width;
             height: root.height - 76px;
             background: #1e1e1e;
-            animate x { duration: 280ms; easing: ease-out; }
+            animate x { duration: root.motion ? 280ms : 0ms; easing: ease-out; }
 
             TouchArea {
                 width: 100%;
@@ -2556,8 +2542,8 @@ export component AppWindow inherits Window {
 
                 Text {
                     text: root.t(
-                        "Changes are saved automatically.",
-                        "Değişiklikler otomatik kaydedilir."
+                        "Settings are saved automatically.",
+                        "Ayarlar otomatik kaydedilir."
                     );
                     font-size: 10.5px;
                     color: #8a8a8a;

@@ -4,6 +4,7 @@ mod git;
 mod llm;
 mod prompt;
 mod settings;
+mod text;
 mod update;
 mod validate;
 
@@ -17,6 +18,7 @@ use std::path::{Path, PathBuf};
 use std::rc::Rc;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
+use text::Lang;
 
 fn main() -> anyhow::Result<()> {
     let ui = AppWindow::new()?;
@@ -34,9 +36,23 @@ fn main() -> anyhow::Result<()> {
     ui.set_commit_language(settings.borrow().language.clone().into());
     ui.set_provider_setting(settings.borrow().provider.clone().into());
     ui.set_app_version(concat!("v", env!("CARGO_PKG_VERSION")).into());
+
+    // Ask for the system motion preference off the startup path. Nothing animates
+    // before the user interacts, so a late answer is safe.
+    let motion_ui = ui.as_weak();
+    std::thread::spawn(move || {
+        if motion_enabled() {
+            return;
+        }
+        let _ = slint::invoke_from_event_loop(move || {
+            if let Some(ui) = motion_ui.upgrade() {
+                ui.set_motion(false);
+            }
+        });
+    });
     let initial_style = settings.borrow().commit_style;
     ui.set_detailed_mode(initial_style == CommitStyle::Detailed);
-    let (counter, over) = counter_for("", initial_style);
+    let (counter, over) = counter_for("", initial_style, lang(&ui));
     ui.set_counter(counter.into());
     ui.set_counter_over(over);
 
@@ -47,7 +63,7 @@ fn main() -> anyhow::Result<()> {
         ui.set_repo_name(repo_name(&root).into());
         refresh(ui.as_weak(), root, model);
     } else {
-        ui.set_status("Choose a project folder to start.".into());
+        ui.set_status(say(&ui, "Choose a project folder to start.", "Başlamak için proje klasörü seç.").into());
     }
 
     ui.on_choose_repo({
@@ -61,14 +77,22 @@ fn main() -> anyhow::Result<()> {
             };
 
             let Some(folder) = rfd::FileDialog::new()
-                .set_title("Choose a project folder")
+                .set_title(say(&ui, "Choose a project folder", "Proje klasörü seç"))
                 .pick_folder()
             else {
                 return;
             };
 
             let Some(root) = git::find_root(&folder) else {
-                set_status(&ui, "That folder is not inside a git repository.", true);
+                set_status(
+                    &ui,
+                    say(
+                        &ui,
+                        "That folder is not inside a git repository.",
+                        "Bu klasör bir git deposunun içinde değil.",
+                    ),
+                    true,
+                );
                 return;
             };
 
@@ -86,7 +110,7 @@ fn main() -> anyhow::Result<()> {
             ui.set_branch("".into());
             ui.set_changes(ModelRc::new(VecModel::from(Vec::<ChangeItem>::new())));
             ui.set_commits(ModelRc::new(VecModel::from(Vec::<CommitItem>::new())));
-            set_status(&ui, "Loading...", false);
+            set_status(&ui, say(&ui, "Loading...", "Yükleniyor..."), false);
             refresh(ui.as_weak(), root, model);
         }
     });
@@ -106,7 +130,15 @@ fn main() -> anyhow::Result<()> {
             }
 
             let Some(path) = repo.borrow().clone() else {
-                set_status(&ui, "Choose a repository first.", true);
+                set_status(
+                    &ui,
+                    say(
+                        &ui,
+                        "Choose a project folder first.",
+                        "Önce bir proje klasörü seç.",
+                    ),
+                    true,
+                );
                 return;
             };
 
@@ -120,18 +152,21 @@ fn main() -> anyhow::Result<()> {
                 )
             };
 
-            let (counter, over) = counter_for("", style);
+            let conversation_lang = lang(&ui);
+            let (counter, over) = counter_for("", style, conversation_lang);
             ui.set_message("".into());
             ui.set_counter(counter.into());
             ui.set_counter_over(over);
-            ui.set_generating_stage("Reading changes".into());
+            ui.set_generating_stage(
+                say(&ui, "Reading changes", "Değişiklikler okunuyor").into(),
+            );
             ui.set_generating_elapsed("0s".into());
             ui.set_generating_percent("0%".into());
             ui.set_generating_progress(0.12);
             ui.set_generating_step(0);
             ui.set_generating_done(false);
             ui.set_busy(true);
-            set_status(&ui, "Generating...", false);
+            set_status(&ui, say(&ui, "Generating...", "Üretiliyor..."), false);
 
             let ui_weak = ui.as_weak();
             std::thread::spawn(move || {
@@ -165,6 +200,7 @@ fn main() -> anyhow::Result<()> {
                     &model,
                     language,
                     style,
+                    conversation_lang,
                     move |stage, value| {
                         let ui = progress_ui.clone();
                         let stage = stage.to_string();
@@ -197,7 +233,7 @@ fn main() -> anyhow::Result<()> {
 
                     match result {
                         Ok((message, warning)) => {
-                            let (counter, over) = counter_for(&message, style);
+                            let (counter, over) = counter_for(&message, style, lang(&ui));
                             ui.set_message(message.into());
                             ui.set_counter(counter.into());
                             ui.set_counter_over(over);
@@ -206,10 +242,12 @@ fn main() -> anyhow::Result<()> {
                             ui.set_generating_percent("100%".into());
                             ui.set_generating_step(3);
                             ui.set_generating_elapsed("".into());
-                            ui.set_generating_stage("Message ready".into());
+                            ui.set_generating_stage(
+                                say(&ui, "Message ready", "Mesaj hazır").into(),
+                            );
                             match warning {
                                 Some(warning) => set_status(&ui, &warning, true),
-                                None => set_status(&ui, "Ready", false),
+                                None => set_status(&ui, say(&ui, "Ready", "Hazır"), false),
                             }
 
                             let ui_weak = ui.as_weak();
@@ -224,12 +262,10 @@ fn main() -> anyhow::Result<()> {
                         }
                         Err(error) => {
                             ui.set_busy(false);
-                            if error.contains("not running") {
-                                ui.set_model_status("offline".into());
-                            } else if error.contains("not installed") {
-                                ui.set_model_status("missing".into());
+                            if let Some(status) = error.model_status {
+                                ui.set_model_status(status.into());
                             }
-                            set_status(&ui, &error, true);
+                            set_status(&ui, &error.message, true);
                         }
                     }
                 });
@@ -247,13 +283,25 @@ fn main() -> anyhow::Result<()> {
 
             let message = ui.get_message().to_string();
             if message.trim().is_empty() {
-                set_status(&ui, "Nothing to copy.", true);
+                set_status(&ui, say(&ui, "Nothing to copy.", "Kopyalanacak bir şey yok."), true);
                 return;
             }
 
             match arboard::Clipboard::new().and_then(|mut clipboard| clipboard.set_text(message)) {
-                Ok(()) => set_status(&ui, "Copied to clipboard.", false),
-                Err(_) => set_status(&ui, "Could not access the clipboard.", true),
+                Ok(()) => set_status(
+                    &ui,
+                    say(&ui, "Copied to clipboard.", "Panoya kopyalandı."),
+                    false,
+                ),
+                Err(_) => set_status(
+                    &ui,
+                    say(
+                        &ui,
+                        "Could not copy. Select the message and press Ctrl+C.",
+                        "Kopyalanamadı. Mesajı seç ve Ctrl+C'ye bas.",
+                    ),
+                    true,
+                ),
             }
         }
     });
@@ -269,13 +317,13 @@ fn main() -> anyhow::Result<()> {
 
             let style = settings.borrow().commit_style;
             let message = ui.get_message();
-            let (counter, over) = counter_for(&message, style);
+            let (counter, over) = counter_for(&message, style, lang(&ui));
             ui.set_counter(counter.into());
             ui.set_counter_over(over);
 
-            match limit_issue(&message, style) {
+            match limit_issue(&message, style, lang(&ui)) {
                 Some(issue) => set_status(&ui, &issue, true),
-                None => set_status(&ui, "Ready", false),
+                None => set_status(&ui, say(&ui, "Ready", "Hazır"), false),
             }
         }
     });
@@ -299,7 +347,7 @@ fn main() -> anyhow::Result<()> {
 
             if let Some(ui) = ui.upgrade() {
                 ui.set_detailed_mode(detailed);
-                let (counter, over) = counter_for(&ui.get_message(), style);
+                let (counter, over) = counter_for(&ui.get_message(), style, lang(&ui));
                 ui.set_counter(counter.into());
                 ui.set_counter_over(over);
             }
@@ -325,6 +373,7 @@ fn main() -> anyhow::Result<()> {
                 return;
             };
 
+            let conversation_lang = lang(&ui);
             let (configured, current) = {
                 let settings = settings.borrow();
                 (settings.provider.clone(), settings.model.clone())
@@ -333,14 +382,16 @@ fn main() -> anyhow::Result<()> {
             let ui_weak = ui.as_weak();
 
             std::thread::spawn(move || {
-                let result = resolve_models(&configured, &current).map(|(provider, models)| {
-                    let model = if models.contains(&current) {
-                        current.clone()
-                    } else {
-                        models.first().cloned().unwrap_or_default()
-                    };
-                    (provider, models, model)
-                });
+                let result = resolve_models(conversation_lang, &configured, &current).map(
+                    |(provider, models)| {
+                        let model = if models.contains(&current) {
+                            current.clone()
+                        } else {
+                            models.first().cloned().unwrap_or_default()
+                        };
+                        (provider, models, model)
+                    },
+                );
                 let _ = slint::invoke_from_event_loop(move || {
                     let Some(ui) = ui_weak.upgrade() else {
                         return;
@@ -439,12 +490,28 @@ fn main() -> anyhow::Result<()> {
             match arboard::Clipboard::new().and_then(|mut clipboard| clipboard.set_text(command)) {
                 Ok(()) => {
                     if let Some(ui) = ui.upgrade() {
-                        set_status(&ui, "Pull command copied.", false);
+                        set_status(
+                            &ui,
+                            say(
+                                &ui,
+                                "Pull command copied.",
+                                "İndirme komutu kopyalandı.",
+                            ),
+                            false,
+                        );
                     }
                 }
                 Err(_) => {
                     if let Some(ui) = ui.upgrade() {
-                        set_status(&ui, "Could not access the clipboard.", true);
+                        set_status(
+                            &ui,
+                            say(
+                                &ui,
+                                "Could not copy. Select the message and press Ctrl+C.",
+                                "Kopyalanamadı. Mesajı seç ve Ctrl+C'ye bas.",
+                            ),
+                            true,
+                        );
                     }
                 }
             }
@@ -466,7 +533,7 @@ fn main() -> anyhow::Result<()> {
             if let Some(ui) = ui.upgrade() {
                 ui.set_model(model.into());
                 ui.set_model_status("online".into());
-                set_status(&ui, "Ready", false);
+                set_status(&ui, say(&ui, "Ready", "Hazır"), false);
             }
         }
     });
@@ -483,15 +550,31 @@ fn main() -> anyhow::Result<()> {
 
             let Some(path) = repo.borrow().clone() else {
                 if ui.get_first_run() {
-                    set_status(&ui, "Choose a project folder to start.", false);
+                    set_status(
+                        &ui,
+                        say(
+                            &ui,
+                            "Choose a project folder to start.",
+                            "Başlamak için proje klasörü seç.",
+                        ),
+                        false,
+                    );
                 } else {
-                    set_status(&ui, "Choose a repository first.", true);
+                    set_status(
+                        &ui,
+                        say(
+                            &ui,
+                            "Choose a project folder first.",
+                            "Önce bir proje klasörü seç.",
+                        ),
+                        true,
+                    );
                 }
                 return;
             };
 
             let model = settings.borrow().model.clone();
-            set_status(&ui, "Refreshing...", false);
+            set_status(&ui, say(&ui, "Refreshing...", "Yenileniyor..."), false);
             refresh(ui.as_weak(), path, model);
         }
     });
@@ -577,7 +660,15 @@ fn spawn_hotkey(ui: Weak<AppWindow>) {
                 let ui = ui.clone();
                 move || {
                     if let Some(ui) = ui.upgrade() {
-                        set_status(&ui, "Ctrl+Alt+G is already used by another app.", true);
+                        set_status(
+                            &ui,
+                            say(
+                                &ui,
+                                "Ctrl+Alt+G is taken by another app. Open the panel from the app menu or tray.",
+                                "Ctrl+Alt+G başka bir uygulamada. Paneli uygulama menüsünden veya tepsi simgesinden aç.",
+                            ),
+                            true,
+                        );
                     }
                 }
             });
@@ -626,7 +717,11 @@ fn report_hotkey_failure(ui: &Weak<AppWindow>, message: String) {
         if let Some(ui) = ui.upgrade() {
             set_status(
                 &ui,
-                "Global shortcut unavailable. Start CommitQuill from the app menu.",
+                say(
+                    &ui,
+                    "Global shortcut unavailable. Start CommitQuill from the app menu.",
+                    "Global kısayol kullanılamıyor. CommitQuill'i uygulama menüsünden başlat.",
+                ),
                 true,
             );
         }
@@ -715,7 +810,15 @@ fn spawn_x11_hotkey(ui: Weak<AppWindow>) {
             let ui = ui.clone();
             move || {
                 if let Some(ui) = ui.upgrade() {
-                    set_status(&ui, "Ctrl+Alt+G is already used by another app.", true);
+                    set_status(
+                        &ui,
+                        say(
+                            &ui,
+                            "Ctrl+Alt+G is taken by another app. Open the panel from the app menu or tray.",
+                            "Ctrl+Alt+G başka bir uygulamada. Paneli uygulama menüsünden veya tepsi simgesinden aç.",
+                        ),
+                        true,
+                    );
                 }
             }
         });
@@ -752,6 +855,52 @@ fn set_status(ui: &AppWindow, message: &str, is_error: bool) {
     ui.set_status_error(is_error);
 }
 
+fn lang(ui: &AppWindow) -> Lang {
+    Lang::from_setting(&ui.get_ui_language())
+}
+
+#[cfg(windows)]
+fn motion_enabled() -> bool {
+    use windows_sys::Win32::UI::WindowsAndMessaging::{
+        SPI_GETCLIENTAREAANIMATION, SystemParametersInfoW,
+    };
+
+    let mut animations: i32 = 1;
+    let ok = unsafe {
+        SystemParametersInfoW(
+            SPI_GETCLIENTAREAANIMATION,
+            0,
+            &mut animations as *mut i32 as *mut core::ffi::c_void,
+            0,
+        )
+    };
+    ok == 0 || animations != 0
+}
+
+#[cfg(target_os = "linux")]
+fn motion_enabled() -> bool {
+    use ashpd::desktop::settings::{ReducedMotion, Settings};
+    use futures_lite::future::block_on;
+
+    block_on(async {
+        let Ok(portal) = Settings::new().await else {
+            return true;
+        };
+        match portal
+            .read::<ReducedMotion>("org.freedesktop.appearance", "reduced-motion")
+            .await
+        {
+            Ok(ReducedMotion::ReducedMotion) => false,
+            Ok(_) => true,
+            Err(_) => true,
+        }
+    })
+}
+
+fn say(ui: &AppWindow, en: &'static str, tr: &'static str) -> &'static str {
+    text::pick(lang(ui), en, tr)
+}
+
 fn refresh(ui: Weak<AppWindow>, path: PathBuf, model: String) {
     std::thread::spawn(move || {
         let result: Result<_, String> = (|| {
@@ -771,37 +920,36 @@ fn refresh(ui: Weak<AppWindow>, path: PathBuf, model: String) {
                     let change_total = changes.len();
                     let commit_total = commits.len();
 
-                    ui.set_branch(
-                        if snapshot.branch == "unknown" {
-                            "no commits".into()
-                        } else {
-                            snapshot.branch.as_str().into()
-                        },
-                    );
+                    ui.set_branch(if snapshot.branch == "unknown" {
+                        say(&ui, "no commits", "commit yok").into()
+                    } else if snapshot.branch == "no git" {
+                        say(&ui, "no git", "git yok").into()
+                    } else {
+                        snapshot.branch.as_str().into()
+                    });
                     ui.set_model(model.into());
                     ui.set_change_total(change_total as i32);
                     ui.set_commit_total(commit_total as i32);
-                    ui.set_changes_label(label("CHANGES", change_total).into());
-                    ui.set_commits_label(label("RECENT COMMITS", commit_total).into());
                     ui.set_changes(model_from_changes(changes));
                     ui.set_commits(model_from_commits(commits));
-                    set_status(
-                        &ui,
-                        if snapshot.files == 0 {
-                            if snapshot.branch == "no git" {
-                                "No files in this folder."
-                            } else if change_total == 0 {
-                                "No changes in this repository."
-                            } else {
-                                "No tracked changes to generate from."
-                            }
+                    let message = if snapshot.files == 0 {
+                        if snapshot.branch == "no git" {
+                            say(&ui, "No files in this folder.", "Bu klasörde dosya yok.")
+                        } else if change_total == 0 {
+                            say(&ui, "Ready", "Hazır")
                         } else {
-                            "Ready"
-                        },
-                        false,
-                    );
+                            say(
+                                &ui,
+                                "No tracked changes to generate from.",
+                                "Üretilecek değişiklik yok.",
+                            )
+                        }
+                    } else {
+                        say(&ui, "Ready", "Hazır")
+                    };
+                    set_status(&ui, message, false);
                 }
-                Err(error) => set_status(&ui, &error, true),
+                Err(error) => set_status(&ui, &text::git(lang(&ui), &error), true),
             }
         });
     });
@@ -832,20 +980,41 @@ fn model_from_commits(commits: Vec<git::Commit>) -> ModelRc<CommitItem> {
     ))
 }
 
-fn label(name: &str, count: usize) -> String {
-    format!("{name} · {count}")
+struct GenerateError {
+    message: String,
+    model_status: Option<&'static str>,
+}
+
+fn llm_failure(lang: Lang, error: llm::LlmError) -> GenerateError {
+    let model_status = match &error {
+        llm::LlmError::Unavailable(_) | llm::LlmError::Timeout(_) => Some("offline"),
+        llm::LlmError::ModelMissing(_, _) => Some("missing"),
+        llm::LlmError::Empty(_) => Some("empty"),
+        _ => None,
+    };
+    GenerateError {
+        message: text::llm(lang, &error),
+        model_status,
+    }
 }
 
 fn resolve_models(
+    lang: Lang,
     configured: &str,
     selected: &str,
 ) -> Result<(llm::Provider, Vec<String>), String> {
     match llm::Provider::from_id(configured) {
         Some(provider) => llm::models(provider)
             .map(|models| (provider, models))
-            .map_err(|error| error.to_string()),
-        None => llm::detect(selected)
-            .ok_or_else(|| "No local model server is running.".to_string()),
+            .map_err(|error| text::llm(lang, &error)),
+        None => llm::detect(selected).ok_or_else(|| {
+            text::pick(
+                lang,
+                "No local model server is running.",
+                "Çalışan yerel model sunucusu yok.",
+            )
+            .to_string()
+        }),
     }
 }
 
@@ -855,24 +1024,50 @@ fn generate_message(
     model: &str,
     language: Language,
     style: CommitStyle,
+    lang: Lang,
     progress: impl Fn(&str, f32),
-) -> Result<(String, Option<String>), String> {
-    progress("Reading changes", 0.15);
-    let snapshot = git::snapshot(path)?;
+) -> Result<(String, Option<String>), GenerateError> {
+    progress(
+        text::pick(lang, "Reading changes", "Değişiklikler okunuyor"),
+        0.15,
+    );
+    let snapshot = git::snapshot(path).map_err(|message| GenerateError {
+        message: text::git(lang, &message),
+        model_status: None,
+    })?;
     if snapshot.text.trim().is_empty() {
-        return Err("No tracked changes found. Stage files or edit tracked files first.".to_string());
+        return Err(GenerateError {
+            message: text::pick(
+                lang,
+                "No changes to generate from. Edit a tracked file or stage something first.",
+                "Üretilecek değişiklik yok. Önce izlenen bir dosyayı değiştir veya stage'e ekle.",
+            )
+            .to_string(),
+            model_status: None,
+        });
     }
 
-    progress("Preparing prompt", 0.35);
+    progress(
+        text::pick(lang, "Preparing prompt", "İstem hazırlanıyor"),
+        0.35,
+    );
     let (provider, model) = {
-        let (provider, models) = resolve_models(provider, model)?;
+        let (provider, models) = resolve_models(lang, provider, model).map_err(|message| {
+            GenerateError {
+                message,
+                model_status: None,
+            }
+        })?;
         let model = if models.contains(&model.to_string()) {
             model.to_string()
         } else {
-            models
-                .first()
-                .cloned()
-                .ok_or_else(|| format!("{} has no models loaded.", provider.label()))?
+            models.first().cloned().ok_or_else(|| GenerateError {
+                message: match lang {
+                    Lang::En => format!("{} has no models loaded.", provider.label()),
+                    Lang::Tr => format!("{} içinde model yüklü değil.", provider.label()),
+                },
+                model_status: Some("empty"),
+            })?
         };
         (provider, model)
     };
@@ -887,29 +1082,36 @@ fn generate_message(
     loop {
         progress(
             if attempt == 0 {
-                "Contacting local model"
+                text::pick(lang, "Contacting local model", "Yerel modele bağlanılıyor")
             } else {
-                "Retrying message"
+                text::pick(lang, "Retrying message", "Mesaj yeniden deneniyor")
             },
             if attempt == 0 { 0.55 } else { 0.92 },
         );
-        let raw = llm::complete(provider, &model, &system_prompt, &user_prompt)
-            .map_err(|error| error.to_string())?;
+        let raw =
+            llm::complete(provider, &model, &system_prompt, &user_prompt)
+                .map_err(|error| llm_failure(lang, error))?;
 
         let raw = if language == Language::Turkish {
-            progress("Translating message", 0.82);
+            progress(
+                text::pick(lang, "Translating message", "Mesaj çevriliyor"),
+                0.82,
+            );
             llm::complete(
                 provider,
                 &model,
                 &prompt::translation_system_prompt(style),
                 &raw,
             )
-            .map_err(|error| error.to_string())?
+            .map_err(|error| llm_failure(lang, error))?
         } else {
             raw
         };
 
-        progress("Validating message", 0.92);
+        progress(
+            text::pick(lang, "Validating message", "Mesaj doğrulanıyor"),
+            0.92,
+        );
         match validate::validate(&raw, style) {
             Ok(message) => {
                 let message = if style == CommitStyle::Detailed {
@@ -917,7 +1119,7 @@ fn generate_message(
                 } else {
                     message
                 };
-                progress("Ready", 1.0);
+                progress(text::pick(lang, "Ready", "Hazır"), 1.0);
                 return Ok((message, None));
             }
             Err(error) if attempt == 0 => {
@@ -926,7 +1128,7 @@ fn generate_message(
                     "\n\nYour previous reply was rejected: {error}\nReturn only a corrected commit message that follows every rule."
                 ));
             }
-            Err(error) => return Ok((raw.trim().to_string(), Some(error))),
+            Err(error) => return Ok((raw.trim().to_string(), Some(text::rule(lang, &error)))),
         }
     }
 }
@@ -946,43 +1148,63 @@ fn language(value: &str) -> Language {
     }
 }
 
-fn limit_issue(text: &str, style: CommitStyle) -> Option<String> {
+fn limit_issue(text: &str, style: CommitStyle, lang: Lang) -> Option<String> {
     if style != CommitStyle::FiftySeventy {
         return None;
     }
+
+    let english = matches!(lang, Lang::En);
 
     let subject = text.lines().next().unwrap_or("");
     let subject_length = subject.chars().count();
     if subject_length > 50 {
         let over = subject_length - 50;
-        return Some(format!(
-            "Subject exceeds the 50 character limit by {over} {}.",
-            if over == 1 { "character" } else { "characters" }
-        ));
+        return Some(if english {
+            format!(
+                "Subject exceeds the 50 character limit by {over} {}.",
+                if over == 1 { "character" } else { "characters" }
+            )
+        } else {
+            format!("Konu satırı 50 karakter sınırını {over} karakter aşıyor.")
+        });
     }
 
     for (index, line) in text.lines().skip(1).enumerate() {
         let length = line.chars().count();
         if length > 72 {
             let over = length - 72;
-            return Some(format!(
-                "Body line {} exceeds the 72 character limit by {over} {}.",
-                index + 1,
-                if over == 1 { "character" } else { "characters" }
-            ));
+            return Some(if english {
+                format!(
+                    "Body line {} exceeds the 72 character limit by {over} {}.",
+                    index + 1,
+                    if over == 1 { "character" } else { "characters" }
+                )
+            } else {
+                format!(
+                    "Gövde satırı {}, 72 karakter sınırını {over} karakter aşıyor.",
+                    index + 1
+                )
+            });
         }
     }
 
     None
 }
 
-fn counter_for(text: &str, style: CommitStyle) -> (String, bool) {
+fn counter_for(text: &str, style: CommitStyle, lang: Lang) -> (String, bool) {
     match style {
         CommitStyle::FiftySeventy => {
             let count = text.lines().next().unwrap_or("").chars().count();
             (format!("{count}/50"), count > 50)
         }
-        CommitStyle::Detailed => (format!("{} chars", text.chars().count()), false),
+        CommitStyle::Detailed => (
+            format!(
+                "{} {}",
+                text.chars().count(),
+                text::pick(lang, "chars", "karakter")
+            ),
+            false,
+        ),
     }
 }
 
@@ -992,9 +1214,9 @@ mod tests {
 
     #[test]
     fn counter_tracks_the_50_character_subject() {
-        assert_eq!(counter_for("feat: add x", CommitStyle::FiftySeventy), ("11/50".into(), false));
+        assert_eq!(counter_for("feat: add x", CommitStyle::FiftySeventy, Lang::En), ("11/50".into(), false));
         assert_eq!(
-            counter_for(&"a".repeat(51), CommitStyle::FiftySeventy),
+            counter_for(&"a".repeat(51), CommitStyle::FiftySeventy, Lang::En),
             ("51/50".into(), true)
         );
     }
@@ -1002,16 +1224,16 @@ mod tests {
     #[test]
     fn detailed_counter_has_no_limit() {
         assert_eq!(
-            counter_for("line one\nline two", CommitStyle::Detailed),
+            counter_for("line one\nline two", CommitStyle::Detailed, Lang::En),
             ("17 chars".into(), false)
         );
     }
 
     #[test]
     fn reports_the_subject_limit() {
-        let issue = limit_issue(&"a".repeat(51), CommitStyle::FiftySeventy).expect("limit issue");
+        let issue = limit_issue(&"a".repeat(51), CommitStyle::FiftySeventy, Lang::En).expect("limit issue");
         assert!(issue.contains("by 1 character"));
-        assert_eq!(limit_issue(&"a".repeat(1000), CommitStyle::Detailed), None);
+        assert_eq!(limit_issue(&"a".repeat(1000), CommitStyle::Detailed, Lang::En), None);
     }
 
     #[test]
@@ -1019,6 +1241,7 @@ mod tests {
         let issue = limit_issue(
             &format!("feat: add x\n\n{}", "a".repeat(75)),
             CommitStyle::FiftySeventy,
+            Lang::En,
         )
         .expect("limit issue");
         assert!(issue.contains("Body line 2"));
