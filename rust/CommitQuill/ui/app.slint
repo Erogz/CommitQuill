@@ -332,15 +332,15 @@ component GenStep inherits Rectangle {
                     : (root.state == 1
                         ? @image-url("../assets/icons/refresh-cw.svg")
                         : @image-url("../assets/icons/circle.svg"));
-                size: 12px;
+                size: 13px;
                 tint: root.state == 2 ? #73c991 : (root.state == 1 ? #37e0c8 : #5f5f5f);
             }
         }
 
         Text {
             text: root.label;
-            font-size: 9.5px;
-            color: root.state == 2 ? #a0a0a0 : (root.state == 1 ? #f0f0f0 : #6f6f6f);
+            font-size: 10px;
+            color: root.state == 2 ? #a9a9a9 : (root.state == 1 ? #f0f0f0 : #8a8a8a);
             vertical-alignment: center;
         }
     }
@@ -1068,17 +1068,17 @@ export component AppWindow inherits Window {
                         border-color: #333333;
 
                         VerticalLayout {
-                            padding-left: 8px;
-                            padding-right: 8px;
-                            padding-top: 6px;
-                            padding-bottom: 6px;
+                            padding-left: 10px;
+                            padding-right: 10px;
+                            padding-top: 8px;
+                            padding-bottom: 8px;
                             spacing: 5px;
 
                             HorizontalLayout {
                                 alignment: space-between;
 
                                 HorizontalLayout {
-                                    spacing: 6px;
+                                    spacing: 7px;
                                     alignment: start;
 
                                     VerticalLayout {
@@ -1094,45 +1094,67 @@ export component AppWindow inherits Window {
 
                                     Text {
                                         text: root.generating-stage;
-                                        font-size: 10px;
-                                        color: #d4d4d4;
+                                        font-size: 11px;
+                                        color: #e8e8e8;
                                         vertical-alignment: center;
                                     }
 
-                                    Text {
-                                        text: root.generating-elapsed;
-                                        font-size: 9.5px;
-                                        color: #8a8a8a;
-                                        vertical-alignment: center;
+                                    Rectangle {
+                                        height: 16px;
+                                        border-radius: 8px;
+                                        background: #2c2c2c;
+                                        visible: root.generating-elapsed != "";
+
+                                        HorizontalLayout {
+                                            padding-left: 6px;
+                                            padding-right: 6px;
+                                            alignment: center;
+
+                                            Text {
+                                                text: root.generating-elapsed;
+                                                font-size: 9.5px;
+                                                color: #b0b0b0;
+                                                vertical-alignment: center;
+                                            }
+                                        }
                                     }
                                 }
 
-                                Text {
-                                    text: root.generating-percent;
-                                    font-size: 10px;
-                                    color: #8a8a8a;
-                                    visible: !root.generating-done;
-                                    vertical-alignment: center;
-                                }
+                                HorizontalLayout {
+                                    alignment: end;
 
-                                VerticalLayout {
-                                    width: 14px;
-                                    vertical-stretch: 1;
-                                    alignment: center;
+                                    Rectangle {
+                                        width: 34px;
+                                        height: 16px;
 
-                                    Icon {
-                                        source: @image-url("../assets/icons/check.svg");
-                                        size: 15px;
-                                        tint: #37e0c8;
-                                        opacity: root.generating-done ? 1 : 0;
-                                        animate opacity { duration: 220ms; easing: ease-out; }
+                                        Text {
+                                            width: parent.width;
+                                            height: parent.height;
+                                            text: root.generating-percent;
+                                            font-size: 12px;
+                                            font-weight: 600;
+                                            color: #f0f0f0;
+                                            horizontal-alignment: right;
+                                            vertical-alignment: center;
+                                            visible: !root.generating-done;
+                                        }
+
+                                        Icon {
+                                            x: 9.5px;
+                                            y: 0.5px;
+                                            source: @image-url("../assets/icons/check.svg");
+                                            size: 15px;
+                                            tint: #73c991;
+                                            opacity: root.generating-done ? 1 : 0;
+                                            animate opacity { duration: 220ms; easing: ease-out; }
+                                        }
                                     }
                                 }
                             }
 
                             Rectangle {
                                 height: 6px;
-                                background: #333333;
+                                background: #2e2e2e;
                                 border-radius: 3px;
 
                                 Rectangle {

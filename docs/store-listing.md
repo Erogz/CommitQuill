@@ -51,13 +51,11 @@ CommitQuill works with a repository, with staged changes only, or with a folder 
 
 git, commit message, conventional commits, local model, ollama, lm studio, developer tools, offline
 
-## What's new in 1.10.0
+## What's new in 1.11.0
 
-- The settings screen is rebuilt as a row list with a teal Check for updates switch.
-- A dropdown opens in place of its button and shows the selected option at the top.
-- Settings scroll when the window is short.
-- Closing the window hides it. The tray menu exits the app.
-- Reduced motion follows the system setting.
+- A new app icon: a circular teal tile with a calligraphic cream C.
+- The tray, taskbar, and Store icon use the same mark.
+- The generation panel shows the percentage at the right edge with a clearer step list.
 
 ## Store art
 

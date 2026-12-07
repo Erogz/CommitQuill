@@ -2,6 +2,14 @@
 
 All notable changes to CommitQuill are documented here. The project adheres to [Semantic Versioning 2.0.0](https://semver.org/).
 
+## [1.11.0] - 2026-12-07
+
+### Changed
+
+- New app icon: a circular teal tile with a calligraphic cream C. The glyph is optically centered and the tile has a single clean edge.
+- The banner, MSIX assets, store art, and screenshots use the new icon.
+- The generation panel is reworked: the percentage sits at the right edge, the elapsed time is a chip, and the step list has clearer contrast.
+
 ## [1.10.0] - 2026-12-07
 
 ### Added
