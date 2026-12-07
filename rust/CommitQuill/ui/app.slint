@@ -11,9 +11,19 @@ export struct CommitItem {
     when: string,
 }
 
+component Icon inherits Image {
+    in property <length> size: 14px;
+    in property <brush> tint: #cccccc;
+    width: root.size;
+    height: root.size;
+    image-fit: contain;
+    colorize: root.tint;
+}
+
 component PrimaryButton inherits Rectangle {
     in property <string> label;
-    in property <string> icon: "";
+    in property <image> icon;
+    in property <bool> has-icon: false;
     in property <bool> enabled: true;
     callback clicked;
 
@@ -36,13 +46,17 @@ component PrimaryButton inherits Rectangle {
         alignment: center;
         spacing: 7px;
 
-        Text {
-            text: root.icon;
-            font-family: "Segoe Fluent Icons";
-            font-size: 13px;
-            color: #062a26;
-            visible: root.icon != "";
-            vertical-alignment: center;
+        VerticalLayout {
+            vertical-stretch: 1;
+            alignment: center;
+            visible: root.has-icon;
+
+            Icon {
+                source: root.icon;
+                size: 14px;
+                tint: #062a26;
+                visible: root.has-icon;
+            }
         }
 
         Text {
@@ -57,7 +71,8 @@ component PrimaryButton inherits Rectangle {
 
 component SecondaryButton inherits Rectangle {
     in property <string> label;
-    in property <string> icon: "";
+    in property <image> icon;
+    in property <bool> has-icon: false;
     in property <bool> enabled: true;
     callback clicked;
 
@@ -82,13 +97,17 @@ component SecondaryButton inherits Rectangle {
         alignment: center;
         spacing: 7px;
 
-        Text {
-            text: root.icon;
-            font-family: "Segoe Fluent Icons";
-            font-size: 13px;
-            color: #d4d4d4;
-            visible: root.icon != "";
-            vertical-alignment: center;
+        VerticalLayout {
+            vertical-stretch: 1;
+            alignment: center;
+            visible: root.has-icon;
+
+            Icon {
+                source: root.icon;
+                size: 14px;
+                tint: #d4d4d4;
+                visible: root.has-icon;
+            }
         }
 
         Text {
@@ -102,7 +121,7 @@ component SecondaryButton inherits Rectangle {
 }
 
 component IconButton inherits Rectangle {
-    in property <string> glyph;
+    in property <image> icon;
     in property <string> label: "";
     in property <bool> enabled: true;
     in property <bool> bordered: true;
@@ -127,18 +146,24 @@ component IconButton inherits Rectangle {
         clicked => { if (root.enabled) { root.clicked(); } }
     }
 
-    Text {
-        text: root.glyph;
-        font-family: "Segoe Fluent Icons";
-        font-size: 13px;
-        color: #cccccc;
-        horizontal-alignment: center;
-        vertical-alignment: center;
+    HorizontalLayout {
+        alignment: center;
+
+        VerticalLayout {
+            vertical-stretch: 1;
+            alignment: center;
+
+            Icon {
+                source: root.icon;
+                size: 16px;
+                tint: #cccccc;
+            }
+        }
     }
 }
 
 component WindowControl inherits Rectangle {
-    in property <string> glyph;
+    in property <image> icon;
     in property <string> label: "";
     in property <bool> danger: false;
     callback clicked;
@@ -156,13 +181,19 @@ component WindowControl inherits Rectangle {
         clicked => { root.clicked(); }
     }
 
-    Text {
-        text: root.glyph;
-        font-family: "Segoe Fluent Icons";
-        font-size: 10px;
-        color: root.danger && area.has-hover ? #ffffff : #cccccc;
-        horizontal-alignment: center;
-        vertical-alignment: center;
+    HorizontalLayout {
+        alignment: center;
+
+        VerticalLayout {
+            vertical-stretch: 1;
+            alignment: center;
+
+            Icon {
+                source: root.icon;
+                size: 11px;
+                tint: root.danger && area.has-hover ? #ffffff : #cccccc;
+            }
+        }
     }
 }
 
@@ -295,15 +326,14 @@ component GenStep inherits Rectangle {
             vertical-stretch: 1;
             alignment: center;
 
-            Text {
-                text: root.state == 2 ? "\u{E73E}" : (root.state == 1 ? "\u{E895}" : "\u{E738}");
-                font-family: "Segoe Fluent Icons";
-                font-size: 9px;
-                color: root.state == 2 ? #73c991 : (root.state == 1 ? #37e0c8 : #5f5f5f);
-                width: 12px;
-                height: 12px;
-                horizontal-alignment: center;
-                vertical-alignment: center;
+            Icon {
+                source: root.state == 2
+                    ? @image-url("../assets/icons/check.svg")
+                    : (root.state == 1
+                        ? @image-url("../assets/icons/refresh-cw.svg")
+                        : @image-url("../assets/icons/circle.svg"));
+                size: 12px;
+                tint: root.state == 2 ? #73c991 : (root.state == 1 ? #37e0c8 : #5f5f5f);
             }
         }
 
@@ -377,6 +407,8 @@ export component AppWindow inherits Window {
     in-out property <string> message;
     in-out property <string> status: "Choose a repository to begin.";
     in-out property <string> app-version: "";
+    in-out property <string> update-version: "";
+    in-out property <string> update-url: "";
     in-out property <bool> status-error: false;
     in-out property <string> counter: "0/50";
     in-out property <bool> counter-over: false;
@@ -427,6 +459,7 @@ export component AppWindow inherits Window {
     callback copy-ollama-command();
     callback open-provider-download(string);
     callback provider-changed(string);
+    callback open-update();
     callback ui-language-changed(string);
     callback commit-language-changed(string);
 
@@ -629,7 +662,7 @@ export component AppWindow inherits Window {
                         IconButton {
                             width: 30px;
                             height: 30px;
-                            glyph: "\u{E713}";
+                            icon: @image-url("../assets/icons/settings.svg");
                             label: root.t("Settings", "Ayarlar");
                             bordered: true;
                             clicked => {
@@ -675,15 +708,10 @@ export component AppWindow inherits Window {
                                 vertical-stretch: 1;
                                 alignment: center;
 
-                                Text {
-                                    text: "\u{E8B7}";
-                                    font-family: "Segoe Fluent Icons";
-                                    font-size: 14px;
-                                    color: #9d9d9d;
-                                    width: 16px;
-                                    height: 16px;
-                                    horizontal-alignment: center;
-                                    vertical-alignment: center;
+                                Icon {
+                                    source: @image-url("../assets/icons/folder.svg");
+                                    size: 15px;
+                                    tint: #9d9d9d;
                                 }
                             }
 
@@ -744,15 +772,10 @@ export component AppWindow inherits Window {
                                 vertical-stretch: 1;
                                 alignment: center;
 
-                                Text {
-                                    text: "\u{E76C}";
-                                    font-family: "Segoe Fluent Icons";
-                                    font-size: 9px;
-                                    color: #8a8a8a;
-                                    width: 10px;
-                                    height: 16px;
-                                    horizontal-alignment: center;
-                                    vertical-alignment: center;
+                                Icon {
+                                    source: @image-url("../assets/icons/chevron-right.svg");
+                                    size: 10px;
+                                    tint: #8a8a8a;
                                 }
                             }
                         }
@@ -770,19 +793,21 @@ export component AppWindow inherits Window {
                         alignment: end;
 
                         WindowControl {
-                            glyph: "\u{E921}";
+                            icon: @image-url("../assets/icons/minus.svg");
                             label: "Minimize";
                             clicked => { root.minimized = true; }
                         }
 
                         WindowControl {
-                            glyph: root.maximized ? "\u{E923}" : "\u{E922}";
+                            icon: root.maximized
+                                ? @image-url("../assets/icons/square-stack.svg")
+                                : @image-url("../assets/icons/square.svg");
                             label: root.maximized ? "Restore" : "Maximize";
                             clicked => { root.maximized = !root.maximized; }
                         }
 
                         WindowControl {
-                            glyph: "\u{E8BB}";
+                            icon: @image-url("../assets/icons/x.svg");
                             label: "Close";
                             danger: true;
                             clicked => { root.hide(); }
@@ -829,15 +854,16 @@ export component AppWindow inherits Window {
                                 spacing: 6px;
                                 alignment: start;
 
-                                Text {
-                                    text: "\u{E70F}";
-                                    font-family: "Segoe Fluent Icons";
-                                    font-size: 12px;
-                                    color: #8a8a8a;
+                                VerticalLayout {
                                     width: 12px;
-                                    height: 20px;
-                                    horizontal-alignment: center;
-                                    vertical-alignment: center;
+                                    vertical-stretch: 1;
+                                    alignment: center;
+
+                                    Icon {
+                                        source: @image-url("../assets/icons/pencil.svg");
+                                        size: 13px;
+                                        tint: #8a8a8a;
+                                    }
                                 }
 
                                 Text {
@@ -858,15 +884,16 @@ export component AppWindow inherits Window {
                                     spacing: 4px;
                                     alignment: start;
 
-                                    Text {
-                                        text: "\u{E8D2}";
-                                        font-family: "Segoe Fluent Icons";
-                                        font-size: 10px;
-                                        color: root.counter-over ? #f48771 : #8a8a8a;
+                                    VerticalLayout {
                                         width: 10px;
-                                        height: 20px;
-                                        horizontal-alignment: center;
-                                        vertical-alignment: center;
+                                        vertical-stretch: 1;
+                                        alignment: center;
+
+                                        Icon {
+                                            source: @image-url("../assets/icons/type.svg");
+                                            size: 11px;
+                                            tint: root.counter-over ? #f48771 : #8a8a8a;
+                                        }
                                     }
 
                                     Text {
@@ -892,15 +919,16 @@ export component AppWindow inherits Window {
                                     spacing: 4px;
                                     alignment: start;
 
-                                    Text {
-                                        text: "\u{E8FD}";
-                                        font-family: "Segoe Fluent Icons";
-                                        font-size: 10px;
-                                        color: #8a8a8a;
+                                    VerticalLayout {
                                         width: 10px;
-                                        height: 20px;
-                                        horizontal-alignment: center;
-                                        vertical-alignment: center;
+                                        vertical-stretch: 1;
+                                        alignment: center;
+
+                                        Icon {
+                                            source: @image-url("../assets/icons/list.svg");
+                                            size: 11px;
+                                            tint: #8a8a8a;
+                                        }
                                     }
 
                                     Text {
@@ -987,15 +1015,10 @@ export component AppWindow inherits Window {
                                         vertical-stretch: 1;
                                         alignment: center;
 
-                                        Text {
-                                            text: "\u{E895}";
-                                            font-family: "Segoe Fluent Icons";
-                                            font-size: 12px;
-                                            color: #37e0c8;
-                                            width: 12px;
-                                            height: 12px;
-                                            horizontal-alignment: center;
-                                            vertical-alignment: center;
+                                        Icon {
+                                            source: @image-url("../assets/icons/refresh-cw.svg");
+                                            size: 13px;
+                                            tint: #37e0c8;
                                         }
                                     }
 
@@ -1022,17 +1045,18 @@ export component AppWindow inherits Window {
                                     vertical-alignment: center;
                                 }
 
-                                Text {
-                                    text: "\u{E73E}";
-                                    font-family: "Segoe Fluent Icons";
-                                    font-size: 14px;
-                                    color: #37e0c8;
+                                VerticalLayout {
                                     width: 14px;
-                                    height: 20px;
-                                    horizontal-alignment: center;
-                                    vertical-alignment: center;
-                                    opacity: root.generating-done ? 1 : 0;
-                                    animate opacity { duration: 220ms; easing: ease-out; }
+                                    vertical-stretch: 1;
+                                    alignment: center;
+
+                                    Icon {
+                                        source: @image-url("../assets/icons/check.svg");
+                                        size: 15px;
+                                        tint: #37e0c8;
+                                        opacity: root.generating-done ? 1 : 0;
+                                        animate opacity { duration: 220ms; easing: ease-out; }
+                                    }
                                 }
                             }
 
@@ -1086,7 +1110,8 @@ export component AppWindow inherits Window {
                                 label: root.busy
                                     ? root.t("Generating...", "Üretiliyor...")
                                     : root.t("Generate", "Üret");
-                                icon: "\u{E945}";
+                                icon: @image-url("../assets/icons/sparkles.svg");
+                                has-icon: true;
                                 enabled: !root.busy;
                                 clicked => {
                                     focus-root.focus();
@@ -1103,7 +1128,8 @@ export component AppWindow inherits Window {
                                 width: 100%;
                                 height: 100%;
                                 label: root.t("Copy", "Kopyala");
-                                icon: "\u{E8C8}";
+                                icon: @image-url("../assets/icons/copy.svg");
+                                has-icon: true;
                                 enabled: !root.busy;
                                 clicked => {
                                     focus-root.focus();
@@ -1120,7 +1146,8 @@ export component AppWindow inherits Window {
                                 width: 100%;
                                 height: 100%;
                                 label: root.t("Message style", "Mesaj stili");
-                                icon: "\u{E713}";
+                                icon: @image-url("../assets/icons/settings.svg");
+                                has-icon: true;
                                 enabled: !root.busy;
                                 clicked => {
                                     focus-root.focus();
@@ -1161,15 +1188,10 @@ export component AppWindow inherits Window {
                                 spacing: 6px;
                                 alignment: start;
 
-                                Text {
-                                    text: "\u{E8A5}";
-                                    font-family: "Segoe Fluent Icons";
-                                    font-size: 12px;
-                                    color: #8a8a8a;
-                                    width: 12px;
-                                    height: 30px;
-                                    horizontal-alignment: center;
-                                    vertical-alignment: center;
+                                Icon {
+                                    source: @image-url("../assets/icons/file.svg");
+                                    size: 13px;
+                                    tint: #8a8a8a;
                                 }
 
                                 Text {
@@ -1185,7 +1207,7 @@ export component AppWindow inherits Window {
                             IconButton {
                                 width: 26px;
                                 height: 24px;
-                                glyph: "\u{E72C}";
+                                icon: @image-url("../assets/icons/refresh-cw.svg");
                                 label: "Refresh changes";
                                 bordered: false;
                                 enabled: !root.busy;
@@ -1209,15 +1231,10 @@ export component AppWindow inherits Window {
                                 vertical-stretch: 1;
                                 alignment: center;
 
-                                Text {
-                                    text: "\u{E946}";
-                                    font-family: "Segoe Fluent Icons";
-                                    font-size: 13px;
-                                    color: #8a8a8a;
-                                    width: 16px;
-                                    height: 16px;
-                                    horizontal-alignment: center;
-                                    vertical-alignment: center;
+                                Icon {
+                                    source: @image-url("../assets/icons/info.svg");
+                                    size: 14px;
+                                    tint: #8a8a8a;
                                 }
                             }
 
@@ -1250,15 +1267,10 @@ export component AppWindow inherits Window {
                                 vertical-stretch: 1;
                                 alignment: center;
 
-                                Text {
-                                    text: "\u{E8A5}";
-                                    font-family: "Segoe Fluent Icons";
-                                    font-size: 12px;
-                                    color: #8a8a8a;
-                                    width: 14px;
-                                    height: 16px;
-                                    horizontal-alignment: center;
-                                    vertical-alignment: center;
+                                Icon {
+                                    source: @image-url("../assets/icons/file.svg");
+                                    size: 13px;
+                                    tint: #8a8a8a;
                                 }
                             }
 
@@ -1295,15 +1307,16 @@ export component AppWindow inherits Window {
                             spacing: 6px;
                             alignment: start;
 
-                            Text {
-                                text: "\u{E81C}";
-                                font-family: "Segoe Fluent Icons";
-                                font-size: 12px;
-                                color: #8a8a8a;
+                            VerticalLayout {
                                 width: 12px;
-                                height: 30px;
-                                horizontal-alignment: center;
-                                vertical-alignment: center;
+                                vertical-stretch: 1;
+                                alignment: center;
+
+                                Icon {
+                                    source: @image-url("../assets/icons/history.svg");
+                                    size: 13px;
+                                    tint: #8a8a8a;
+                                }
                             }
 
                             Text {
@@ -1329,15 +1342,10 @@ export component AppWindow inherits Window {
                                 vertical-stretch: 1;
                                 alignment: center;
 
-                                Text {
-                                    text: "\u{E946}";
-                                    font-family: "Segoe Fluent Icons";
-                                    font-size: 13px;
-                                    color: #8a8a8a;
-                                    width: 16px;
-                                    height: 16px;
-                                    horizontal-alignment: center;
-                                    vertical-alignment: center;
+                                Icon {
+                                    source: @image-url("../assets/icons/info.svg");
+                                    size: 14px;
+                                    tint: #8a8a8a;
                                 }
                             }
 
@@ -1528,7 +1536,8 @@ export component AppWindow inherits Window {
                     width: 268px;
                     height: 44px;
                     label: root.t("Select project folder", "Proje klasörü seç");
-                    icon: "\u{E8B7}";
+                    icon: @image-url("../assets/icons/folder.svg");
+                    has-icon: true;
                     clicked => {
                         focus-root.focus();
                         root.choose-repo();
@@ -1604,15 +1613,16 @@ export component AppWindow inherits Window {
                 spacing: 7px;
                 alignment: start;
 
-                Text {
-                    text: "\u{E946}";
-                    font-family: "Segoe Fluent Icons";
-                    font-size: 12px;
-                    color: #8a8a8a;
+                VerticalLayout {
                     width: 14px;
-                    height: 16px;
-                    horizontal-alignment: center;
-                    vertical-alignment: center;
+                    vertical-stretch: 1;
+                    alignment: center;
+
+                    Icon {
+                        source: @image-url("../assets/icons/info.svg");
+                        size: 13px;
+                        tint: #8a8a8a;
+                    }
                 }
 
                 Text {
@@ -1698,7 +1708,8 @@ export component AppWindow inherits Window {
                     width: 200px;
                     height: 44px;
                     label: root.t("Check again", "Tekrar kontrol et");
-                    icon: "\u{E72C}";
+                    icon: @image-url("../assets/icons/refresh-cw.svg");
+                    has-icon: true;
                     clicked => {
                         focus-root.focus();
                         root.refresh-models();
@@ -1762,7 +1773,7 @@ export component AppWindow inherits Window {
                             IconButton {
                                 width: 24px;
                                 height: 24px;
-                                glyph: "\u{E8C8}";
+                                icon: @image-url("../assets/icons/copy.svg");
                                 label: root.t("Copy command", "Komutu kopyala");
                                 bordered: false;
                                 visible: item.id == "ollama";
@@ -1810,15 +1821,10 @@ export component AppWindow inherits Window {
                         vertical-stretch: 1;
                         alignment: center;
 
-                        Text {
-                            text: "\u{E946}";
-                            font-family: "Segoe Fluent Icons";
-                            font-size: 12px;
-                            color: root.status-error ? #f48771 : #8a8a8a;
-                            width: 14px;
-                            height: 14px;
-                            horizontal-alignment: center;
-                            vertical-alignment: center;
+                        Icon {
+                            source: @image-url("../assets/icons/info.svg");
+                            size: 13px;
+                            tint: root.status-error ? #f48771 : #8a8a8a;
                         }
                     }
 
@@ -1837,6 +1843,41 @@ export component AppWindow inherits Window {
                     font-size: 9.5px;
                     color: #6f6f6f;
                     vertical-alignment: center;
+                }
+
+                if root.update-version != "" : VerticalLayout {
+                    vertical-stretch: 1;
+                    alignment: center;
+
+                    Rectangle {
+                        height: 20px;
+                        border-radius: 4px;
+                        border-width: 1px;
+                        border-color: #2b5a54;
+                        background: update-area.has-hover ? #1b4a44 : #123a36;
+                        accessible-role: button;
+                        accessible-label: root.t("Update available", "Güncelleme var");
+
+                        update-area := TouchArea {
+                            width: 100%;
+                            height: 100%;
+                            mouse-cursor: pointer;
+                            clicked => { root.open-update(); }
+                        }
+
+                        HorizontalLayout {
+                            padding-left: 8px;
+                            padding-right: 8px;
+
+                            Text {
+                                text: "🎉 " + root.t("New Update! ", "Yeni Sürüm! ") + "v" + root.update-version;
+                                font-size: 9.5px;
+                                font-weight: 600;
+                                color: #37e0c8;
+                                vertical-alignment: center;
+                            }
+                        }
+                    }
                 }
 
                 HorizontalLayout {
@@ -1910,15 +1951,18 @@ export component AppWindow inherits Window {
                                 vertical-alignment: center;
                             }
 
-                            Text {
-                                text: root.model-menu-open ? "\u{E70E}" : "\u{E70D}";
-                                font-family: "Segoe Fluent Icons";
-                                font-size: 9px;
-                                color: #8a8a8a;
+                            VerticalLayout {
                                 width: 10px;
-                                height: 24px;
-                                horizontal-alignment: center;
-                                vertical-alignment: center;
+                                vertical-stretch: 1;
+                                alignment: center;
+
+                                Icon {
+                                    source: root.model-menu-open
+                                        ? @image-url("../assets/icons/chevron-up.svg")
+                                        : @image-url("../assets/icons/chevron-down.svg");
+                                    size: 10px;
+                                    tint: #8a8a8a;
+                                }
                             }
                         }
                     }
@@ -1977,15 +2021,16 @@ export component AppWindow inherits Window {
                         padding-right: 8px;
                         spacing: 8px;
 
-                        Text {
-                            text: "\u{E73E}";
-                            font-family: "Segoe Fluent Icons";
-                            font-size: 12px;
-                            color: !root.detailed-mode ? #37e0c8 : #00000000;
+                        VerticalLayout {
                             width: 14px;
-                            height: 40px;
-                            horizontal-alignment: center;
-                            vertical-alignment: center;
+                            vertical-stretch: 1;
+                            alignment: center;
+
+                            Icon {
+                                source: @image-url("../assets/icons/check.svg");
+                                size: 13px;
+                                tint: !root.detailed-mode ? #37e0c8 : #00000000;
+                            }
                         }
 
                         VerticalLayout {
@@ -2031,15 +2076,16 @@ export component AppWindow inherits Window {
                         padding-right: 8px;
                         spacing: 8px;
 
-                        Text {
-                            text: "\u{E73E}";
-                            font-family: "Segoe Fluent Icons";
-                            font-size: 12px;
-                            color: root.detailed-mode ? #37e0c8 : #00000000;
+                        VerticalLayout {
                             width: 14px;
-                            height: 40px;
-                            horizontal-alignment: center;
-                            vertical-alignment: center;
+                            vertical-stretch: 1;
+                            alignment: center;
+
+                            Icon {
+                                source: @image-url("../assets/icons/check.svg");
+                                size: 13px;
+                                tint: root.detailed-mode ? #37e0c8 : #00000000;
+                            }
                         }
 
                         VerticalLayout {
@@ -2101,7 +2147,7 @@ export component AppWindow inherits Window {
                     IconButton {
                         width: 20px;
                         height: 20px;
-                        glyph: "\u{E72C}";
+                        icon: @image-url("../assets/icons/refresh-cw.svg");
                         label: "Refresh models";
                         bordered: true;
                         enabled: !root.models-loading;
@@ -2124,14 +2170,10 @@ export component AppWindow inherits Window {
                             vertical-stretch: 1;
                             alignment: center;
 
-                            Text {
-                                text: "\u{E895}";
-                                font-family: "Segoe Fluent Icons";
-                                font-size: 13px;
-                                color: #37e0c8;
-                                width: 14px;
-                                horizontal-alignment: center;
-                                vertical-alignment: center;
+                            Icon {
+                                source: @image-url("../assets/icons/refresh-cw.svg");
+                                size: 14px;
+                                tint: #37e0c8;
                             }
                         }
 
@@ -2223,15 +2265,16 @@ export component AppWindow inherits Window {
                                 padding-right: 8px;
                                 spacing: 7px;
 
-                                Text {
-                                    text: "\u{E73E}";
-                                    font-family: "Segoe Fluent Icons";
-                                    font-size: 12px;
-                                    color: model == root.model ? #37e0c8 : #00000000;
+                                VerticalLayout {
                                     width: 14px;
-                                    height: 30px;
-                                    horizontal-alignment: center;
-                                    vertical-alignment: center;
+                                    vertical-stretch: 1;
+                                    alignment: center;
+
+                                    Icon {
+                                        source: @image-url("../assets/icons/check.svg");
+                                        size: 13px;
+                                        tint: model == root.model ? #37e0c8 : #00000000;
+                                    }
                                 }
 
                                 Text {
@@ -2280,7 +2323,7 @@ export component AppWindow inherits Window {
                         IconButton {
                             width: 30px;
                             height: 30px;
-                            glyph: "\u{E72B}";
+                            icon: @image-url("../assets/icons/arrow-left.svg");
                             label: root.t("Back", "Geri");
                             clicked => { root.settings-open = false; }
                         }
