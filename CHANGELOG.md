@@ -2,6 +2,20 @@
 
 All notable changes to CommitQuill are documented here. The project adheres to [Semantic Versioning 2.0.0](https://semver.org/).
 
+## [1.7.7] - 2026-12-07
+
+### Changed
+
+- Recent commits shows the last 5 commits only.
+- The changes list shows staged files only when staged changes exist, otherwise it shows every change.
+
+### Fixed
+
+- Selecting Turkish as the commit language now produces a Turkish message. The local model output is translated after generation.
+- When the local model keeps returning an invalid message, the output is shown with a warning instead of being discarded.
+- The setup and uninstall windows open in the center of the screen.
+- The icon in the Ollama check row is vertically centered with its text.
+
 ## [1.7.6] - 2026-12-07
 
 ### Fixed

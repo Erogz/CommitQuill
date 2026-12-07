@@ -96,6 +96,21 @@ pub fn user_prompt(diff: &DiffSnapshot, subjects: &[String], language: Language)
     prompt
 }
 
+pub fn translation_system_prompt(style: CommitStyle) -> String {
+    let length_rule = match style {
+        CommitStyle::FiftySeventy => {
+            "HARD LIMIT: the first line must be at most 50 characters in total, including the type and scope. Shorten the Turkish description when the translation would exceed 50 characters and never drop the type or the scope. HARD LIMIT: each body line must be at most 72 characters."
+        }
+        CommitStyle::Detailed => {
+            "Keep the detailed body structure, bullet points, and every emoji."
+        }
+    };
+
+    format!(
+        "You translate git commit messages to Turkish. Keep the Conventional Commits header exactly: type, optional scope, optional breaking marker, optional emoji, then the description. Keep every emoji and any BREAKING CHANGE footer. Translate the subject and the body into natural, idiomatic Turkish and keep the technical meaning. Do not add or remove bullet points. Translate every markdown heading: ### Changed becomes ### Değişen, ### Fixed becomes ### Düzeltilen, ### Added becomes ### Eklenen, ### Removed becomes ### Kaldırılan. Never keep an English heading. {length_rule} Reply with the translated message only. No explanations, no code fences. Never use em dashes or en dashes."
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -142,6 +157,16 @@ mod tests {
         assert!(detailed.contains("no character limit"));
         assert!(detailed.contains("at least one relevant emoji"));
         assert!(detailed.contains("detailed body"));
+    }
+
+    #[test]
+    fn translates_the_message_for_turkish() {
+        let standard = translation_system_prompt(CommitStyle::FiftySeventy);
+        let detailed = translation_system_prompt(CommitStyle::Detailed);
+
+        assert!(standard.contains("Turkish"));
+        assert!(standard.contains("50 characters"));
+        assert!(detailed.contains("every emoji"));
     }
 
     #[test]

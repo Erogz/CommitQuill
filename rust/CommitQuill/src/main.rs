@@ -192,7 +192,7 @@ fn main() -> anyhow::Result<()> {
                     };
 
                     match result {
-                        Ok(message) => {
+                        Ok((message, warning)) => {
                             let (counter, over) = counter_for(&message, style);
                             ui.set_message(message.into());
                             ui.set_counter(counter.into());
@@ -203,7 +203,10 @@ fn main() -> anyhow::Result<()> {
                             ui.set_generating_step(3);
                             ui.set_generating_elapsed("".into());
                             ui.set_generating_stage("Message ready".into());
-                            set_status(&ui, "Ready", false);
+                            match warning {
+                                Some(warning) => set_status(&ui, &warning, true),
+                                None => set_status(&ui, "Ready", false),
+                            }
 
                             let ui_weak = ui.as_weak();
                             slint::Timer::single_shot(
@@ -507,7 +510,7 @@ fn refresh(ui: Weak<AppWindow>, path: PathBuf, model: String) {
         let result: Result<_, String> = (|| {
             let snapshot = git::snapshot(&path)?;
             let changes = git::changes(&snapshot.repo);
-            let commits = git::recent_commits(&snapshot.repo, 12);
+            let commits = git::recent_commits(&snapshot.repo, 5);
             Ok((snapshot, changes, commits))
         })();
 
@@ -592,7 +595,7 @@ fn generate_message(
     language: Language,
     style: CommitStyle,
     progress: impl Fn(&str, f32),
-) -> Result<String, String> {
+) -> Result<(String, Option<String>), String> {
     progress("Reading changes", 0.15);
     let snapshot = git::snapshot(path)?;
     if snapshot.text.trim().is_empty() {
@@ -620,6 +623,14 @@ fn generate_message(
         let raw = ollama::complete(model, &system_prompt, &user_prompt)
             .map_err(|error| error.to_string())?;
 
+        let raw = if language == Language::Turkish {
+            progress("Translating message", 0.82);
+            ollama::complete(model, &prompt::translation_system_prompt(style), &raw)
+                .map_err(|error| error.to_string())?
+        } else {
+            raw
+        };
+
         progress("Validating message", 0.92);
         match validate::validate(&raw, style) {
             Ok(message) => {
@@ -629,7 +640,7 @@ fn generate_message(
                     message
                 };
                 progress("Ready", 1.0);
-                return Ok(message);
+                return Ok((message, None));
             }
             Err(error) if attempt == 0 => {
                 attempt = 1;
@@ -637,7 +648,7 @@ fn generate_message(
                     "\n\nYour previous reply was rejected: {error}\nReturn only a corrected commit message that follows every rule."
                 ));
             }
-            Err(error) => return Err(error),
+            Err(error) => return Ok((raw.trim().to_string(), Some(error))),
         }
     }
 }

@@ -1927,15 +1927,19 @@ export component AppWindow inherits Window {
                         spacing: 7px;
                         alignment: center;
 
-                        Text {
-                            text: "\u{E895}";
-                            font-family: "Segoe Fluent Icons";
-                            font-size: 13px;
-                            color: #37e0c8;
-                            width: 14px;
-                            height: 20px;
-                            horizontal-alignment: center;
-                            vertical-alignment: center;
+                        VerticalLayout {
+                            vertical-stretch: 1;
+                            alignment: center;
+
+                            Text {
+                                text: "\u{E895}";
+                                font-family: "Segoe Fluent Icons";
+                                font-size: 13px;
+                                color: #37e0c8;
+                                width: 14px;
+                                horizontal-alignment: center;
+                                vertical-alignment: center;
+                            }
                         }
 
                         Text {

@@ -270,10 +270,36 @@ pub fn snapshot(path: &Path) -> Result<DiffSnapshot, String> {
 }
 
 fn parse_changes(text: &str) -> Vec<Change> {
-    let mut changes = Vec::new();
-    let mut entries = text.split('\0');
+    let entries = parse_status(text);
+    let staged_only = entries
+        .iter()
+        .any(|entry| entry.index != ' ' && entry.index != '?');
 
-    while let Some(entry) = entries.next() {
+    entries
+        .into_iter()
+        .filter(|entry| !staged_only || (entry.index != ' ' && entry.index != '?'))
+        .map(|entry| Change {
+            name: entry.name,
+            status: if staged_only {
+                status_char(entry.index, ' ')
+            } else {
+                status_char(entry.index, entry.worktree)
+            },
+        })
+        .collect()
+}
+
+struct StatusEntry {
+    index: char,
+    worktree: char,
+    name: String,
+}
+
+fn parse_status(text: &str) -> Vec<StatusEntry> {
+    let mut entries = Vec::new();
+    let mut raw = text.split('\0');
+
+    while let Some(entry) = raw.next() {
         if entry.len() < 4 {
             continue;
         }
@@ -284,18 +310,18 @@ fn parse_changes(text: &str) -> Vec<Change> {
         let path = &entry[3..];
 
         if matches!(index, 'R' | 'C') || matches!(worktree, 'R' | 'C') {
-            entries.next();
+            raw.next();
         }
 
         let path = path.trim_end_matches('/');
-        let name = path.rsplit('/').next().unwrap_or(path).to_string();
-        changes.push(Change {
-            name,
-            status: status_char(index, worktree),
+        entries.push(StatusEntry {
+            index,
+            worktree,
+            name: path.rsplit('/').next().unwrap_or(path).to_string(),
         });
     }
 
-    changes
+    entries
 }
 
 fn status_char(index: char, worktree: char) -> char {
@@ -538,6 +564,28 @@ mod tests {
 
         assert!(changes.contains(&Change { name: "a.txt".to_string(), status: 'M' }));
         assert!(changes.contains(&Change { name: "new file.txt".to_string(), status: 'U' }));
+    }
+
+    #[test]
+    fn lists_only_staged_changes_when_any_are_staged() {
+        let repo = Repo::new();
+        repo.write("a.txt", "one\n");
+        repo.write("b.txt", "one\n");
+        repo.commit("init");
+        repo.write("a.txt", "one\ntwo\n");
+        repo.git(&["add", "a.txt"]);
+        repo.write("b.txt", "one\ntwo\n");
+        repo.write("new file.txt", "new\n");
+
+        let changes = changes(repo.path());
+
+        assert_eq!(
+            changes,
+            vec![Change {
+                name: "a.txt".to_string(),
+                status: 'M'
+            }]
+        );
     }
 
     #[test]
