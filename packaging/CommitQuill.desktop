@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=CommitQuill
+Comment=Write commit messages with a local model
+Exec=CommitQuill
+Icon=commitquill
+Terminal=false
+Categories=Development;Utility;
+Keywords=git;commit;conventional;
+StartupWMClass=CommitQuill

@@ -4,6 +4,7 @@ mod git;
 mod llm;
 mod prompt;
 mod settings;
+mod update;
 mod validate;
 
 slint::include_modules!();
@@ -396,6 +397,19 @@ fn main() -> anyhow::Result<()> {
         }
     });
 
+    ui.on_open_update({
+        let ui = ui.as_weak();
+
+        move || {
+            if let Some(ui) = ui.upgrade() {
+                let url = ui.get_update_url().to_string();
+                if !url.is_empty() {
+                    open_url(&url);
+                }
+            }
+        }
+    });
+
     ui.on_provider_changed({
         let ui = ui.as_weak();
         let settings = settings.clone();
@@ -521,10 +535,32 @@ fn main() -> anyhow::Result<()> {
     });
     ui.invoke_refresh_models();
     spawn_hotkey(ui.as_weak());
+
+    if !is_packaged() {
+        let ui_weak = ui.as_weak();
+        std::thread::spawn(move || {
+            if let Some(update) = update::check(env!("CARGO_PKG_VERSION")) {
+                let _ = slint::invoke_from_event_loop(move || {
+                    if let Some(ui) = ui_weak.upgrade() {
+                        ui.set_update_version(update.version.into());
+                        ui.set_update_url(update.url.into());
+                    }
+                });
+            }
+        });
+    }
+
     slint::run_event_loop()?;
     Ok(())
 }
 
+fn is_packaged() -> bool {
+    std::env::current_exe()
+        .map(|path| path.to_string_lossy().contains("\\WindowsApps\\"))
+        .unwrap_or(false)
+}
+
+#[cfg(windows)]
 fn spawn_hotkey(ui: Weak<AppWindow>) {
     std::thread::spawn(move || unsafe {
         use windows_sys::Win32::Foundation::HWND;
@@ -566,6 +602,147 @@ fn spawn_hotkey(ui: Weak<AppWindow>) {
 
             TranslateMessage(&message);
             DispatchMessageW(&message);
+        }
+    });
+}
+
+#[cfg(target_os = "linux")]
+fn spawn_hotkey(ui: Weak<AppWindow>) {
+    if std::env::var("XDG_SESSION_TYPE")
+        .map(|value| value.eq_ignore_ascii_case("wayland"))
+        .unwrap_or(false)
+    {
+        spawn_wayland_hotkey(ui);
+    } else {
+        spawn_x11_hotkey(ui);
+    }
+}
+
+#[cfg(target_os = "linux")]
+fn report_hotkey_failure(ui: &Weak<AppWindow>, message: String) {
+    eprintln!("hotkey: {message}");
+    let ui = ui.clone();
+    let _ = slint::invoke_from_event_loop(move || {
+        if let Some(ui) = ui.upgrade() {
+            set_status(
+                &ui,
+                "Global shortcut unavailable. Start CommitQuill from the app menu.",
+                true,
+            );
+        }
+    });
+}
+
+#[cfg(target_os = "linux")]
+fn spawn_wayland_hotkey(ui: Weak<AppWindow>) {
+    use ashpd::desktop::CreateSessionOptions;
+    use ashpd::desktop::global_shortcuts::{
+        BindShortcutsOptions, GlobalShortcuts, NewShortcut,
+    };
+    use futures_lite::{StreamExt, future::block_on};
+
+    std::thread::spawn(move || {
+        block_on(async move {
+            let proxy = match GlobalShortcuts::new().await {
+                Ok(proxy) => proxy,
+                Err(error) => {
+                    report_hotkey_failure(&ui, format!("global shortcuts portal unavailable: {error}"));
+                    return;
+                }
+            };
+            let session = match proxy.create_session(CreateSessionOptions::default()).await {
+                Ok(session) => session,
+                Err(error) => {
+                    report_hotkey_failure(&ui, format!("portal session failed: {error}"));
+                    return;
+                }
+            };
+            let shortcut = NewShortcut::new("toggle", "Show or hide CommitQuill")
+                .preferred_trigger("CTRL+ALT+g");
+            let request = match proxy
+                .bind_shortcuts(&session, &[shortcut], None, BindShortcutsOptions::default())
+                .await
+            {
+                Ok(request) => request,
+                Err(error) => {
+                    report_hotkey_failure(&ui, format!("portal bind failed: {error}"));
+                    return;
+                }
+            };
+            if let Err(error) = request.response() {
+                report_hotkey_failure(&ui, format!("portal shortcut request not granted: {error}"));
+                return;
+            }
+            let mut activated = match proxy.receive_activated().await {
+                Ok(activated) => activated,
+                Err(error) => {
+                    report_hotkey_failure(&ui, format!("portal activation stream failed: {error}"));
+                    return;
+                }
+            };
+            while let Some(event) = activated.next().await {
+                if event.shortcut_id() != "toggle" {
+                    continue;
+                }
+                let ui = ui.clone();
+                let _ = slint::invoke_from_event_loop(move || {
+                    if let Some(ui) = ui.upgrade() {
+                        if ui.window().is_visible() {
+                            let _ = ui.hide();
+                        } else {
+                            let _ = ui.show();
+                            ui.invoke_refresh();
+                        }
+                    }
+                });
+            }
+        });
+    });
+}
+
+#[cfg(target_os = "linux")]
+fn spawn_x11_hotkey(ui: Weak<AppWindow>) {
+    use global_hotkey::hotkey::{Code, HotKey, Modifiers};
+    use global_hotkey::{GlobalHotKeyEvent, GlobalHotKeyManager, HotKeyState};
+
+    // The manager must be created on the main thread before the event loop on X11.
+    let Ok(manager) = GlobalHotKeyManager::new() else {
+        return;
+    };
+    let hotkey = HotKey::new(Some(Modifiers::CONTROL | Modifiers::ALT), Code::KeyG);
+    if manager.register(hotkey).is_err() {
+        let _ = slint::invoke_from_event_loop({
+            let ui = ui.clone();
+            move || {
+                if let Some(ui) = ui.upgrade() {
+                    set_status(&ui, "Ctrl+Alt+G is already used by another app.", true);
+                }
+            }
+        });
+        return;
+    }
+
+    // Keep the manager alive for the whole process.
+    Box::leak(Box::new(manager));
+
+    std::thread::spawn(move || {
+        let receiver = GlobalHotKeyEvent::receiver();
+        while let Ok(event) = receiver.recv() {
+            if event.state != HotKeyState::Pressed || event.id != hotkey.id() {
+                continue;
+            }
+
+            let ui = ui.clone();
+            let _ = slint::invoke_from_event_loop(move || {
+                if let Some(ui) = ui.upgrade() {
+                    if ui.window().is_visible() {
+                        let _ = ui.hide();
+                    } else {
+                        let _ = ui.show();
+                        ui.invoke_refresh();
+                    }
+                }
+            });
         }
     });
 }
@@ -966,7 +1143,9 @@ fn open_url(url: &str) {
     }
 
     #[cfg(not(windows))]
-    let _ = url;
+    {
+        let _ = std::process::Command::new("xdg-open").arg(url).spawn();
+    }
 }
 
 #[cfg(windows)]
