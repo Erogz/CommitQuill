@@ -89,6 +89,108 @@ pub fn validate(raw: &str, style: CommitStyle) -> Result<String, String> {
     Ok(text)
 }
 
+/// Drops a scope that is just the repository name. Models outside the biggest
+/// sizes tend to copy the repository name from the prompt into the scope, and a
+/// `feat(my-repo):` subject reads worse than no scope at all.
+pub fn drop_repository_scope(message: String, repository: &str) -> String {
+    let (first, body) = match message.split_once('\n') {
+        Some((first, rest)) => (first, Some(rest.to_string())),
+        None => (message.as_str(), None),
+    };
+
+    let Some((head, description)) = first.split_once(": ") else {
+        return message;
+    };
+
+    let (head, bang) = match head.strip_suffix('!') {
+        Some(head) => (head, "!"),
+        None => (head, ""),
+    };
+
+    let Some((kind, rest)) = head.split_once('(') else {
+        return message;
+    };
+    let Some(scope) = rest.strip_suffix(')') else {
+        return message;
+    };
+
+    if normalize_scope(scope) != normalize_scope(repository) {
+        return message;
+    }
+
+    let rebuilt = format!("{kind}{bang}: {description}");
+    match body {
+        Some(body) => format!("{rebuilt}\n{body}"),
+        None => rebuilt,
+    }
+}
+
+const DOC_EXTENSIONS: [&str; 7] = ["md", "markdown", "txt", "rst", "adoc", "asciidoc", "org"];
+
+/// Reads the changed paths out of a unified diff and reports whether the diff
+/// touches any file that is not documentation. Returns None when the diff
+/// carries no path, so the caller can skip the check instead of guessing.
+pub fn code_files_changed(diff: &str) -> Option<bool> {
+    let mut found = false;
+    let mut code = false;
+
+    for line in diff.lines() {
+        let Some(rest) = line.strip_prefix("diff --git ") else {
+            continue;
+        };
+        let Some(path) = rest.split_whitespace().last() else {
+            continue;
+        };
+        found = true;
+        if !is_documentation(path.strip_prefix("b/").unwrap_or(path)) {
+            code = true;
+        }
+    }
+
+    found.then_some(code)
+}
+
+fn is_documentation(path: &str) -> bool {
+    let lower = path.to_ascii_lowercase();
+
+    if lower.starts_with("docs/") {
+        return true;
+    }
+
+    let name = lower.rsplit('/').next().unwrap_or(&lower);
+    if name.starts_with("readme") || name.starts_with("changelog") || name.starts_with("license") {
+        return true;
+    }
+
+    match lower.rsplit_once('.') {
+        Some((_, extension)) => DOC_EXTENSIONS.contains(&extension),
+        None => false,
+    }
+}
+
+/// Returns a rejection message when the subject uses `docs` for a diff that
+/// also changes code. The rejection feeds the existing retry loop, which is the
+/// only lever strong enough to change the model's choice of type.
+pub fn docs_type_mismatch(message: &str, code_files: Option<bool>) -> Option<String> {
+    if code_files != Some(true) {
+        return None;
+    }
+
+    if subject_type(message).as_deref() == Some("docs") {
+        return Some("the diff changes code, so 'docs' is not the right type".to_string());
+    }
+
+    None
+}
+
+fn subject_type(message: &str) -> Option<String> {
+    let first = message.lines().next()?.trim();
+    let end = first.find(['(', ':', '!'])?;
+    let kind = first[..end].trim().to_ascii_lowercase();
+
+    (!kind.is_empty()).then_some(kind)
+}
+
 fn normalize_scope(scope: &str) -> String {
     let mut normalized = String::new();
 
@@ -394,6 +496,60 @@ mod tests {
     fn rejects_code_fences_in_the_body() {
         let message = "feat: add x\n\n```rust\nlet x = 1;\n```";
         assert!(validate_standard(message).is_err());
+    }
+
+    #[test]
+    fn detects_code_changes_in_a_diff() {
+        let docs_only = "diff --git a/README.md b/README.md\n--- a/README.md\n+++ b/README.md";
+        let with_code = "diff --git a/src/cart.ts b/src/cart.ts\n--- a/src/cart.ts\n+++ b/src/cart.ts";
+
+        assert_eq!(code_files_changed(docs_only), Some(false));
+        assert_eq!(code_files_changed(with_code), Some(true));
+        assert_eq!(code_files_changed("+let x = 1;"), None);
+    }
+
+    #[test]
+    fn treats_the_docs_folder_as_documentation() {
+        let diff = "diff --git a/docs/logo.png b/docs/logo.png";
+        assert_eq!(code_files_changed(diff), Some(false));
+    }
+
+    #[test]
+    fn rejects_docs_for_a_diff_that_changes_code() {
+        assert!(docs_type_mismatch("docs: add a section", Some(true)).is_some());
+        assert!(docs_type_mismatch("docs(site): add a section", Some(true)).is_some());
+        assert!(docs_type_mismatch("docs: add a section", Some(false)).is_none());
+        assert!(docs_type_mismatch("docs: add a section", None).is_none());
+        assert!(docs_type_mismatch("feat(cart): add an empty check", Some(true)).is_none());
+    }
+
+    #[test]
+    fn drops_the_repository_name_from_the_scope() {
+        let message = "feat(demo): add cart total\n\n- one".to_string();
+
+        assert_eq!(
+            drop_repository_scope(message.clone(), "demo"),
+            "feat: add cart total\n\n- one"
+        );
+        assert_eq!(drop_repository_scope(message.clone(), "other"), message);
+    }
+
+    #[test]
+    fn keeps_a_real_scope_and_the_breaking_marker() {
+        assert_eq!(
+            drop_repository_scope("feat(cart)!: drop the total helper".to_string(), "demo"),
+            "feat(cart)!: drop the total helper"
+        );
+        assert_eq!(
+            drop_repository_scope("feat(Demo)!: drop the total helper".to_string(), "demo"),
+            "feat!: drop the total helper"
+        );
+    }
+
+    #[test]
+    fn leaves_subjects_without_a_scope_alone() {
+        let message = "feat: add cart total".to_string();
+        assert_eq!(drop_repository_scope(message.clone(), "demo"), message);
     }
 
     #[test]

@@ -8,3 +8,4 @@ build-setup.ps1
 SETUP.md
 dist/
 build-msix.ps1
+.impeccable

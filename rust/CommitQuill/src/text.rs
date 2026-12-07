@@ -4,14 +4,29 @@ use crate::llm::{LlmError, Provider};
 pub enum Lang {
     En,
     Tr,
+    De,
+    Es,
+    Fr,
 }
 
 impl Lang {
     pub fn from_setting(value: &str) -> Self {
-        if value.eq_ignore_ascii_case("tr") {
-            Lang::Tr
-        } else {
-            Lang::En
+        match value.to_ascii_lowercase().as_str() {
+            "tr" => Lang::Tr,
+            "de" => Lang::De,
+            "es" => Lang::Es,
+            "fr" => Lang::Fr,
+            _ => Lang::En,
+        }
+    }
+
+    pub fn code(self) -> &'static str {
+        match self {
+            Lang::En => "en",
+            Lang::Tr => "tr",
+            Lang::De => "de",
+            Lang::Es => "es",
+            Lang::Fr => "fr",
         }
     }
 }
@@ -20,10 +35,15 @@ pub fn pick(lang: Lang, en: &'static str, tr: &'static str) -> &'static str {
     match lang {
         Lang::Tr => tr,
         Lang::En => en,
+        other => crate::i18n::lookup(other.code(), en).unwrap_or(en),
     }
 }
 
 pub fn llm(lang: Lang, error: &LlmError) -> String {
+    if !matches!(lang, Lang::En | Lang::Tr) {
+        return llm_other(lang, error);
+    }
+
     let english = matches!(lang, Lang::En);
 
     match error {
@@ -120,6 +140,10 @@ pub fn llm(lang: Lang, error: &LlmError) -> String {
 }
 
 pub fn rule(lang: Lang, message: &str) -> String {
+    if !matches!(lang, Lang::En | Lang::Tr) {
+        return rule_other(lang, message);
+    }
+
     let english = matches!(lang, Lang::En);
 
     if message == "empty response" {
@@ -151,6 +175,14 @@ pub fn rule(lang: Lang, message: &str) -> String {
             "The scope is not closed."
         } else {
             "Kapsam parantezi kapatılmamış."
+        }
+        .to_string();
+    }
+    if message == "the diff changes code, so 'docs' is not the right type" {
+        return if english {
+            "The diff changes code, so 'docs' is not the right type."
+        } else {
+            "Diff kod değiştiriyor, bu yüzden 'docs' doğru tür değil."
         }
         .to_string();
     }
@@ -192,6 +224,10 @@ pub fn rule(lang: Lang, message: &str) -> String {
 }
 
 pub fn git(lang: Lang, message: &str) -> String {
+    if !matches!(lang, Lang::En | Lang::Tr) {
+        return git_other(lang, message);
+    }
+
     let english = matches!(lang, Lang::En);
 
     if let Some(detail) = message.strip_prefix("Could not run git: ") {
@@ -213,17 +249,173 @@ pub fn git(lang: Lang, message: &str) -> String {
     message.to_string()
 }
 
+fn llm_other(lang: Lang, error: &LlmError) -> String {
+    let unavailable = |en: &'static str| pick(lang, en, "").to_string();
+
+    match error {
+        LlmError::Unavailable(provider) => match provider {
+            Provider::Ollama => unavailable("Ollama is not running. Start it with: ollama serve"),
+            Provider::LmStudio => {
+                unavailable("LM Studio is not running. Start the local server in LM Studio.")
+            }
+            Provider::Jan => unavailable("Jan is not running. Start the local API server in Jan."),
+            Provider::KoboldCpp => {
+                unavailable("KoboldCpp is not running. Open KoboldCpp with a model loaded.")
+            }
+            Provider::LlamaCpp => {
+                unavailable("llama.cpp is not running. Start llama-server with a model loaded.")
+            }
+        },
+        LlmError::ModelMissing(provider, model) => match lang {
+            Lang::Es => match provider {
+                Provider::Ollama => {
+                    format!("El modelo '{model}' no está instalado. Ejecuta: ollama pull {model}")
+                }
+                _ => format!(
+                    "El modelo '{model}' no está instalado en {}. Cárgalo allí.",
+                    provider.label()
+                ),
+            },
+            Lang::Fr => match provider {
+                Provider::Ollama => {
+                    format!("Le modèle '{model}' n'est pas installé. Exécutez : ollama pull {model}")
+                }
+                _ => format!(
+                    "Le modèle '{model}' n'est pas installé dans {}. Chargez-le là-bas.",
+                    provider.label()
+                ),
+            },
+            _ => match provider {
+                Provider::Ollama => {
+                    format!("Modell '{model}' ist nicht installiert. Führe aus: ollama pull {model}")
+                }
+                _ => format!(
+                    "Modell '{model}' ist in {} nicht installiert. Lade es dort.",
+                    provider.label()
+                ),
+            },
+        },
+        LlmError::Timeout(provider) => match lang {
+            Lang::Es => format!("{} no respondió a tiempo.", provider.label()),
+            Lang::Fr => format!("{} n'a pas répondu à temps.", provider.label()),
+            _ => format!("{} hat nicht rechtzeitig geantwortet.", provider.label()),
+        },
+        LlmError::Rejected(provider, message) => match lang {
+            Lang::Es => format!("{} rechazó la solicitud. {message}", provider.label()),
+            Lang::Fr => format!("{} a refusé la requête. {message}", provider.label()),
+            _ => format!("{} hat die Anfrage abgelehnt. {message}", provider.label()),
+        },
+        LlmError::NeedsKey(provider) => match lang {
+            Lang::Es => format!(
+                "{} requiere una clave API. Desactiva la contraseña del servidor.",
+                provider.label()
+            ),
+            Lang::Fr => format!(
+                "{} exige une clé API. Désactivez le mot de passe du serveur.",
+                provider.label()
+            ),
+            _ => format!(
+                "{} verlangt einen API-Schlüssel. Schalte das Serverpasswort ab.",
+                provider.label()
+            ),
+        },
+        LlmError::Empty(provider) => match lang {
+            Lang::Es => format!("{} devolvió un mensaje vacío.", provider.label()),
+            Lang::Fr => format!("{} a renvoyé un message vide.", provider.label()),
+            _ => format!("{} hat eine leere Nachricht zurückgegeben.", provider.label()),
+        },
+        LlmError::BadResponse(provider, message) => match lang {
+            Lang::Es => format!("{} devolvió una respuesta inesperada: {message}", provider.label()),
+            Lang::Fr => format!("{} a renvoyé une réponse inattendue : {message}", provider.label()),
+            _ => format!("{} hat unerwartet geantwortet: {message}", provider.label()),
+        },
+    }
+}
+
+fn rule_other(lang: Lang, message: &str) -> String {
+    let static_message = match message {
+        "empty response" => Some("The model returned an empty message."),
+        "the first line is not a valid Conventional Commit subject" => {
+            Some("The first line is not a valid Conventional Commit subject.")
+        }
+        "the description is empty" => Some("The description is empty."),
+        "the scope is not closed" => Some("The scope is not closed."),
+        "the diff changes code, so 'docs' is not the right type" => {
+            Some("The diff changes code, so 'docs' is not the right type.")
+        }
+        "the subject is longer than 50 characters" => Some("The subject is longer than 50 characters."),
+        "the response contains code fences" => Some("The message contains code fences."),
+        _ => None,
+    };
+
+    if let Some(key) = static_message {
+        return pick(lang, key, "").to_string();
+    }
+
+    if let Some(kind) = message
+        .strip_prefix('\'')
+        .and_then(|rest| rest.strip_suffix("' is not a Conventional Commits type"))
+    {
+        return match lang {
+            Lang::Es => format!("'{kind}' no es un tipo válido de Conventional Commits."),
+            Lang::Fr => format!("'{kind}' n'est pas un type Conventional Commits valide."),
+            _ => format!("'{kind}' ist kein gültiger Conventional-Commits-Typ."),
+        };
+    }
+    if let Some(line) = message.strip_prefix("a body line is longer than 72 characters: ") {
+        return match lang {
+            Lang::Es => format!("Una línea del cuerpo supera los 72 caracteres: {line}"),
+            Lang::Fr => format!("Une ligne du corps dépasse 72 caractères : {line}"),
+            _ => format!("Eine Textzeile ist länger als 72 Zeichen: {line}"),
+        };
+    }
+
+    message.to_string()
+}
+
+fn git_other(lang: Lang, message: &str) -> String {
+    if let Some(detail) = message.strip_prefix("Could not run git: ") {
+        return match lang {
+            Lang::Es => format!("No se pudo ejecutar git: {detail}"),
+            Lang::Fr => format!("Impossible d'exécuter git : {detail}"),
+            _ => format!("git konnte nicht ausgeführt werden: {detail}"),
+        };
+    }
+    if message == "Not a folder." {
+        return match lang {
+            Lang::Es => "Esto no es una carpeta.".to_string(),
+            Lang::Fr => "Ce n'est pas un dossier.".to_string(),
+            _ => "Das ist kein Ordner.".to_string(),
+        };
+    }
+
+    message.to_string()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
 
     #[test]
-    fn picks_both_languages() {
+    fn picks_all_languages() {
         assert_eq!(pick(Lang::En, "Ready", "Hazır"), "Ready");
         assert_eq!(pick(Lang::Tr, "Ready", "Hazır"), "Hazır");
+        assert_eq!(pick(Lang::De, "Ready", "Hazır"), "Bereit");
+        assert_eq!(pick(Lang::De, "Not a known key", "x"), "Not a known key");
         assert_eq!(Lang::from_setting("TR"), Lang::Tr);
+        assert_eq!(Lang::from_setting("de"), Lang::De);
         assert_eq!(Lang::from_setting("en"), Lang::En);
         assert_eq!(Lang::from_setting("auto"), Lang::En);
+    }
+
+    #[test]
+    fn localizes_rule_errors_in_german() {
+        assert_eq!(
+            rule(Lang::De, "empty response"),
+            "Das Modell hat eine leere Nachricht zurückgegeben."
+        );
+        assert!(rule(Lang::De, "'foo' is not a Conventional Commits type").contains("foo"));
+        assert!(rule(Lang::De, "a body line is longer than 72 characters: abc").contains("abc"));
     }
 
     #[test]

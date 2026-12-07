@@ -546,6 +546,8 @@ export component AppWindow inherits Window {
     in-out property <bool> ollama-help-dismissed: false;
     in-out property <string> provider-setting: "auto";
     in-out property <bool> check-updates: true;
+    in-out property <bool> emoji: true;
+    callback emoji-changed(bool);
     in-out property <string> provider-id: "";
     in-out property <string> provider-label: "";
     property <[ProviderItem]> provider-list: [
@@ -587,8 +589,475 @@ export component AppWindow inherits Window {
     callback ui-language-changed(string);
     callback commit-language-changed(string);
 
+    // BEGIN GERMAN FUNCTIONS
+    function tDe1(en: string) -> string {
+        if en == " is not running" { return " läuft nicht"; }
+        if en == "50 char subject, 72 char body" { return "Betreff 50 Zeichen, Text 72 Zeichen"; }
+        if en == "50/72 rule" { return "50/72-Regel"; }
+        if en == "Any project folder, with or without git. CommitQuill remembers it." { return "Jeder Projektordner, mit oder ohne git. CommitQuill merkt ihn sich."; }
+        if en == "App language" { return "App-Sprache"; }
+        if en == "Ask GitHub Releases once at startup." { return "Fragt beim Start einmal GitHub Releases."; }
+        if en == "Auto" { return "Automatisch"; }
+        if en == "Back" { return "Zurück"; }
+        if en == "CHANGES" { return "ÄNDERUNGEN"; }
+        if en == "COMMIT MESSAGE" { return "COMMIT-NACHRICHT"; }
+        if en == "Change folder" { return "Ordner ändern"; }
+        if en == "Check again" { return "Erneut prüfen"; }
+        if en == "Check for updates" { return "Nach Updates suchen"; }
+        if en == "Checking Ollama..." { return "Ollama wird geprüft..."; }
+        if en == "Choose a project folder" { return "Projektordner wählen"; }
+        if en == "Choose a project folder first." { return "Wähle zuerst einen Projektordner."; }
+        return tDe2(en);
+    }
+
+    function tDe2(en: string) -> string {
+        if en == "Choose a project folder to start." { return "Wähle einen Projektordner zum Starten."; }
+        if en == "Choose local model" { return "Lokales Modell wählen"; }
+        if en == "Choose model" { return "Modell wählen"; }
+        if en == "Choose project folder" { return "Projektordner wählen"; }
+        if en == "Commit language" { return "Commit-Sprache"; }
+        if en == "CommitQuill reads your git diff and drafts a Conventional Commits message with a local model." { return "CommitQuill liest dein git diff und schreibt daraus eine Conventional-Commits-Nachricht mit einem lokalen Modell."; }
+        if en == "CommitQuill writes messages with a local model server. Start one you already have, or install one below, then check again." { return "CommitQuill schreibt Nachrichten mit einem lokalen Modellserver. Starte einen vorhandenen oder installiere unten einen und prüfe dann erneut."; }
+        if en == "Contacting local model" { return "Lokales Modell wird kontaktiert"; }
+        if en == "Copied to clipboard." { return "In die Zwischenablage kopiert."; }
+        if en == "Copy" { return "Kopieren"; }
+        if en == "Copy command" { return "Befehl kopieren"; }
+        if en == "Could not copy. Select the message and press Ctrl+C." { return "Kopieren fehlgeschlagen. Markiere die Nachricht und drücke Strg+C."; }
+        if en == "Ctrl+Alt+G is taken by another app. Open the panel from the app menu or tray." { return "Strg+Alt+G ist von einer anderen App belegt. Öffne das Fenster über das App-Menü oder das Tray."; }
+        if en == "Ctrl+Alt+G opens this panel anywhere. Closing the window hides it. If a tray icon is present, exit from its menu." { return "Strg+Alt+G öffnet dieses Fenster überall. Schließen blendet es aus. Beende die App über das Menü des Tray-Symbols."; }
+        if en == "Detailed" { return "Detailliert"; }
+        if en == "Detailed message" { return "Detaillierte Nachricht"; }
+        return tDe3(en);
+    }
+
+    function tDe3(en: string) -> string {
+        if en == "Download" { return "Herunterladen"; }
+        if en == "Edit the message if needed, then copy it." { return "Bearbeite die Nachricht bei Bedarf und kopiere sie dann."; }
+        if en == "Emoji in detailed messages" { return "Emoji in detaillierten Nachrichten"; }
+        if en == "English" { return "Englisch"; }
+        if en == "General" { return "Allgemein"; }
+        if en == "Generate" { return "Erzeugen"; }
+        if en == "Generate, review, copy" { return "Erzeugen, prüfen, kopieren"; }
+        if en == "Generating..." { return "Wird erzeugt..."; }
+        if en == "HOW IT WORKS" { return "SO FUNKTIONIERT ES"; }
+        if en == "Hide window" { return "Fenster ausblenden"; }
+        if en == "Global shortcut unavailable. Start CommitQuill from the app menu." { return "Globaler Shortcut nicht verfügbar. Starte CommitQuill über das App-Menü."; }
+        if en == "LOCAL MODEL SERVERS" { return "LOKALE MODELLSERVER"; }
+        if en == "LOCAL MODELS" { return "LOKALE MODELLE"; }
+        if en == "Language of buttons and labels." { return "Sprache von Schaltflächen und Beschriftungen."; }
+        if en == "Language of generated messages." { return "Sprache der erzeugten Nachrichten."; }
+        if en == "Language, messages, model server, and updates." { return "Sprache, Nachrichten, Modellserver und Updates."; }
+        return tDe4(en);
+    }
+
+    function tDe4(en: string) -> string {
+        if en == "Loading..." { return "Wird geladen..."; }
+        if en == "MESSAGE STYLE" { return "NACHRICHTENSTIL"; }
+        if en == "Maximize" { return "Maximieren"; }
+        if en == "Message ready" { return "Nachricht bereit"; }
+        if en == "Message style" { return "Nachrichtenstil"; }
+        if en == "Minimize" { return "Minimieren"; }
+        if en == "Model server" { return "Modellserver"; }
+        if en == "Model server unavailable" { return "Modellserver nicht erreichbar"; }
+        if en == "No changes in this repository." { return "Keine Änderungen in diesem Repository."; }
+        if en == "No changes to generate from. Edit a tracked file or stage something first." { return "Keine Änderungen zum Erzeugen. Ändere eine verfolgte Datei oder stage etwas."; }
+        if en == "No commits yet." { return "Noch keine Commits."; }
+        if en == "No files in this folder." { return "Keine Dateien in diesem Ordner."; }
+        if en == "No limit, richer body, emojis" { return "Kein Limit, ausführlicher Text, Emojis"; }
+        if en == "No local model server" { return "Kein lokaler Modellserver"; }
+        if en == "No local model server is running." { return "Es läuft kein lokaler Modellserver."; }
+        if en == "No models in this server" { return "Keine Modelle auf diesem Server"; }
+        return tDe5(en);
+    }
+
+    function tDe5(en: string) -> string {
+        if en == "No models installed" { return "Keine Modelle installiert"; }
+        if en == "No project folder" { return "Kein Projektordner"; }
+        if en == "No tracked changes to generate from." { return "Keine verfolgten Änderungen zum Erzeugen."; }
+        if en == "Nothing to copy." { return "Nichts zu kopieren."; }
+        if en == "Off" { return "Aus"; }
+        if en == "Ollama, LM Studio, Jan, KoboldCpp or llama.cpp. Your diff never leaves this PC." { return "Ollama, LM Studio, Jan, KoboldCpp oder llama.cpp. Dein Diff verlässt diesen PC nie."; }
+        if en == "On" { return "An"; }
+        if en == "Open it with a model loaded" { return "Mit geladenem Modell öffnen"; }
+        if en == "Pick a local model" { return "Lokales Modell wählen"; }
+        if en == "Preparing prompt" { return "Prompt wird vorbereitet"; }
+        if en == "Press Ctrl+Alt+G any time to open CommitQuill." { return "Drücke jederzeit Strg+Alt+G, um CommitQuill zu öffnen."; }
+        if en == "Pull command copied." { return "Pull-Befehl kopiert."; }
+        if en == "RECENT COMMITS" { return "LETZTE COMMITS"; }
+        if en == "Reading changes" { return "Änderungen werden gelesen"; }
+        if en == "Ready" { return "Bereit"; }
+        if en == "Refresh changes" { return "Änderungen aktualisieren"; }
+        return tDe6(en);
+    }
+
+    function tDe6(en: string) -> string {
+        if en == "Refresh models" { return "Modelle aktualisieren"; }
+        if en == "Refreshing..." { return "Wird aktualisiert..."; }
+        if en == "Restore" { return "Wiederherstellen"; }
+        if en == "Retrying message" { return "Nachricht wird erneut erzeugt"; }
+        if en == "Run llama-server with a model" { return "llama-server mit einem Modell starten"; }
+        if en == "Run: ollama pull qwen2.5-coder:7b" { return "Ausführen: ollama pull qwen2.5-coder:7b"; }
+        if en == "Set up a local server" { return "Lokalen Server einrichten"; }
+        if en == "Settings" { return "Einstellungen"; }
+        if en == "Settings are saved automatically." { return "Einstellungen werden automatisch gespeichert."; }
+        if en == "Start here. Nothing is generated until you pick a folder." { return "Hier starten. Erst mit einem Ordner wird etwas erzeugt."; }
+        if en == "Start the local API server" { return "Lokalen API-Server starten"; }
+        if en == "Start the local server" { return "Lokalen Server starten"; }
+        if en == "Start the server, or install the one you already use, then check again." { return "Starte den Server oder installiere den, den du schon nutzt, und prüfe dann erneut."; }
+        if en == "Start the subject and every bullet with an emoji." { return "Beginnt Betreff und jeden Punkt mit einem Emoji."; }
+        if en == "That folder is not inside a git repository." { return "Dieser Ordner liegt in keinem git-Repository."; }
+        if en == "The server is running, but it has no models. Load a model there, then check again." { return "Der Server läuft, hat aber keine Modelle. Lade dort ein Modell und prüfe dann erneut."; }
+        return tDe7(en);
+    }
+
+    function tDe7(en: string) -> string {
+        if en == "Translating message" { return "Nachricht wird übersetzt"; }
+        if en == "Turn changes into commit messages" { return "Änderungen werden zu Commit-Nachrichten"; }
+        if en == "Update available" { return "Update verfügbar"; }
+        if en == "Validating message" { return "Nachricht wird geprüft"; }
+        if en == "Where CommitQuill sends the prompt." { return "Wohin CommitQuill den Prompt sendet."; }
+        if en == "Write a commit message, or generate one from the diff." { return "Schreibe eine Commit-Nachricht oder erzeuge eine aus dem Diff."; }
+        if en == "Write the message myself" { return "Nachricht selbst schreiben"; }
+        if en == "chars" { return "Zeichen"; }
+        if en == "no commits" { return "keine Commits"; }
+        if en == "no git" { return "kein git"; }
+        if en == "The model returned an empty message." { return "Das Modell hat eine leere Nachricht zurückgegeben."; }
+        if en == "The first line is not a valid Conventional Commit subject." { return "Die erste Zeile ist kein gültiger Conventional-Commits-Betreff."; }
+        if en == "The description is empty." { return "Die Beschreibung ist leer."; }
+        if en == "The scope is not closed." { return "Der Bereich ist nicht geschlossen."; }
+        if en == "The diff changes code, so 'docs' is not the right type." { return "Der Diff ändert Code, daher ist 'docs' nicht der richtige Typ."; }
+        if en == "The subject is longer than 50 characters." { return "Der Betreff ist länger als 50 Zeichen."; }
+        return tDe8(en);
+    }
+
+    function tDe8(en: string) -> string {
+        if en == "The message contains code fences." { return "Die Nachricht enthält Codeblöcke."; }
+        if en == "This is not a folder." { return "Das ist kein Ordner."; }
+        if en == "Ollama is not running. Start it with: ollama serve" { return "Ollama läuft nicht. Starte es mit: ollama serve"; }
+        if en == "LM Studio is not running. Start the local server in LM Studio." { return "LM Studio läuft nicht. Starte den lokalen Server in LM Studio."; }
+        if en == "Jan is not running. Start the local API server in Jan." { return "Jan läuft nicht. Starte den lokalen API-Server in Jan."; }
+        if en == "KoboldCpp is not running. Open KoboldCpp with a model loaded." { return "KoboldCpp läuft nicht. Öffne KoboldCpp mit geladenem Modell."; }
+        if en == "llama.cpp is not running. Start llama-server with a model loaded." { return "llama.cpp läuft nicht. Starte llama-server mit geladenem Modell."; }
+        return en;
+    }
+
+    function tEs1(en: string) -> string {
+        if en == " is not running" { return " no está en ejecución"; }
+        if en == "50 char subject, 72 char body" { return "Asunto 50, cuerpo 72"; }
+        if en == "50/72 rule" { return "Regla 50/72"; }
+        if en == "Any project folder, with or without git. CommitQuill remembers it." { return "Cualquier carpeta de proyecto, con o sin git. CommitQuill la recuerda."; }
+        if en == "App language" { return "Idioma de la app"; }
+        if en == "Ask GitHub Releases once at startup." { return "Consulta GitHub Releases una vez al iniciar."; }
+        if en == "Auto" { return "Automático"; }
+        if en == "Back" { return "Atrás"; }
+        if en == "CHANGES" { return "CAMBIOS"; }
+        if en == "COMMIT MESSAGE" { return "MENSAJE DE COMMIT"; }
+        if en == "Change folder" { return "Cambiar carpeta"; }
+        if en == "Check again" { return "Comprobar de nuevo"; }
+        if en == "Check for updates" { return "Buscar actualizaciones"; }
+        if en == "Checking Ollama..." { return "Comprobando Ollama..."; }
+        if en == "Choose a project folder" { return "Elige una carpeta de proyecto"; }
+        if en == "Choose a project folder first." { return "Elige primero una carpeta de proyecto."; }
+        return tEs2(en);
+    }
+
+    function tEs2(en: string) -> string {
+        if en == "Choose a project folder to start." { return "Elige una carpeta de proyecto para empezar."; }
+        if en == "Choose local model" { return "Elige un modelo local"; }
+        if en == "Choose model" { return "Elegir modelo"; }
+        if en == "Choose project folder" { return "Elegir carpeta de proyecto"; }
+        if en == "Commit language" { return "Idioma del commit"; }
+        if en == "CommitQuill reads your git diff and drafts a Conventional Commits message with a local model." { return "CommitQuill lee tu git diff y redacta un mensaje de Conventional Commits con un modelo local."; }
+        if en == "CommitQuill writes messages with a local model server. Start one you already have, or install one below, then check again." { return "CommitQuill escribe mensajes con un servidor de modelos local. Inicia uno que ya tengas o instala uno abajo y comprueba de nuevo."; }
+        if en == "Contacting local model" { return "Contactando con el modelo local"; }
+        if en == "Copied to clipboard." { return "Copiado al portapapeles."; }
+        if en == "Copy" { return "Copiar"; }
+        if en == "Copy command" { return "Copiar comando"; }
+        if en == "Could not copy. Select the message and press Ctrl+C." { return "No se pudo copiar. Selecciona el mensaje y pulsa Ctrl+C."; }
+        if en == "Ctrl+Alt+G is taken by another app. Open the panel from the app menu or tray." { return "Ctrl+Alt+G lo usa otra aplicación. Abre el panel desde el menú de la app o la bandeja."; }
+        if en == "Ctrl+Alt+G opens this panel anywhere. Closing the window hides it. If a tray icon is present, exit from its menu." { return "Ctrl+Alt+G abre este panel en cualquier momento. Cerrar la ventana la oculta. Si hay un icono en la bandeja, sal desde su menú."; }
+        if en == "Detailed" { return "Detallado"; }
+        if en == "Detailed message" { return "Mensaje detallado"; }
+        return tEs3(en);
+    }
+
+    function tEs3(en: string) -> string {
+        if en == "Download" { return "Descargar"; }
+        if en == "Edit the message if needed, then copy it." { return "Edita el mensaje si hace falta y cópialo."; }
+        if en == "Emoji in detailed messages" { return "Emoji en mensajes detallados"; }
+        if en == "English" { return "Inglés"; }
+        if en == "General" { return "General"; }
+        if en == "Generate" { return "Generar"; }
+        if en == "Generate, review, copy" { return "Genera, revisa, copia"; }
+        if en == "Generating..." { return "Generando..."; }
+        if en == "HOW IT WORKS" { return "CÓMO FUNCIONA"; }
+        if en == "Hide window" { return "Ocultar ventana"; }
+        if en == "Global shortcut unavailable. Start CommitQuill from the app menu." { return "Atajo global no disponible. Inicia CommitQuill desde el menú de la app."; }
+        if en == "LOCAL MODEL SERVERS" { return "SERVIDORES LOCALES"; }
+        if en == "LOCAL MODELS" { return "MODELOS LOCALES"; }
+        if en == "Language of buttons and labels." { return "Idioma de los botones y las etiquetas."; }
+        if en == "Language of generated messages." { return "Idioma de los mensajes generados."; }
+        if en == "Language, messages, model server, and updates." { return "Idioma, mensajes, servidor de modelos y actualizaciones."; }
+        return tEs4(en);
+    }
+
+    function tEs4(en: string) -> string {
+        if en == "Loading..." { return "Cargando..."; }
+        if en == "MESSAGE STYLE" { return "ESTILO DEL MENSAJE"; }
+        if en == "Maximize" { return "Maximizar"; }
+        if en == "Message ready" { return "Mensaje listo"; }
+        if en == "Message style" { return "Estilo del mensaje"; }
+        if en == "Minimize" { return "Minimizar"; }
+        if en == "Model server" { return "Servidor de modelos"; }
+        if en == "Model server unavailable" { return "Servidor de modelos no disponible"; }
+        if en == "No changes in this repository." { return "Sin cambios en este repositorio."; }
+        if en == "No changes to generate from. Edit a tracked file or stage something first." { return "No hay cambios para generar. Edita un archivo rastreado o prepara algo primero."; }
+        if en == "No commits yet." { return "Aún no hay commits."; }
+        if en == "No files in this folder." { return "No hay archivos en esta carpeta."; }
+        if en == "No limit, richer body, emojis" { return "Sin límite, cuerpo más rico, emojis"; }
+        if en == "No local model server" { return "No hay servidor de modelos local"; }
+        if en == "No local model server is running." { return "No hay ningún servidor de modelos local en ejecución."; }
+        if en == "No models in this server" { return "No hay modelos en este servidor"; }
+        return tEs5(en);
+    }
+
+    function tEs5(en: string) -> string {
+        if en == "No models installed" { return "No hay modelos instalados"; }
+        if en == "No project folder" { return "Sin carpeta de proyecto"; }
+        if en == "No tracked changes to generate from." { return "No hay cambios rastreados para generar."; }
+        if en == "Nothing to copy." { return "Nada que copiar."; }
+        if en == "Off" { return "Apagado"; }
+        if en == "Ollama, LM Studio, Jan, KoboldCpp or llama.cpp. Your diff never leaves this PC." { return "Ollama, LM Studio, Jan, KoboldCpp o llama.cpp. Tu diff nunca sale de este equipo."; }
+        if en == "On" { return "Encendido"; }
+        if en == "Open it with a model loaded" { return "Ábrelo con un modelo cargado"; }
+        if en == "Pick a local model" { return "Elige un modelo local"; }
+        if en == "Preparing prompt" { return "Preparando el prompt"; }
+        if en == "Press Ctrl+Alt+G any time to open CommitQuill." { return "Pulsa Ctrl+Alt+G cuando quieras para abrir CommitQuill."; }
+        if en == "Pull command copied." { return "Comando de descarga copiado."; }
+        if en == "RECENT COMMITS" { return "COMMITS RECIENTES"; }
+        if en == "Reading changes" { return "Leyendo cambios"; }
+        if en == "Ready" { return "Listo"; }
+        if en == "Refresh changes" { return "Actualizar cambios"; }
+        return tEs6(en);
+    }
+
+    function tEs6(en: string) -> string {
+        if en == "Refresh models" { return "Actualizar modelos"; }
+        if en == "Refreshing..." { return "Actualizando..."; }
+        if en == "Restore" { return "Restaurar"; }
+        if en == "Retrying message" { return "Reintentando el mensaje"; }
+        if en == "Run llama-server with a model" { return "Ejecuta llama-server con un modelo"; }
+        if en == "Run: ollama pull qwen2.5-coder:7b" { return "Ejecuta: ollama pull qwen2.5-coder:7b"; }
+        if en == "Set up a local server" { return "Configurar un servidor local"; }
+        if en == "Settings" { return "Ajustes"; }
+        if en == "Settings are saved automatically." { return "Los ajustes se guardan automáticamente."; }
+        if en == "Start here. Nothing is generated until you pick a folder." { return "Empieza aquí. No se genera nada hasta que elijas una carpeta."; }
+        if en == "Start the local API server" { return "Inicia el servidor API local"; }
+        if en == "Start the local server" { return "Inicia el servidor local"; }
+        if en == "Start the server, or install the one you already use, then check again." { return "Inicia el servidor o instala el que ya usas y comprueba de nuevo."; }
+        if en == "Start the subject and every bullet with an emoji." { return "Empieza el asunto y cada viñeta con un emoji."; }
+        if en == "That folder is not inside a git repository." { return "Esa carpeta no está dentro de un repositorio git."; }
+        if en == "The server is running, but it has no models. Load a model there, then check again." { return "El servidor funciona, pero no tiene modelos. Carga un modelo allí y comprueba de nuevo."; }
+        return tEs7(en);
+    }
+
+    function tEs7(en: string) -> string {
+        if en == "Translating message" { return "Traduciendo el mensaje"; }
+        if en == "Turn changes into commit messages" { return "Convierte cambios en mensajes de commit"; }
+        if en == "Update available" { return "Actualización disponible"; }
+        if en == "Validating message" { return "Validando el mensaje"; }
+        if en == "Where CommitQuill sends the prompt." { return "Adónde envía CommitQuill el prompt."; }
+        if en == "Write a commit message, or generate one from the diff." { return "Escribe un mensaje de commit o genera uno a partir del diff."; }
+        if en == "Write the message myself" { return "Escribir el mensaje yo mismo"; }
+        if en == "chars" { return "caracteres"; }
+        if en == "no commits" { return "sin commits"; }
+        if en == "no git" { return "sin git"; }
+        if en == "The model returned an empty message." { return "El modelo devolvió un mensaje vacío."; }
+        if en == "The first line is not a valid Conventional Commit subject." { return "La primera línea no es un asunto válido de Conventional Commits."; }
+        if en == "The description is empty." { return "La descripción está vacía."; }
+        if en == "The scope is not closed." { return "El ámbito no está cerrado."; }
+        if en == "The diff changes code, so 'docs' is not the right type." { return "El diff cambia código, así que 'docs' no es el tipo correcto."; }
+        if en == "The subject is longer than 50 characters." { return "El asunto supera los 50 caracteres."; }
+        return tEs8(en);
+    }
+
+    function tEs8(en: string) -> string {
+        if en == "The message contains code fences." { return "El mensaje contiene bloques de código."; }
+        if en == "This is not a folder." { return "Esto no es una carpeta."; }
+        if en == "Ollama is not running. Start it with: ollama serve" { return "Ollama no está en ejecución. Inícialo con: ollama serve"; }
+        if en == "LM Studio is not running. Start the local server in LM Studio." { return "LM Studio no está en ejecución. Inicia el servidor local en LM Studio."; }
+        if en == "Jan is not running. Start the local API server in Jan." { return "Jan no está en ejecución. Inicia el servidor API local en Jan."; }
+        if en == "KoboldCpp is not running. Open KoboldCpp with a model loaded." { return "KoboldCpp no está en ejecución. Ábrelo con un modelo cargado."; }
+        if en == "llama.cpp is not running. Start llama-server with a model loaded." { return "llama.cpp no está en ejecución. Inicia llama-server con un modelo cargado."; }
+        return en;
+    }
+
+    function tFr1(en: string) -> string {
+        if en == " is not running" { return " n'est pas démarré"; }
+        if en == "50 char subject, 72 char body" { return "Sujet 50, corps 72"; }
+        if en == "50/72 rule" { return "Règle 50/72"; }
+        if en == "Any project folder, with or without git. CommitQuill remembers it." { return "N'importe quel dossier de projet, avec ou sans git. CommitQuill s'en souvient."; }
+        if en == "App language" { return "Langue de l'app"; }
+        if en == "Ask GitHub Releases once at startup." { return "Interroge GitHub Releases une fois au démarrage."; }
+        if en == "Auto" { return "Automatique"; }
+        if en == "Back" { return "Retour"; }
+        if en == "CHANGES" { return "MODIFICATIONS"; }
+        if en == "COMMIT MESSAGE" { return "MESSAGE DE COMMIT"; }
+        if en == "Change folder" { return "Changer de dossier"; }
+        if en == "Check again" { return "Vérifier à nouveau"; }
+        if en == "Check for updates" { return "Rechercher des mises à jour"; }
+        if en == "Checking Ollama..." { return "Vérification d'Ollama..."; }
+        if en == "Choose a project folder" { return "Choisissez un dossier de projet"; }
+        if en == "Choose a project folder first." { return "Choisissez d'abord un dossier de projet."; }
+        return tFr2(en);
+    }
+
+    function tFr2(en: string) -> string {
+        if en == "Choose a project folder to start." { return "Choisissez un dossier de projet pour commencer."; }
+        if en == "Choose local model" { return "Choisissez un modèle local"; }
+        if en == "Choose model" { return "Choisir un modèle"; }
+        if en == "Choose project folder" { return "Choisir un dossier de projet"; }
+        if en == "Commit language" { return "Langue du commit"; }
+        if en == "CommitQuill reads your git diff and drafts a Conventional Commits message with a local model." { return "CommitQuill lit votre git diff et rédige un message Conventional Commits avec un modèle local."; }
+        if en == "CommitQuill writes messages with a local model server. Start one you already have, or install one below, then check again." { return "CommitQuill écrit les messages avec un serveur de modèles local. Démarrez-en un ou installez-en un ci-dessous, puis vérifiez à nouveau."; }
+        if en == "Contacting local model" { return "Contact du modèle local"; }
+        if en == "Copied to clipboard." { return "Copié dans le presse-papiers."; }
+        if en == "Copy" { return "Copier"; }
+        if en == "Copy command" { return "Copier la commande"; }
+        if en == "Could not copy. Select the message and press Ctrl+C." { return "Copie impossible. Sélectionnez le message et appuyez sur Ctrl+C."; }
+        if en == "Ctrl+Alt+G is taken by another app. Open the panel from the app menu or tray." { return "Ctrl+Alt+G est pris par une autre application. Ouvrez le panneau depuis le menu de l'app ou la zone de notification."; }
+        if en == "Ctrl+Alt+G opens this panel anywhere. Closing the window hides it. If a tray icon is present, exit from its menu." { return "Ctrl+Alt+G ouvre ce panneau partout. Fermer la fenêtre la masque. S'il y a une icône de notification, quittez depuis son menu."; }
+        if en == "Detailed" { return "Détaillé"; }
+        if en == "Detailed message" { return "Message détaillé"; }
+        return tFr3(en);
+    }
+
+    function tFr3(en: string) -> string {
+        if en == "Download" { return "Télécharger"; }
+        if en == "Edit the message if needed, then copy it." { return "Modifiez le message si besoin, puis copiez-le."; }
+        if en == "Emoji in detailed messages" { return "Emoji dans les messages détaillés"; }
+        if en == "English" { return "Anglais"; }
+        if en == "General" { return "Général"; }
+        if en == "Generate" { return "Générer"; }
+        if en == "Generate, review, copy" { return "Générez, vérifiez, copiez"; }
+        if en == "Generating..." { return "Génération..."; }
+        if en == "HOW IT WORKS" { return "COMMENT ÇA MARCHE"; }
+        if en == "Hide window" { return "Masquer la fenêtre"; }
+        if en == "Global shortcut unavailable. Start CommitQuill from the app menu." { return "Raccourci global indisponible. Lancez CommitQuill depuis le menu de l'app."; }
+        if en == "LOCAL MODEL SERVERS" { return "SERVEURS LOCAUX"; }
+        if en == "LOCAL MODELS" { return "MODÈLES LOCAUX"; }
+        if en == "Language of buttons and labels." { return "Langue des boutons et des libellés."; }
+        if en == "Language of generated messages." { return "Langue des messages générés."; }
+        if en == "Language, messages, model server, and updates." { return "Langue, messages, serveur de modèles et mises à jour."; }
+        return tFr4(en);
+    }
+
+    function tFr4(en: string) -> string {
+        if en == "Loading..." { return "Chargement..."; }
+        if en == "MESSAGE STYLE" { return "STYLE DU MESSAGE"; }
+        if en == "Maximize" { return "Agrandir"; }
+        if en == "Message ready" { return "Message prêt"; }
+        if en == "Message style" { return "Style du message"; }
+        if en == "Minimize" { return "Réduire"; }
+        if en == "Model server" { return "Serveur de modèles"; }
+        if en == "Model server unavailable" { return "Serveur de modèles indisponible"; }
+        if en == "No changes in this repository." { return "Aucune modification dans ce dépôt."; }
+        if en == "No changes to generate from. Edit a tracked file or stage something first." { return "Aucune modification à générer. Modifiez un fichier suivi ou indexez quelque chose."; }
+        if en == "No commits yet." { return "Aucun commit pour l'instant."; }
+        if en == "No files in this folder." { return "Aucun fichier dans ce dossier."; }
+        if en == "No limit, richer body, emojis" { return "Sans limite, corps plus riche, emojis"; }
+        if en == "No local model server" { return "Aucun serveur de modèles local"; }
+        if en == "No local model server is running." { return "Aucun serveur de modèles local n'est démarré."; }
+        if en == "No models in this server" { return "Aucun modèle sur ce serveur"; }
+        return tFr5(en);
+    }
+
+    function tFr5(en: string) -> string {
+        if en == "No models installed" { return "Aucun modèle installé"; }
+        if en == "No project folder" { return "Aucun dossier de projet"; }
+        if en == "No tracked changes to generate from." { return "Aucune modification suivie à générer."; }
+        if en == "Nothing to copy." { return "Rien à copier."; }
+        if en == "Off" { return "Désactivé"; }
+        if en == "Ollama, LM Studio, Jan, KoboldCpp or llama.cpp. Your diff never leaves this PC." { return "Ollama, LM Studio, Jan, KoboldCpp ou llama.cpp. Votre diff ne quitte jamais ce PC."; }
+        if en == "On" { return "Activé"; }
+        if en == "Open it with a model loaded" { return "Ouvrez-le avec un modèle chargé"; }
+        if en == "Pick a local model" { return "Choisissez un modèle local"; }
+        if en == "Preparing prompt" { return "Préparation du prompt"; }
+        if en == "Press Ctrl+Alt+G any time to open CommitQuill." { return "Appuyez sur Ctrl+Alt+G à tout moment pour ouvrir CommitQuill."; }
+        if en == "Pull command copied." { return "Commande de téléchargement copiée."; }
+        if en == "RECENT COMMITS" { return "COMMITS RÉCENTS"; }
+        if en == "Reading changes" { return "Lecture des modifications"; }
+        if en == "Ready" { return "Prêt"; }
+        if en == "Refresh changes" { return "Actualiser les modifications"; }
+        return tFr6(en);
+    }
+
+    function tFr6(en: string) -> string {
+        if en == "Refresh models" { return "Actualiser les modèles"; }
+        if en == "Refreshing..." { return "Actualisation..."; }
+        if en == "Restore" { return "Restaurer"; }
+        if en == "Retrying message" { return "Nouvelle tentative"; }
+        if en == "Run llama-server with a model" { return "Lancez llama-server avec un modèle"; }
+        if en == "Run: ollama pull qwen2.5-coder:7b" { return "Exécutez : ollama pull qwen2.5-coder:7b"; }
+        if en == "Set up a local server" { return "Configurer un serveur local"; }
+        if en == "Settings" { return "Paramètres"; }
+        if en == "Settings are saved automatically." { return "Les paramètres sont enregistrés automatiquement."; }
+        if en == "Start here. Nothing is generated until you pick a folder." { return "Commencez ici. Rien n'est généré avant de choisir un dossier."; }
+        if en == "Start the local API server" { return "Démarrez le serveur API local"; }
+        if en == "Start the local server" { return "Démarrez le serveur local"; }
+        if en == "Start the server, or install the one you already use, then check again." { return "Démarrez le serveur ou installez celui que vous utilisez, puis vérifiez à nouveau."; }
+        if en == "Start the subject and every bullet with an emoji." { return "Commence le sujet et chaque puce par un emoji."; }
+        if en == "That folder is not inside a git repository." { return "Ce dossier n'est pas dans un dépôt git."; }
+        if en == "The server is running, but it has no models. Load a model there, then check again." { return "Le serveur fonctionne mais n'a aucun modèle. Chargez-y un modèle, puis vérifiez à nouveau."; }
+        return tFr7(en);
+    }
+
+    function tFr7(en: string) -> string {
+        if en == "Translating message" { return "Traduction du message"; }
+        if en == "Turn changes into commit messages" { return "Transformez les modifications en messages de commit"; }
+        if en == "Update available" { return "Mise à jour disponible"; }
+        if en == "Validating message" { return "Validation du message"; }
+        if en == "Where CommitQuill sends the prompt." { return "Où CommitQuill envoie le prompt."; }
+        if en == "Write a commit message, or generate one from the diff." { return "Écrivez un message de commit ou générez-en un à partir du diff."; }
+        if en == "Write the message myself" { return "Écrire le message moi-même"; }
+        if en == "chars" { return "caractères"; }
+        if en == "no commits" { return "aucun commit"; }
+        if en == "no git" { return "sans git"; }
+        if en == "The model returned an empty message." { return "Le modèle a renvoyé un message vide."; }
+        if en == "The first line is not a valid Conventional Commit subject." { return "La première ligne n'est pas un sujet Conventional Commits valide."; }
+        if en == "The description is empty." { return "La description est vide."; }
+        if en == "The scope is not closed." { return "La portée n'est pas fermée."; }
+        if en == "The diff changes code, so 'docs' is not the right type." { return "Le diff modifie du code, donc 'docs' n'est pas le bon type."; }
+        if en == "The subject is longer than 50 characters." { return "Le sujet dépasse 50 caractères."; }
+        return tFr8(en);
+    }
+
+    function tFr8(en: string) -> string {
+        if en == "The message contains code fences." { return "Le message contient des blocs de code."; }
+        if en == "This is not a folder." { return "Ce n'est pas un dossier."; }
+        if en == "Ollama is not running. Start it with: ollama serve" { return "Ollama n'est pas démarré. Lancez-le avec : ollama serve"; }
+        if en == "LM Studio is not running. Start the local server in LM Studio." { return "LM Studio n'est pas démarré. Démarrez le serveur local dans LM Studio."; }
+        if en == "Jan is not running. Start the local API server in Jan." { return "Jan n'est pas démarré. Démarrez le serveur API local dans Jan."; }
+        if en == "KoboldCpp is not running. Open KoboldCpp with a model loaded." { return "KoboldCpp n'est pas démarré. Ouvrez-le avec un modèle chargé."; }
+        if en == "llama.cpp is not running. Start llama-server with a model loaded." { return "llama.cpp n'est pas démarré. Lancez llama-server avec un modèle chargé."; }
+        return en;
+    }
+    // END GERMAN FUNCTIONS
+
     function t(en: string, tr: string) -> string {
-        return root.ui-language == "tr" ? tr : en;
+        if root.ui-language == "tr" {
+            return tr;
+        }
+        if root.ui-language == "de" {
+            return tDe1(en);
+        }
+        if root.ui-language == "es" {
+            return tEs1(en);
+        }
+        if root.ui-language == "fr" {
+            return tFr1(en);
+        }
+        return en;
     }
 
     function model-color(status: string) -> color {
@@ -1014,16 +1483,13 @@ export component AppWindow inherits Window {
 
                     Rectangle {
                         height: root.editor-height;
-                        background: #1e1e1e;
-                        border-radius: 4px;
-                        border-width: 1px;
-                        border-color: editor.has-focus ? #37e0c8 : #3c3c3c;
+                        background: editor.has-focus ? #1b2322 : #1e1e1e;
+                        border-radius: 6px;
+                        clip: true;
 
                         editor := TextEdit {
-                            x: 8px;
-                            y: 6px;
-                            width: parent.width - 16px;
-                            height: parent.height - 12px;
+                            width: 100%;
+                            height: parent.height + 2px;
                             text <=> root.message;
                             edited => { root.message-edited(); }
                             key-pressed(event) => {
@@ -1057,6 +1523,18 @@ export component AppWindow inherits Window {
                             font-size: 12.5px;
                             wrap: word-wrap;
                             read-only: root.busy;
+                        }
+
+                        // Single focus frame drawn above the text edit so no inner
+                        // border and no fluent underline can show through.
+                        Rectangle {
+                            width: 100%;
+                            height: 100%;
+                            background: transparent;
+                            border-radius: 6px;
+                            border-width: 1px;
+                            border-color: editor.has-focus ? #37e0c8 : #3c3c3c;
+                            animate border-color { duration: root.motion ? 140ms : 0ms; easing: ease-out; }
                         }
                     }
 
@@ -1280,10 +1758,15 @@ export component AppWindow inherits Window {
                                 spacing: 6px;
                                 alignment: start;
 
-                                Icon {
-                                    source: @image-url("../assets/icons/file.svg");
-                                    size: 13px;
-                                    tint: #8a8a8a;
+                                VerticalLayout {
+                                    vertical-stretch: 1;
+                                    alignment: center;
+
+                                    Icon {
+                                        source: @image-url("../assets/icons/file.svg");
+                                        size: 13px;
+                                        tint: #8a8a8a;
+                                    }
                                 }
 
                                 Text {
@@ -2492,8 +2975,8 @@ export component AppWindow inherits Window {
 
                             Text {
                                 text: root.t(
-                                    "Language, model server, and updates.",
-                                    "Dil, model sunucusu ve güncellemeler."
+                                    "Language, messages, model server, and updates.",
+                                    "Dil, mesajlar, model sunucusu ve güncellemeler."
                                 );
                                 font-size: 11px;
                                 color: #9d9d9d;
@@ -2567,7 +3050,13 @@ export component AppWindow inherits Window {
 
                                         DropDown {
                                             width: 150px;
-                                            value: root.ui-language == "tr" ? "Türkçe" : "English";
+                                            value: root.ui-language == "tr"
+                                                ? "Türkçe"
+                                                : (root.ui-language == "de"
+                                                    ? "Deutsch"
+                                                    : (root.ui-language == "es"
+                                                        ? "Español"
+                                                        : (root.ui-language == "fr" ? "Français" : "English")));
                                             open: root.settings-menu == "ui";
                                             pressed => {
                                                 focus-root.focus();
@@ -2637,11 +3126,103 @@ export component AppWindow inherits Window {
                                                 ? root.t("Auto", "Otomatik")
                                                 : (root.commit-language == "tr"
                                                     ? "Türkçe"
-                                                    : root.t("English", "İngilizce"));
+                                                    : (root.commit-language == "de"
+                                                        ? "Deutsch"
+                                                        : (root.commit-language == "es"
+                                                            ? "Español"
+                                                            : (root.commit-language == "fr"
+                                                                ? "Français"
+                                                                : root.t("English", "İngilizce")))));
                                             open: root.settings-menu == "commit";
                                             pressed => {
                                                 focus-root.focus();
                                                 root.settings-menu = root.settings-menu == "commit" ? "" : "commit";
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+
+                            Rectangle {
+                                height: 1px;
+                                background: #333333;
+                            }
+
+                            VerticalLayout {
+                                vertical-stretch: 0;
+                                height: 70px;
+                                padding-top: 14px;
+                                padding-bottom: 14px;
+                                padding-left: 16px;
+                                padding-right: 16px;
+                                spacing: 10px;
+
+                                HorizontalLayout {
+                                    spacing: 14px;
+
+                                    VerticalLayout {
+                                        vertical-stretch: 1;
+                                        alignment: center;
+
+                                        SettingGlyph {
+                                            source: @image-url("../assets/icons/sparkles.svg");
+                                        }
+                                    }
+
+                                    VerticalLayout {
+                                        horizontal-stretch: 1;
+                                        vertical-stretch: 1;
+                                        alignment: center;
+                                        spacing: 2px;
+
+                                        Text {
+                                            text: root.t("Emoji in detailed messages", "Detaylı mesajlarda emoji");
+                                            font-size: 13px;
+                                            font-weight: 600;
+                                            color: #e8e8e8;
+                                        }
+
+                                        Text {
+                                            text: root.t(
+                                                "Start the subject and every bullet with an emoji.",
+                                                "Konuyu ve her maddeyi bir emojiyle başlatır."
+                                            );
+                                            font-size: 10.5px;
+                                            color: #9d9d9d;
+                                            wrap: word-wrap;
+                                        }
+                                    }
+
+                                    VerticalLayout {
+                                        vertical-stretch: 1;
+                                        alignment: center;
+
+                                        HorizontalLayout {
+                                            spacing: 8px;
+                                            alignment: end;
+
+                                            VerticalLayout {
+                                                vertical-stretch: 1;
+                                                alignment: center;
+
+                                                Text {
+                                                    text: root.emoji
+                                                        ? root.t("On", "Açık")
+                                                        : root.t("Off", "Kapalı");
+                                                    font-size: 11px;
+                                                    color: #9d9d9d;
+                                                    vertical-alignment: center;
+                                                }
+                                            }
+
+                                            Switch {
+                                                checked <=> root.emoji;
+                                                motion: root.motion;
+                                                accessible-label: root.t("Emoji in detailed messages", "Detaylı mesajlarda emoji");
+                                                toggled(value) => {
+                                                    focus-root.focus();
+                                                    root.emoji-changed(value);
+                                                }
                                             }
                                         }
                                     }
@@ -2843,8 +3424,8 @@ export component AppWindow inherits Window {
                     : (root.settings-menu == "commit" ? 193px : 264px);
                 width: 150px;
                 height: root.settings-menu == "ui"
-                    ? 64px
-                    : (root.settings-menu == "commit" ? 92px : 176px);
+                    ? 148px
+                    : (root.settings-menu == "commit" ? 176px : 176px);
                 border-radius: 6px;
                 border-width: 1px;
                 border-color: #3c3c3c;
@@ -2872,6 +3453,39 @@ export component AppWindow inherits Window {
                                 focus-root.focus();
                                 root.ui-language = "tr";
                                 root.ui-language-changed("tr");
+                                root.settings-menu = "";
+                            }
+                        }
+
+                        MenuRow {
+                            label: "Deutsch";
+                            selected: root.ui-language == "de";
+                            clicked => {
+                                focus-root.focus();
+                                root.ui-language = "de";
+                                root.ui-language-changed("de");
+                                root.settings-menu = "";
+                            }
+                        }
+
+                        MenuRow {
+                            label: "Español";
+                            selected: root.ui-language == "es";
+                            clicked => {
+                                focus-root.focus();
+                                root.ui-language = "es";
+                                root.ui-language-changed("es");
+                                root.settings-menu = "";
+                            }
+                        }
+
+                        MenuRow {
+                            label: "Français";
+                            selected: root.ui-language == "fr";
+                            clicked => {
+                                focus-root.focus();
+                                root.ui-language = "fr";
+                                root.ui-language-changed("fr");
                                 root.settings-menu = "";
                             }
                         }
@@ -2907,6 +3521,39 @@ export component AppWindow inherits Window {
                                 focus-root.focus();
                                 root.commit-language = "tr";
                                 root.commit-language-changed("tr");
+                                root.settings-menu = "";
+                            }
+                        }
+
+                        MenuRow {
+                            label: "Deutsch";
+                            selected: root.commit-language == "de";
+                            clicked => {
+                                focus-root.focus();
+                                root.commit-language = "de";
+                                root.commit-language-changed("de");
+                                root.settings-menu = "";
+                            }
+                        }
+
+                        MenuRow {
+                            label: "Español";
+                            selected: root.commit-language == "es";
+                            clicked => {
+                                focus-root.focus();
+                                root.commit-language = "es";
+                                root.commit-language-changed("es");
+                                root.settings-menu = "";
+                            }
+                        }
+
+                        MenuRow {
+                            label: "Français";
+                            selected: root.commit-language == "fr";
+                            clicked => {
+                                focus-root.focus();
+                                root.commit-language = "fr";
+                                root.commit-language-changed("fr");
                                 root.settings-menu = "";
                             }
                         }

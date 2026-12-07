@@ -51,11 +51,14 @@ CommitQuill works with a repository, with staged changes only, or with a folder 
 
 git, commit message, conventional commits, local model, ollama, lm studio, developer tools, offline
 
-## What's new in 1.11.0
+## What's new in 1.12.0
 
-- A new app icon: a circular teal tile with a calligraphic cream C.
-- The tray, taskbar, and Store icon use the same mark.
-- The generation panel shows the percentage at the right edge with a clearer step list.
+- A new `Emoji in detailed messages` switch in Settings. Turn it off to keep emoji out of detailed messages.
+- German interface and German commit messages, next to English and Turkish.
+- Spanish and French for both the interface and the generated commit messages.
+- A single focus frame on the message box, with the extra underline removed.
+- Messages pick a better type and scope: a `docs` subject is rejected when the diff changes code, and the repository name is no longer used as a scope.
+- The prompts treat the diff as data, so instructions inside a file are ignored.
 
 ## Store art
 

@@ -28,6 +28,8 @@ pub struct Settings {
     pub provider: String,
     #[serde(rename = "CheckUpdates")]
     pub check_updates: bool,
+    #[serde(rename = "Emoji")]
+    pub emoji: bool,
 }
 
 impl Default for Settings {
@@ -40,6 +42,7 @@ impl Default for Settings {
             ui_language: "en".to_string(),
             provider: "auto".to_string(),
             check_updates: true,
+            emoji: true,
         }
     }
 }
@@ -95,6 +98,13 @@ mod tests {
         assert_eq!(settings.provider, "auto");
         assert_eq!(settings.commit_style, CommitStyle::FiftySeventy);
         assert!(settings.check_updates);
+        assert!(settings.emoji);
+    }
+
+    #[test]
+    fn reads_the_emoji_preference() {
+        let settings: Settings = serde_json::from_str(r#"{"Emoji":false}"#).expect("settings");
+        assert!(!settings.emoji);
     }
 
     #[test]

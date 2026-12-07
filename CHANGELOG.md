@@ -2,6 +2,23 @@
 
 All notable changes to CommitQuill are documented here. The project adheres to [Semantic Versioning 2.0.0](https://semver.org/).
 
+## [1.12.0] - 2026-12-07
+
+### Added
+
+- An `Emoji in detailed messages` switch. Turning it off keeps emoji out of the subject and body of detailed messages. The `50/72` style is unchanged.
+- German for the interface and for generated commit messages, next to English and Turkish.
+- Spanish and French for the interface and for generated commit messages.
+
+### Changed
+
+- The message box has a single focus frame. The extra underline under the text is gone, and the frame fades in instead of snapping.
+
+### Changed
+
+- The prompts now carry a type table, scope guidance, one worked example per style, and a rule that treats the diff as data instead of instructions.
+- A `docs` subject is rejected and retried when the diff also changes code, and a scope that only repeats the repository name is dropped.
+
 ## [1.11.0] - 2026-12-07
 
 ### Changed

@@ -1,6 +1,7 @@
 #![cfg_attr(all(windows, not(test)), windows_subsystem = "windows")]
 
 mod git;
+mod i18n;
 mod llm;
 mod prompt;
 mod settings;
@@ -36,6 +37,7 @@ fn main() -> anyhow::Result<()> {
     ui.set_commit_language(settings.borrow().language.clone().into());
     ui.set_provider_setting(settings.borrow().provider.clone().into());
     ui.set_check_updates(settings.borrow().check_updates);
+    ui.set_emoji(settings.borrow().emoji);
     ui.set_app_version(concat!("v", env!("CARGO_PKG_VERSION")).into());
 
     // Ask for the system motion preference off the startup path. Nothing animates
@@ -143,13 +145,14 @@ fn main() -> anyhow::Result<()> {
                 return;
             };
 
-            let (model, provider, language, style) = {
+            let (model, provider, language, style, emoji) = {
                 let settings = settings.borrow();
                 (
                     settings.model.clone(),
                     settings.provider.clone(),
                     language(&settings.language),
                     settings.commit_style,
+                    settings.emoji,
                 )
             };
 
@@ -201,6 +204,7 @@ fn main() -> anyhow::Result<()> {
                     &model,
                     language,
                     style,
+                    emoji,
                     conversation_lang,
                     move |stage, value| {
                         let ui = progress_ui.clone();
@@ -488,6 +492,16 @@ fn main() -> anyhow::Result<()> {
         move |enabled| {
             let mut settings = settings.borrow_mut();
             settings.check_updates = enabled;
+            settings.save();
+        }
+    });
+
+    ui.on_emoji_changed({
+        let settings = settings.clone();
+
+        move |enabled| {
+            let mut settings = settings.borrow_mut();
+            settings.emoji = enabled;
             settings.save();
         }
     });
@@ -1029,12 +1043,21 @@ fn resolve_models(
     }
 }
 
+fn finalize_message(message: String, style: CommitStyle, emoji: bool) -> String {
+    if style == CommitStyle::Detailed && emoji {
+        validate::ensure_detailed_emoji(message)
+    } else {
+        message
+    }
+}
+
 fn generate_message(
     path: &Path,
     provider: &str,
     model: &str,
     language: Language,
     style: CommitStyle,
+    emoji: bool,
     lang: Lang,
     progress: impl Fn(&str, f32),
 ) -> Result<(String, Option<String>), GenerateError> {
@@ -1058,6 +1081,8 @@ fn generate_message(
         });
     }
 
+    let code_files = validate::code_files_changed(&snapshot.text);
+
     progress(
         text::pick(lang, "Preparing prompt", "İstem hazırlanıyor"),
         0.35,
@@ -1076,6 +1101,9 @@ fn generate_message(
                 message: match lang {
                     Lang::En => format!("{} has no models loaded.", provider.label()),
                     Lang::Tr => format!("{} içinde model yüklü değil.", provider.label()),
+                    Lang::De => format!("{} hat keine Modelle geladen.", provider.label()),
+                    Lang::Es => format!("{} no tiene modelos cargados.", provider.label()),
+                    Lang::Fr => format!("{} n'a chargé aucun modèle.", provider.label()),
                 },
                 model_status: Some("empty"),
             })?
@@ -1087,7 +1115,7 @@ fn generate_message(
         .map(|commit| commit.subject)
         .collect::<Vec<_>>();
     let mut user_prompt = prompt::user_prompt(&snapshot, &subjects, language);
-    let system_prompt = prompt::system_prompt(style);
+    let system_prompt = prompt::system_prompt(style, emoji);
     let mut attempt = 0;
 
     loop {
@@ -1103,7 +1131,7 @@ fn generate_message(
             llm::complete(provider, &model, &system_prompt, &user_prompt)
                 .map_err(|error| llm_failure(lang, error))?;
 
-        let raw = if language == Language::Turkish {
+        let raw = if !matches!(language, Language::Auto | Language::English) {
             progress(
                 text::pick(lang, "Translating message", "Mesaj çevriliyor"),
                 0.82,
@@ -1111,7 +1139,7 @@ fn generate_message(
             llm::complete(
                 provider,
                 &model,
-                &prompt::translation_system_prompt(style),
+                &prompt::translation_system_prompt(style, language),
                 &raw,
             )
             .map_err(|error| llm_failure(lang, error))?
@@ -1123,13 +1151,17 @@ fn generate_message(
             text::pick(lang, "Validating message", "Mesaj doğrulanıyor"),
             0.92,
         );
-        match validate::validate(&raw, style) {
+        let checked = validate::validate(&raw, style).and_then(|message| {
+            match validate::docs_type_mismatch(&message, code_files) {
+                Some(problem) => Err(problem),
+                None => Ok(message),
+            }
+        });
+
+        match checked {
             Ok(message) => {
-                let message = if style == CommitStyle::Detailed {
-                    validate::ensure_detailed_emoji(message)
-                } else {
-                    message
-                };
+                let message = validate::drop_repository_scope(message, &repo_name(path));
+                let message = finalize_message(message, style, emoji);
                 progress(text::pick(lang, "Ready", "Hazır"), 1.0);
                 return Ok((message, None));
             }
@@ -1155,6 +1187,9 @@ fn language(value: &str) -> Language {
     match value.to_lowercase().as_str() {
         "en" | "english" => Language::English,
         "tr" | "turkish" => Language::Turkish,
+        "de" | "german" => Language::German,
+        "es" | "spanish" => Language::Spanish,
+        "fr" | "french" => Language::French,
         _ => Language::Auto,
     }
 }
@@ -1164,19 +1199,19 @@ fn limit_issue(text: &str, style: CommitStyle, lang: Lang) -> Option<String> {
         return None;
     }
 
-    let english = matches!(lang, Lang::En);
-
     let subject = text.lines().next().unwrap_or("");
     let subject_length = subject.chars().count();
     if subject_length > 50 {
         let over = subject_length - 50;
-        return Some(if english {
-            format!(
+        return Some(match lang {
+            Lang::Es => format!("El asunto supera el límite de 50 caracteres en {over}."),
+            Lang::Fr => format!("Le sujet dépasse la limite de 50 caractères de {over}."),
+            Lang::De => format!("Der Betreff überschreitet das Limit von 50 Zeichen um {over}."),
+            Lang::Tr => format!("Konu satırı 50 karakter sınırını {over} karakter aşıyor."),
+            Lang::En => format!(
                 "Subject exceeds the 50 character limit by {over} {}.",
                 if over == 1 { "character" } else { "characters" }
-            )
-        } else {
-            format!("Konu satırı 50 karakter sınırını {over} karakter aşıyor.")
+            ),
         });
     }
 
@@ -1184,17 +1219,28 @@ fn limit_issue(text: &str, style: CommitStyle, lang: Lang) -> Option<String> {
         let length = line.chars().count();
         if length > 72 {
             let over = length - 72;
-            return Some(if english {
-                format!(
+            return Some(match lang {
+                Lang::Es => format!(
+                    "La línea {} del cuerpo supera el límite de 72 caracteres en {over}.",
+                    index + 1
+                ),
+                Lang::Fr => format!(
+                    "La ligne {} du corps dépasse la limite de 72 caractères de {over}.",
+                    index + 1
+                ),
+                Lang::De => format!(
+                    "Textzeile {} überschreitet das Limit von 72 Zeichen um {over}.",
+                    index + 1
+                ),
+                Lang::Tr => format!(
+                    "Gövde satırı {}, 72 karakter sınırını {over} karakter aşıyor.",
+                    index + 1
+                ),
+                Lang::En => format!(
                     "Body line {} exceeds the 72 character limit by {over} {}.",
                     index + 1,
                     if over == 1 { "character" } else { "characters" }
-                )
-            } else {
-                format!(
-                    "Gövde satırı {}, 72 karakter sınırını {over} karakter aşıyor.",
-                    index + 1
-                )
+                ),
             });
         }
     }
@@ -1257,6 +1303,23 @@ mod tests {
         .expect("limit issue");
         assert!(issue.contains("Body line 2"));
         assert!(issue.contains("by 3 characters"));
+    }
+
+    #[test]
+    fn adds_emoji_after_validation_only_when_the_setting_is_on() {
+        let message = "feat: add x\n\n- first change\n- second change";
+
+        let with_emoji = finalize_message(message.to_string(), CommitStyle::Detailed, true);
+        assert_ne!(with_emoji, message);
+
+        let without_emoji = finalize_message(message.to_string(), CommitStyle::Detailed, false);
+        assert_eq!(without_emoji, message);
+    }
+
+    #[test]
+    fn leaves_the_50_72_style_untouched() {
+        let message = "feat: add x";
+        assert_eq!(finalize_message(message.to_string(), CommitStyle::FiftySeventy, true), message);
     }
 }
 

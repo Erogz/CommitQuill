@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Erogz/CommitQuill/releases"><img src="https://img.shields.io/badge/version-1.11.0-0f766e?style=flat-square" alt="Version" /></a>
+  <a href="https://github.com/Erogz/CommitQuill/releases"><img src="https://img.shields.io/badge/version-1.12.0-0f766e?style=flat-square" alt="Version" /></a>
   <img src="https://img.shields.io/badge/Windows-11-0078d4?style=flat-square" alt="Windows 11" />
   <img src="https://img.shields.io/badge/Linux-x64-fcc624?style=flat-square&logo=linux&logoColor=black" alt="Linux" />
   <img src="https://img.shields.io/badge/Rust-1.100-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust" />
@@ -197,6 +197,22 @@ cargo build --release
 
 The app remembers the last project folder in its settings file.
 
+## ⚙️ Settings
+
+Open settings with the gear in the title bar or `Ctrl+,`. Every change is saved as soon as you make it.
+
+<p align="center">
+  <img src="docs/settings.png" width="700" alt="CommitQuill settings screen" />
+</p>
+
+| Setting | What it does |
+| --- | --- |
+| App language | Language of the buttons, labels, and status messages in the app. Defaults to English. |
+| Commit language | Language of the generated message. `Auto` follows the language of the recent commits in the repository. |
+| Emoji in detailed messages | Starts the subject and every bullet with a relevant emoji in the detailed style. The `50/72` style keeps its optional emoji either way. |
+| Model server | Where the prompt is sent. `Auto` probes every local server and picks the one that serves the selected model, falling back to Ollama. |
+| Check for updates | One request to GitHub Releases at startup. Turn it off and the app makes no network request at all. |
+
 ## 🔧 Configuration
 
 Settings live in `%APPDATA%\CommitQuill\settings.json` on Windows and `~/.local/share/CommitQuill/settings.json` on Linux:
@@ -209,13 +225,15 @@ Settings live in `%APPDATA%\CommitQuill\settings.json` on Windows and `~/.local/
   "CommitStyle": "50/72",
   "UiLanguage": "en",
   "Provider": "auto",
-  "CheckUpdates": true
+  "CheckUpdates": true,
+  "Emoji": true
 }
 ```
 
-- `Language`: commit message language. `auto`, `en`, or `tr`.
-- `UiLanguage`: interface language. `en` or `tr`.
+- `Language`: commit message language. `auto`, `en`, `tr`, `de`, `es`, or `fr`.
+- `UiLanguage`: interface language. `en`, `tr`, `de`, `es`, or `fr`.
 - `CommitStyle`: `50/72` or `detailed`.
+- `Emoji`: `true` adds emoji to the subject and bullets of detailed messages. `false` keeps them out. The `50/72` style is not affected.
 - `Provider`: `auto`, `ollama`, `lmstudio`, `jan`, `koboldcpp`, or `llamacpp`.
 - `CheckUpdates`: `true` asks GitHub Releases for the latest version at startup. `false` skips the request.
 - `Model`: any model exposed by the selected local server.
