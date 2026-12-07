@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.12.0.schema.json
+PackageIdentifier: Erogz.CommitQuill
+PackageVersion: 1.12.0
+InstallerType: portable
+Commands:
+- CommitQuill
+ReleaseDate: 2026-12-07
+Installers:
+- Architecture: x64
+  InstallerUrl: https://github.com/Erogz/CommitQuill/releases/download/v1.12.0/CommitQuill-1.12.0.exe
+  InstallerSha256: 7E3D78E18B4D8A56075A448D4280E579C94806E524BB852A82D181E1A1B111AF
+  MinimumOSVersion: 10.0.22621.0
+ManifestType: installer
+ManifestVersion: 1.12.0

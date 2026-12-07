@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://erogz.github.io/CommitQuill/sitemap.xml

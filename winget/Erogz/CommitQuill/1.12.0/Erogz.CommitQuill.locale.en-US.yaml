@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.12.0.schema.json
+PackageIdentifier: Erogz.CommitQuill
+PackageVersion: 1.12.0
+PackageLocale: en-US
+Publisher: Erogz
+PublisherUrl: https://github.com/Erogz
+PublisherSupportUrl: https://github.com/Erogz/CommitQuill/issues
+PackageName: CommitQuill
+PackageUrl: https://erogz.github.io/CommitQuill/
+License: MIT
+LicenseUrl: https://github.com/Erogz/CommitQuill/blob/main/LICENSE
+Copyright: Copyright (c) 2026 Erogz
+ShortDescription: Writes Conventional Commits messages from a git diff with a local model server.
+Description: A Windows tray app that reads your git diff and writes a Conventional Commits message with a model server on 127.0.0.1. Works with Ollama, LM Studio, Jan, KoboldCpp and llama.cpp. No cloud, no account, no telemetry. It never commits or pushes.
+Moniker: commitquill
+Tags:
+- commit
+- commit-message
+- conventional-commits
+- git
+- llama-cpp
+- llm
+- local-first
+- ollama
+- rust
+- slint
+- tray
+ReleaseNotesUrl: https://github.com/Erogz/CommitQuill/releases/tag/v1.12.0
+Documentations:
+- DocumentLabel: Website
+  DocumentUrl: https://erogz.github.io/CommitQuill/
+- DocumentLabel: README
+  DocumentUrl: https://github.com/Erogz/CommitQuill/blob/main/README.md
+ManifestType: defaultLocale
+ManifestVersion: 1.12.0

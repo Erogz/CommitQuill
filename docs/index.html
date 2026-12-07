@@ -3,14 +3,77 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CommitQuill: commit messages from your diff, on your machine</title>
+<title>CommitQuill: a local commit message generator for Git</title>
 <meta name="description" content="CommitQuill reads your git diff and writes a Conventional Commits message with a local model server. Windows 11 and Linux. No cloud, no account, no telemetry.">
 <meta name="theme-color" content="#1e1e1e">
+<link rel="canonical" href="https://erogz.github.io/CommitQuill/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="CommitQuill: commit messages from your diff, on your machine">
+<meta property="og:title" content="CommitQuill: a local commit message generator for Git">
 <meta property="og:description" content="Reads your git diff and writes a Conventional Commits message with a local model server. Windows 11 and Linux. No cloud, no account, no telemetry.">
 <meta property="og:image" content="https://erogz.github.io/CommitQuill/banner.png">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://erogz.github.io/CommitQuill/#app",
+      "name": "CommitQuill",
+      "alternateName": "Commit Quill",
+      "description": "A local commit message generator. It reads your git diff and writes a Conventional Commits message with a model server on your own machine.",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "Version control",
+      "operatingSystem": "Windows 11 x64, Linux x64",
+      "url": "https://erogz.github.io/CommitQuill/",
+      "downloadUrl": "https://github.com/Erogz/CommitQuill/releases/latest",
+      "codeRepository": "https://github.com/Erogz/CommitQuill",
+      "license": "https://github.com/Erogz/CommitQuill/blob/main/LICENSE",
+      "screenshot": "https://erogz.github.io/CommitQuill/screenshot.png",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "author": { "@type": "Organization", "name": "Erogz", "url": "https://github.com/Erogz" },
+      "featureList": [
+        "Writes Conventional Commits messages from a git diff",
+        "Runs against a local model server such as Ollama, LM Studio, Jan, KoboldCpp or llama.cpp",
+        "Global shortcut Ctrl+Alt+G",
+        "Single process, no WebView, no telemetry",
+        "Never commits or pushes"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://erogz.github.io/CommitQuill/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I generate commit messages without sending my diff to a cloud service?",
+          "acceptedAnswer": { "@type": "Answer", "text": "CommitQuill takes the diff itself and asks a model server running on 127.0.0.1. Your code goes to that process and no further. The only request that leaves the machine is the update check against GitHub Releases, and you can switch the check off in settings." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which local model servers does it support?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Ollama on port 11434, LM Studio on 1234, Jan on 1337, KoboldCpp on 5001, and llama.cpp llama-server on 8080. Auto mode probes every port and picks the server that holds your selected model. The default model is qwen2.5-coder:7b. When a server is not running, the app names the command or the step that starts it." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does CommitQuill commit or push anything?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. It writes the message and stops. You edit it if you want, copy it, and commit in your own tools. git commit, git push and --amend are never run." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it follow Conventional Commits?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The type and the scope are checked before the text reaches the box, code fences are stripped, and the length rule is measured. A rejected message is retried once with the error attached. Two styles: strict 50/72, or a detailed message with one emoji per line." }
+        },
+        {
+          "@type": "Question",
+          "name": "How is this different from the commit message button in my editor?",
+          "acceptedAnswer": { "@type": "Answer", "text": "CommitQuill is a separate tray app with a global shortcut, so it works from a terminal, from another editor, or over a folder that has no git repository yet. It also uses whichever local model server you already run, so there is no account and no per-use cost." }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <link rel="icon" href="logo.png" type="image/png">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -272,6 +335,50 @@ including this one.</pre>
         </ul>
         <p class="ports-note">Auto picks the server that has your selected model. Pick one in settings if you run more than one.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="faq">
+    <div class="sec-head">
+      <h2>Common questions about local commit messages.</h2>
+      <p>The answers that decide an install, kept short.</p>
+    </div>
+    <div class="faq">
+      <article class="faq-item">
+        <span class="mono faq-n">01</span>
+        <div>
+          <h3>How do I generate commit messages without sending my diff to a cloud service?</h3>
+          <p>CommitQuill takes the diff itself and asks a model server running on <span class="mono">127.0.0.1</span>. Your code goes to that process and no further. The only request that leaves the machine is the update check against GitHub Releases, and you can switch the check off in settings.</p>
+        </div>
+      </article>
+      <article class="faq-item">
+        <span class="mono faq-n">02</span>
+        <div>
+          <h3>Which local model servers does it support?</h3>
+          <p>Ollama on port <span class="mono">11434</span>, LM Studio on <span class="mono">1234</span>, Jan on <span class="mono">1337</span>, KoboldCpp on <span class="mono">5001</span>, and llama.cpp llama-server on <span class="mono">8080</span>. Auto mode probes every port and picks the server that holds your selected model. The default model is qwen2.5-coder:7b. When a server is not running, the app names the command or the step that starts it.</p>
+        </div>
+      </article>
+      <article class="faq-item">
+        <span class="mono faq-n">03</span>
+        <div>
+          <h3>Does CommitQuill commit or push anything?</h3>
+          <p>No. It writes the message and stops. You edit it if you want, copy it, and commit in your own tools. <span class="mono">git commit</span>, <span class="mono">git push</span> and <span class="mono">--amend</span> are never run.</p>
+        </div>
+      </article>
+      <article class="faq-item">
+        <span class="mono faq-n">04</span>
+        <div>
+          <h3>Does it follow Conventional Commits?</h3>
+          <p>Yes. The type and the scope are checked before the text reaches the box, code fences are stripped, and the length rule is measured. A rejected message is retried once with the error attached. Two styles: strict 50/72, or a detailed message with one emoji per line.</p>
+        </div>
+      </article>
+      <article class="faq-item">
+        <span class="mono faq-n">05</span>
+        <div>
+          <h3>How is this different from the commit message button in my editor?</h3>
+          <p>CommitQuill is a separate tray app with a global shortcut, so it works from a terminal, from another editor, or over a folder that has no git repository yet. It also uses whichever local model server you already run, so there is no account and no per-use cost.</p>
+        </div>
+      </article>
     </div>
   </section>
 
