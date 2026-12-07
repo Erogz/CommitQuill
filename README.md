@@ -1,8 +1,9 @@
 <p align="center">
-  <img src="docs/banner.png" alt="CommitQuill" />
+  <a href="https://erogz.github.io/CommitQuill/"><img src="docs/banner.png" alt="CommitQuill" /></a>
 </p>
 
 <p align="center">
+  <a href="https://erogz.github.io/CommitQuill/"><img src="https://img.shields.io/badge/website-live-0f766e?style=flat-square" alt="Website" /></a>
   <a href="https://github.com/Erogz/CommitQuill/releases"><img src="https://img.shields.io/badge/version-1.12.0-0f766e?style=flat-square" alt="Version" /></a>
   <img src="https://img.shields.io/badge/Windows-11-0078d4?style=flat-square" alt="Windows 11" />
   <img src="https://img.shields.io/badge/Linux-x64-fcc624?style=flat-square&logo=linux&logoColor=black" alt="Linux" />
@@ -17,6 +18,8 @@
 **CommitQuill is a small Windows 11 and Linux tray app that writes commit messages from your git diff with a local model server.**
 
 It is for developers who want a quick, clean Conventional Commits message without opening an editor, paying for a subscription, or sending code to a cloud service.
+
+The short version, with the app window, message examples and the measured numbers, is at **[erogz.github.io/CommitQuill](https://erogz.github.io/CommitQuill/)**.
 
 - 🖥️ **Native desktop.** Rust and Slint on Windows 11 and Linux. No WebView, no Electron, no background timers.
 - 🔒 **Local by design.** Model requests go to local servers on `127.0.0.1`. One HTTPS request checks GitHub Releases for updates; the Store build skips it.

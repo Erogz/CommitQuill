@@ -42,7 +42,7 @@ CommitQuill works with a repository, with staged changes only, or with a folder 
 
 ## Links
 
-- Website: https://github.com/Erogz/CommitQuill
+- Website: https://erogz.github.io/CommitQuill/
 - Support: https://github.com/Erogz/CommitQuill/issues
 - Privacy policy: https://github.com/Erogz/CommitQuill/blob/main/PRIVACY.md
 - License: MIT
