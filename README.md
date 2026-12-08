@@ -49,7 +49,7 @@ On Windows, install from the [Microsoft Store](https://apps.microsoft.com/detail
 
 Some releases also include a portable `CommitQuill-<version>.exe`. It runs without installation. The setup is recommended for most users because it creates shortcuts and an uninstall entry.
 
-The setup file is not code-signed. Windows SmartScreen may ask you to confirm the publisher the first time. The Microsoft Store build is signed by Microsoft, so it installs without that prompt.
+The setup file is not code-signed. Windows SmartScreen may ask you to confirm the publisher the first time. That is expected for an unsigned installer. The same app is also published on the [Microsoft Store](https://apps.microsoft.com/detail/9NF2CWT604ZB), which Microsoft reviewed, signed, and serves under the CommitQuill name. If the warning worries you, install from the Store instead.
 
 The installed app lives in `%LOCALAPPDATA%\Programs\CommitQuill` by default. You can choose another folder in setup. Uninstall it from **Settings > Apps > Installed apps**.
 
@@ -101,6 +101,7 @@ See [Build from source](#-build-from-source) for the full toolchain.
 - 🕘 Recent commits with hash and relative time.
 - 📦 First-commit support for untracked files and folders that are not git repositories yet.
 - 🤖 Local model server picker with auto-detect, plus online, missing-model, empty, and offline states. Auto picks the server that has your selected model.
+- 🟢 `Start Ollama` on the setup screen when Ollama is installed but stopped. The app runs `ollama serve` and refreshes itself when the server answers.
 - 🧩 The footer model button shows the active server next to the model.
 - 🔔 A footer badge appears when a newer GitHub release is available. The check can be turned off in settings.
 - 📏 50/72 and Detailed message styles.

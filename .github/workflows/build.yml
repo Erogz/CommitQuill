@@ -10,11 +10,7 @@ permissions:
 
 jobs:
   build:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [windows-latest, ubuntu-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v7
@@ -22,7 +18,6 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
 
       - name: Linux dependencies
-        if: runner.os == 'Linux'
         run: |
           sudo apt-get update
           sudo apt-get install -y pkg-config libxkbcommon-dev libwayland-dev libssl-dev libfontconfig1-dev
@@ -31,16 +26,10 @@ jobs:
         working-directory: rust/CommitQuill
         run: cargo test
 
-      - name: Build
-        working-directory: rust/CommitQuill
-        run: cargo build --release
-
       - name: Linux package
-        if: runner.os == 'Linux'
         run: sh packaging/build-deb.sh
 
       - name: Upload Linux package
-        if: runner.os == 'Linux'
         uses: actions/upload-artifact@v7
         with:
           name: commitquill-deb

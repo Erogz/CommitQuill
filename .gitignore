@@ -9,3 +9,4 @@ SETUP.md
 dist/
 build-msix.ps1
 .impeccable
+docs/store-listing.md
