@@ -4,7 +4,8 @@
 
 <p align="center">
   <a href="https://erogz.github.io/CommitQuill/"><img src="https://img.shields.io/badge/website-live-0f766e?style=flat-square" alt="Website" /></a>
-  <a href="https://github.com/Erogz/CommitQuill/releases"><img src="https://img.shields.io/badge/version-1.12.0-0f766e?style=flat-square" alt="Version" /></a>
+  <a href="https://apps.microsoft.com/detail/9NF2CWT604ZB"><img src="https://img.shields.io/badge/Microsoft%20Store-available-0f766e?style=flat-square&logo=microsoft" alt="Microsoft Store" /></a>
+  <a href="https://github.com/Erogz/CommitQuill/releases"><img src="https://img.shields.io/badge/version-1.13.0-0f766e?style=flat-square" alt="Version" /></a>
   <img src="https://img.shields.io/badge/Windows-11-0078d4?style=flat-square" alt="Windows 11" />
   <img src="https://img.shields.io/badge/Linux-x64-fcc624?style=flat-square&logo=linux&logoColor=black" alt="Linux" />
   <img src="https://img.shields.io/badge/Rust-1.100-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust" />
@@ -29,6 +30,8 @@ The short version, with the app window, message examples and the measured number
 
 ## 📥 Install
 
+On Windows, install from the [Microsoft Store](https://apps.microsoft.com/detail/9NF2CWT604ZB), or run the setup file below. The Store build is signed, updates through the Store, and skips the GitHub update check.
+
 1. Download the latest **`CommitQuill-<version>-setup.exe`** from [Releases](https://github.com/Erogz/CommitQuill/releases).
 2. Run the setup. It installs for the current Windows account and does not need administrator rights. You can change the install folder before you continue.
 3. The setup creates a Start Menu shortcut and, if selected, a desktop shortcut.
@@ -46,7 +49,7 @@ The short version, with the app window, message examples and the measured number
 
 Some releases also include a portable `CommitQuill-<version>.exe`. It runs without installation. The setup is recommended for most users because it creates shortcuts and an uninstall entry.
 
-The installer is not code-signed. Windows SmartScreen may ask you to confirm the publisher the first time.
+The setup file is not code-signed. Windows SmartScreen may ask you to confirm the publisher the first time. The Microsoft Store build is signed by Microsoft, so it installs without that prompt.
 
 The installed app lives in `%LOCALAPPDATA%\Programs\CommitQuill` by default. You can choose another folder in setup. Uninstall it from **Settings > Apps > Installed apps**.
 

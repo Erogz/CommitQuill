@@ -2,6 +2,13 @@
 
 All notable changes to CommitQuill are documented here. The project adheres to [Semantic Versioning 2.0.0](https://semver.org/).
 
+## [1.13.0] - 2026-12-08
+
+### Added
+
+- An installed Ollama that is not running now gets its own setup screen: `Ollama is not running` with a `Start Ollama` button. The button runs `ollama serve`, the footer shows the start, and the screen refreshes itself once the server answers.
+- The other local servers keep their start hints. They are GUI apps or need a model path on the command line, so CommitQuill does not start them.
+
 ## [1.12.0] - 2026-12-07
 
 ### Added
@@ -9,6 +16,7 @@ All notable changes to CommitQuill are documented here. The project adheres to [
 - An `Emoji in detailed messages` switch. Turning it off keeps emoji out of the subject and body of detailed messages. The `50/72` style is unchanged.
 - German for the interface and for generated commit messages, next to English and Turkish.
 - Spanish and French for the interface and for generated commit messages.
+- CommitQuill is published in the Microsoft Store. The Store package is signed and never runs the GitHub update check.
 
 ### Changed
 

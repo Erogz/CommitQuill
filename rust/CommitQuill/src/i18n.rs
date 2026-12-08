@@ -46,6 +46,7 @@ static GERMAN: &[(&str, &str)] = &[
         "Could not copy. Select the message and press Ctrl+C.",
         "Kopieren fehlgeschlagen. Markiere die Nachricht und drücke Strg+C.",
     ),
+    ("Could not start Ollama.", "Ollama konnte nicht gestartet werden."),
     (
         "Ctrl+Alt+G is taken by another app. Open the panel from the app menu or tray.",
         "Strg+Alt+G ist von einer anderen App belegt. Öffne das Fenster über das App-Menü oder das Tray.",
@@ -129,6 +130,7 @@ static GERMAN: &[(&str, &str)] = &[
         "Start here. Nothing is generated until you pick a folder.",
         "Hier starten. Erst mit einem Ordner wird etwas erzeugt.",
     ),
+    ("Start Ollama", "Ollama starten"),
     ("Start the local API server", "Lokalen API-Server starten"),
     ("Start the local server", "Lokalen Server starten"),
     (
@@ -139,6 +141,7 @@ static GERMAN: &[(&str, &str)] = &[
         "Start the subject and every bullet with an emoji.",
         "Beginnt Betreff und jeden Punkt mit einem Emoji.",
     ),
+    ("Starting Ollama...", "Ollama wird gestartet..."),
     ("That folder is not inside a git repository.", "Dieser Ordner liegt in keinem git-Repository."),
     (
         "The server is running, but it has no models. Load a model there, then check again.",
@@ -234,6 +237,7 @@ static SPANISH: &[(&str, &str)] = &[
         "Could not copy. Select the message and press Ctrl+C.",
         "No se pudo copiar. Selecciona el mensaje y pulsa Ctrl+C.",
     ),
+    ("Could not start Ollama.", "No se pudo iniciar Ollama."),
     (
         "Ctrl+Alt+G is taken by another app. Open the panel from the app menu or tray.",
         "Ctrl+Alt+G lo usa otra aplicación. Abre el panel desde el menú de la app o la bandeja.",
@@ -317,6 +321,7 @@ static SPANISH: &[(&str, &str)] = &[
         "Start here. Nothing is generated until you pick a folder.",
         "Empieza aquí. No se genera nada hasta que elijas una carpeta.",
     ),
+    ("Start Ollama", "Iniciar Ollama"),
     ("Start the local API server", "Inicia el servidor API local"),
     ("Start the local server", "Inicia el servidor local"),
     (
@@ -327,6 +332,7 @@ static SPANISH: &[(&str, &str)] = &[
         "Start the subject and every bullet with an emoji.",
         "Empieza el asunto y cada viñeta con un emoji.",
     ),
+    ("Starting Ollama...", "Iniciando Ollama..."),
     ("That folder is not inside a git repository.", "Esa carpeta no está dentro de un repositorio git."),
     (
         "The server is running, but it has no models. Load a model there, then check again.",
@@ -419,6 +425,7 @@ static FRENCH: &[(&str, &str)] = &[
         "Could not copy. Select the message and press Ctrl+C.",
         "Copie impossible. Sélectionnez le message et appuyez sur Ctrl+C.",
     ),
+    ("Could not start Ollama.", "Impossible de démarrer Ollama."),
     (
         "Ctrl+Alt+G is taken by another app. Open the panel from the app menu or tray.",
         "Ctrl+Alt+G est pris par une autre application. Ouvrez le panneau depuis le menu de l'app ou la zone de notification.",
@@ -502,6 +509,7 @@ static FRENCH: &[(&str, &str)] = &[
         "Start here. Nothing is generated until you pick a folder.",
         "Commencez ici. Rien n'est généré avant de choisir un dossier.",
     ),
+    ("Start Ollama", "Démarrer Ollama"),
     ("Start the local API server", "Démarrez le serveur API local"),
     ("Start the local server", "Démarrez le serveur local"),
     (
@@ -512,6 +520,7 @@ static FRENCH: &[(&str, &str)] = &[
         "Start the subject and every bullet with an emoji.",
         "Commence le sujet et chaque puce par un emoji.",
     ),
+    ("Starting Ollama...", "Démarrage d'Ollama..."),
     ("That folder is not inside a git repository.", "Ce dossier n'est pas dans un dépôt git."),
     (
         "The server is running, but it has no models. Load a model there, then check again.",

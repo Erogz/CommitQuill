@@ -34,5 +34,5 @@ winget-pkgs takes one pull request per version. For each release:
 2. Or copy the previous folder, change `PackageVersion`, `InstallerUrl`,
    `InstallerSha256` and `ReleaseNotesUrl`.
 
-The Microsoft Store listing does this work automatically once the MSIX build is
-in the Store, so this folder is the fallback path.
+The Microsoft Store listing does this work automatically now that the MSIX build
+is in the Store, so this folder is the fallback path.

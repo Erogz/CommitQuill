@@ -418,6 +418,7 @@ fn main() -> anyhow::Result<()> {
                                     .collect::<Vec<_>>(),
                             )));
                             ui.set_model_status(status.into());
+                            ui.set_can_start(false);
                             ui.set_models_error("".into());
                         }
                         Err(error) => {
@@ -426,17 +427,32 @@ fn main() -> anyhow::Result<()> {
                                 Vec::<slint::SharedString>::new(),
                             )));
                             ui.set_model_status("offline".into());
-                            ui.set_models_error(error.clone().into());
-                            match llm::Provider::from_id(&configured) {
+                            let error = match llm::Provider::from_id(&configured) {
                                 Some(provider) => {
                                     ui.set_provider_id(provider.id().into());
                                     ui.set_provider_label(provider.label().into());
+                                    ui.set_can_start(llm::can_start(provider));
+                                    error
+                                }
+                                // Nothing answered, but Ollama is installed: it is
+                                // the one server we can start for the user.
+                                None if llm::can_start(llm::Provider::Ollama) => {
+                                    ui.set_provider_id("ollama".into());
+                                    ui.set_provider_label("Ollama".into());
+                                    ui.set_can_start(true);
+                                    text::llm(
+                                        conversation_lang,
+                                        &llm::LlmError::Unavailable(llm::Provider::Ollama),
+                                    )
                                 }
                                 None => {
                                     ui.set_provider_id("".into());
                                     ui.set_provider_label("".into());
+                                    ui.set_can_start(false);
+                                    error
                                 }
-                            }
+                            };
+                            ui.set_models_error(error.clone().into());
                             set_status(&ui, &error, true);
                         }
                     }
@@ -450,6 +466,48 @@ fn main() -> anyhow::Result<()> {
             if let Some(provider) = llm::Provider::from_id(&provider) {
                 open_url(provider.download_url());
             }
+        }
+    });
+
+    ui.on_start_server({
+        let ui = ui.as_weak();
+
+        move || {
+            let Some(ui) = ui.upgrade() else {
+                return;
+            };
+
+            if !llm::start(llm::Provider::Ollama) {
+                set_status(
+                    &ui,
+                    say(&ui, "Could not start Ollama.", "Ollama başlatılamadı."),
+                    true,
+                );
+                return;
+            }
+
+            set_status(
+                &ui,
+                say(&ui, "Starting Ollama...", "Ollama başlatılıyor..."),
+                false,
+            );
+
+            // The server needs a moment to bind its port. A bounded wait keeps the
+            // UI thread free and needs no timer.
+            let ui = ui.as_weak();
+            std::thread::spawn(move || {
+                for _ in 0..20 {
+                    std::thread::sleep(std::time::Duration::from_millis(500));
+                    if llm::models(llm::Provider::Ollama).is_ok() {
+                        let _ = slint::invoke_from_event_loop(move || {
+                            if let Some(ui) = ui.upgrade() {
+                                ui.invoke_refresh_models();
+                            }
+                        });
+                        return;
+                    }
+                }
+            });
         }
     });
 

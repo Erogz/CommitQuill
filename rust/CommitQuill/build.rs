@@ -5,8 +5,9 @@ fn main() {
     {
         let mut resource = winres::WindowsResource::new();
         resource.set_icon("assets/CommitQuill.ico");
-        resource.set("FileVersion", "1.12.0.0");
-        resource.set("ProductVersion", "1.12.0.0");
+        let version = format!("{}.0", env!("CARGO_PKG_VERSION"));
+        resource.set("FileVersion", &version);
+        resource.set("ProductVersion", &version);
         resource.set("ProductName", "CommitQuill");
         resource.set("FileDescription", "CommitQuill");
         resource.compile().expect("failed to embed the Windows icon");

@@ -550,6 +550,7 @@ export component AppWindow inherits Window {
     callback emoji-changed(bool);
     in-out property <string> provider-id: "";
     in-out property <string> provider-label: "";
+    in-out property <bool> can-start: false;
     property <[ProviderItem]> provider-list: [
         { id: "ollama", name: "Ollama", detail: "ollama pull " + root.model },
         { id: "lmstudio", name: "LM Studio", detail: root.t("Start the local server", "Yerel sunucuyu başlat") },
@@ -583,6 +584,7 @@ export component AppWindow inherits Window {
     callback choose-model(string);
     callback copy-ollama-command();
     callback open-provider-download(string);
+    callback start-server();
     callback provider-changed(string);
     callback updates-changed(bool);
     callback open-update();
@@ -623,14 +625,15 @@ export component AppWindow inherits Window {
         if en == "Copy" { return "Kopieren"; }
         if en == "Copy command" { return "Befehl kopieren"; }
         if en == "Could not copy. Select the message and press Ctrl+C." { return "Kopieren fehlgeschlagen. Markiere die Nachricht und drücke Strg+C."; }
+        if en == "Could not start Ollama." { return "Ollama konnte nicht gestartet werden."; }
         if en == "Ctrl+Alt+G is taken by another app. Open the panel from the app menu or tray." { return "Strg+Alt+G ist von einer anderen App belegt. Öffne das Fenster über das App-Menü oder das Tray."; }
         if en == "Ctrl+Alt+G opens this panel anywhere. Closing the window hides it. If a tray icon is present, exit from its menu." { return "Strg+Alt+G öffnet dieses Fenster überall. Schließen blendet es aus. Beende die App über das Menü des Tray-Symbols."; }
         if en == "Detailed" { return "Detailliert"; }
-        if en == "Detailed message" { return "Detaillierte Nachricht"; }
         return tDe3(en);
     }
 
     function tDe3(en: string) -> string {
+        if en == "Detailed message" { return "Detaillierte Nachricht"; }
         if en == "Download" { return "Herunterladen"; }
         if en == "Edit the message if needed, then copy it." { return "Bearbeite die Nachricht bei Bedarf und kopiere sie dann."; }
         if en == "Emoji in detailed messages" { return "Emoji in detaillierten Nachrichten"; }
@@ -646,11 +649,11 @@ export component AppWindow inherits Window {
         if en == "LOCAL MODELS" { return "LOKALE MODELLE"; }
         if en == "Language of buttons and labels." { return "Sprache von Schaltflächen und Beschriftungen."; }
         if en == "Language of generated messages." { return "Sprache der erzeugten Nachrichten."; }
-        if en == "Language, messages, model server, and updates." { return "Sprache, Nachrichten, Modellserver und Updates."; }
         return tDe4(en);
     }
 
     function tDe4(en: string) -> string {
+        if en == "Language, messages, model server, and updates." { return "Sprache, Nachrichten, Modellserver und Updates."; }
         if en == "Loading..." { return "Wird geladen..."; }
         if en == "MESSAGE STYLE" { return "NACHRICHTENSTIL"; }
         if en == "Maximize" { return "Maximieren"; }
@@ -666,11 +669,11 @@ export component AppWindow inherits Window {
         if en == "No limit, richer body, emojis" { return "Kein Limit, ausführlicher Text, Emojis"; }
         if en == "No local model server" { return "Kein lokaler Modellserver"; }
         if en == "No local model server is running." { return "Es läuft kein lokaler Modellserver."; }
-        if en == "No models in this server" { return "Keine Modelle auf diesem Server"; }
         return tDe5(en);
     }
 
     function tDe5(en: string) -> string {
+        if en == "No models in this server" { return "Keine Modelle auf diesem Server"; }
         if en == "No models installed" { return "Keine Modelle installiert"; }
         if en == "No project folder" { return "Kein Projektordner"; }
         if en == "No tracked changes to generate from." { return "Keine verfolgten Änderungen zum Erzeugen."; }
@@ -686,11 +689,11 @@ export component AppWindow inherits Window {
         if en == "RECENT COMMITS" { return "LETZTE COMMITS"; }
         if en == "Reading changes" { return "Änderungen werden gelesen"; }
         if en == "Ready" { return "Bereit"; }
-        if en == "Refresh changes" { return "Änderungen aktualisieren"; }
         return tDe6(en);
     }
 
     function tDe6(en: string) -> string {
+        if en == "Refresh changes" { return "Änderungen aktualisieren"; }
         if en == "Refresh models" { return "Modelle aktualisieren"; }
         if en == "Refreshing..." { return "Wird aktualisiert..."; }
         if en == "Restore" { return "Wiederherstellen"; }
@@ -701,16 +704,18 @@ export component AppWindow inherits Window {
         if en == "Settings" { return "Einstellungen"; }
         if en == "Settings are saved automatically." { return "Einstellungen werden automatisch gespeichert."; }
         if en == "Start here. Nothing is generated until you pick a folder." { return "Hier starten. Erst mit einem Ordner wird etwas erzeugt."; }
+        if en == "Start Ollama" { return "Ollama starten"; }
         if en == "Start the local API server" { return "Lokalen API-Server starten"; }
         if en == "Start the local server" { return "Lokalen Server starten"; }
         if en == "Start the server, or install the one you already use, then check again." { return "Starte den Server oder installiere den, den du schon nutzt, und prüfe dann erneut."; }
         if en == "Start the subject and every bullet with an emoji." { return "Beginnt Betreff und jeden Punkt mit einem Emoji."; }
-        if en == "That folder is not inside a git repository." { return "Dieser Ordner liegt in keinem git-Repository."; }
-        if en == "The server is running, but it has no models. Load a model there, then check again." { return "Der Server läuft, hat aber keine Modelle. Lade dort ein Modell und prüfe dann erneut."; }
         return tDe7(en);
     }
 
     function tDe7(en: string) -> string {
+        if en == "Starting Ollama..." { return "Ollama wird gestartet..."; }
+        if en == "That folder is not inside a git repository." { return "Dieser Ordner liegt in keinem git-Repository."; }
+        if en == "The server is running, but it has no models. Load a model there, then check again." { return "Der Server läuft, hat aber keine Modelle. Lade dort ein Modell und prüfe dann erneut."; }
         if en == "Translating message" { return "Nachricht wird übersetzt"; }
         if en == "Turn changes into commit messages" { return "Änderungen werden zu Commit-Nachrichten"; }
         if en == "Update available" { return "Update verfügbar"; }
@@ -724,13 +729,13 @@ export component AppWindow inherits Window {
         if en == "The model returned an empty message." { return "Das Modell hat eine leere Nachricht zurückgegeben."; }
         if en == "The first line is not a valid Conventional Commit subject." { return "Die erste Zeile ist kein gültiger Conventional-Commits-Betreff."; }
         if en == "The description is empty." { return "Die Beschreibung ist leer."; }
-        if en == "The scope is not closed." { return "Der Bereich ist nicht geschlossen."; }
-        if en == "The diff changes code, so 'docs' is not the right type." { return "Der Diff ändert Code, daher ist 'docs' nicht der richtige Typ."; }
-        if en == "The subject is longer than 50 characters." { return "Der Betreff ist länger als 50 Zeichen."; }
         return tDe8(en);
     }
 
     function tDe8(en: string) -> string {
+        if en == "The scope is not closed." { return "Der Bereich ist nicht geschlossen."; }
+        if en == "The diff changes code, so 'docs' is not the right type." { return "Der Diff ändert Code, daher ist 'docs' nicht der richtige Typ."; }
+        if en == "The subject is longer than 50 characters." { return "Der Betreff ist länger als 50 Zeichen."; }
         if en == "The message contains code fences." { return "Die Nachricht enthält Codeblöcke."; }
         if en == "This is not a folder." { return "Das ist kein Ordner."; }
         if en == "Ollama is not running. Start it with: ollama serve" { return "Ollama läuft nicht. Starte es mit: ollama serve"; }
@@ -774,14 +779,15 @@ export component AppWindow inherits Window {
         if en == "Copy" { return "Copiar"; }
         if en == "Copy command" { return "Copiar comando"; }
         if en == "Could not copy. Select the message and press Ctrl+C." { return "No se pudo copiar. Selecciona el mensaje y pulsa Ctrl+C."; }
+        if en == "Could not start Ollama." { return "No se pudo iniciar Ollama."; }
         if en == "Ctrl+Alt+G is taken by another app. Open the panel from the app menu or tray." { return "Ctrl+Alt+G lo usa otra aplicación. Abre el panel desde el menú de la app o la bandeja."; }
         if en == "Ctrl+Alt+G opens this panel anywhere. Closing the window hides it. If a tray icon is present, exit from its menu." { return "Ctrl+Alt+G abre este panel en cualquier momento. Cerrar la ventana la oculta. Si hay un icono en la bandeja, sal desde su menú."; }
         if en == "Detailed" { return "Detallado"; }
-        if en == "Detailed message" { return "Mensaje detallado"; }
         return tEs3(en);
     }
 
     function tEs3(en: string) -> string {
+        if en == "Detailed message" { return "Mensaje detallado"; }
         if en == "Download" { return "Descargar"; }
         if en == "Edit the message if needed, then copy it." { return "Edita el mensaje si hace falta y cópialo."; }
         if en == "Emoji in detailed messages" { return "Emoji en mensajes detallados"; }
@@ -797,11 +803,11 @@ export component AppWindow inherits Window {
         if en == "LOCAL MODELS" { return "MODELOS LOCALES"; }
         if en == "Language of buttons and labels." { return "Idioma de los botones y las etiquetas."; }
         if en == "Language of generated messages." { return "Idioma de los mensajes generados."; }
-        if en == "Language, messages, model server, and updates." { return "Idioma, mensajes, servidor de modelos y actualizaciones."; }
         return tEs4(en);
     }
 
     function tEs4(en: string) -> string {
+        if en == "Language, messages, model server, and updates." { return "Idioma, mensajes, servidor de modelos y actualizaciones."; }
         if en == "Loading..." { return "Cargando..."; }
         if en == "MESSAGE STYLE" { return "ESTILO DEL MENSAJE"; }
         if en == "Maximize" { return "Maximizar"; }
@@ -817,11 +823,11 @@ export component AppWindow inherits Window {
         if en == "No limit, richer body, emojis" { return "Sin límite, cuerpo más rico, emojis"; }
         if en == "No local model server" { return "No hay servidor de modelos local"; }
         if en == "No local model server is running." { return "No hay ningún servidor de modelos local en ejecución."; }
-        if en == "No models in this server" { return "No hay modelos en este servidor"; }
         return tEs5(en);
     }
 
     function tEs5(en: string) -> string {
+        if en == "No models in this server" { return "No hay modelos en este servidor"; }
         if en == "No models installed" { return "No hay modelos instalados"; }
         if en == "No project folder" { return "Sin carpeta de proyecto"; }
         if en == "No tracked changes to generate from." { return "No hay cambios rastreados para generar."; }
@@ -837,11 +843,11 @@ export component AppWindow inherits Window {
         if en == "RECENT COMMITS" { return "COMMITS RECIENTES"; }
         if en == "Reading changes" { return "Leyendo cambios"; }
         if en == "Ready" { return "Listo"; }
-        if en == "Refresh changes" { return "Actualizar cambios"; }
         return tEs6(en);
     }
 
     function tEs6(en: string) -> string {
+        if en == "Refresh changes" { return "Actualizar cambios"; }
         if en == "Refresh models" { return "Actualizar modelos"; }
         if en == "Refreshing..." { return "Actualizando..."; }
         if en == "Restore" { return "Restaurar"; }
@@ -852,16 +858,18 @@ export component AppWindow inherits Window {
         if en == "Settings" { return "Ajustes"; }
         if en == "Settings are saved automatically." { return "Los ajustes se guardan automáticamente."; }
         if en == "Start here. Nothing is generated until you pick a folder." { return "Empieza aquí. No se genera nada hasta que elijas una carpeta."; }
+        if en == "Start Ollama" { return "Iniciar Ollama"; }
         if en == "Start the local API server" { return "Inicia el servidor API local"; }
         if en == "Start the local server" { return "Inicia el servidor local"; }
         if en == "Start the server, or install the one you already use, then check again." { return "Inicia el servidor o instala el que ya usas y comprueba de nuevo."; }
         if en == "Start the subject and every bullet with an emoji." { return "Empieza el asunto y cada viñeta con un emoji."; }
-        if en == "That folder is not inside a git repository." { return "Esa carpeta no está dentro de un repositorio git."; }
-        if en == "The server is running, but it has no models. Load a model there, then check again." { return "El servidor funciona, pero no tiene modelos. Carga un modelo allí y comprueba de nuevo."; }
         return tEs7(en);
     }
 
     function tEs7(en: string) -> string {
+        if en == "Starting Ollama..." { return "Iniciando Ollama..."; }
+        if en == "That folder is not inside a git repository." { return "Esa carpeta no está dentro de un repositorio git."; }
+        if en == "The server is running, but it has no models. Load a model there, then check again." { return "El servidor funciona, pero no tiene modelos. Carga un modelo allí y comprueba de nuevo."; }
         if en == "Translating message" { return "Traduciendo el mensaje"; }
         if en == "Turn changes into commit messages" { return "Convierte cambios en mensajes de commit"; }
         if en == "Update available" { return "Actualización disponible"; }
@@ -875,13 +883,13 @@ export component AppWindow inherits Window {
         if en == "The model returned an empty message." { return "El modelo devolvió un mensaje vacío."; }
         if en == "The first line is not a valid Conventional Commit subject." { return "La primera línea no es un asunto válido de Conventional Commits."; }
         if en == "The description is empty." { return "La descripción está vacía."; }
-        if en == "The scope is not closed." { return "El ámbito no está cerrado."; }
-        if en == "The diff changes code, so 'docs' is not the right type." { return "El diff cambia código, así que 'docs' no es el tipo correcto."; }
-        if en == "The subject is longer than 50 characters." { return "El asunto supera los 50 caracteres."; }
         return tEs8(en);
     }
 
     function tEs8(en: string) -> string {
+        if en == "The scope is not closed." { return "El ámbito no está cerrado."; }
+        if en == "The diff changes code, so 'docs' is not the right type." { return "El diff cambia código, así que 'docs' no es el tipo correcto."; }
+        if en == "The subject is longer than 50 characters." { return "El asunto supera los 50 caracteres."; }
         if en == "The message contains code fences." { return "El mensaje contiene bloques de código."; }
         if en == "This is not a folder." { return "Esto no es una carpeta."; }
         if en == "Ollama is not running. Start it with: ollama serve" { return "Ollama no está en ejecución. Inícialo con: ollama serve"; }
@@ -925,14 +933,15 @@ export component AppWindow inherits Window {
         if en == "Copy" { return "Copier"; }
         if en == "Copy command" { return "Copier la commande"; }
         if en == "Could not copy. Select the message and press Ctrl+C." { return "Copie impossible. Sélectionnez le message et appuyez sur Ctrl+C."; }
+        if en == "Could not start Ollama." { return "Impossible de démarrer Ollama."; }
         if en == "Ctrl+Alt+G is taken by another app. Open the panel from the app menu or tray." { return "Ctrl+Alt+G est pris par une autre application. Ouvrez le panneau depuis le menu de l'app ou la zone de notification."; }
         if en == "Ctrl+Alt+G opens this panel anywhere. Closing the window hides it. If a tray icon is present, exit from its menu." { return "Ctrl+Alt+G ouvre ce panneau partout. Fermer la fenêtre la masque. S'il y a une icône de notification, quittez depuis son menu."; }
         if en == "Detailed" { return "Détaillé"; }
-        if en == "Detailed message" { return "Message détaillé"; }
         return tFr3(en);
     }
 
     function tFr3(en: string) -> string {
+        if en == "Detailed message" { return "Message détaillé"; }
         if en == "Download" { return "Télécharger"; }
         if en == "Edit the message if needed, then copy it." { return "Modifiez le message si besoin, puis copiez-le."; }
         if en == "Emoji in detailed messages" { return "Emoji dans les messages détaillés"; }
@@ -948,11 +957,11 @@ export component AppWindow inherits Window {
         if en == "LOCAL MODELS" { return "MODÈLES LOCAUX"; }
         if en == "Language of buttons and labels." { return "Langue des boutons et des libellés."; }
         if en == "Language of generated messages." { return "Langue des messages générés."; }
-        if en == "Language, messages, model server, and updates." { return "Langue, messages, serveur de modèles et mises à jour."; }
         return tFr4(en);
     }
 
     function tFr4(en: string) -> string {
+        if en == "Language, messages, model server, and updates." { return "Langue, messages, serveur de modèles et mises à jour."; }
         if en == "Loading..." { return "Chargement..."; }
         if en == "MESSAGE STYLE" { return "STYLE DU MESSAGE"; }
         if en == "Maximize" { return "Agrandir"; }
@@ -968,11 +977,11 @@ export component AppWindow inherits Window {
         if en == "No limit, richer body, emojis" { return "Sans limite, corps plus riche, emojis"; }
         if en == "No local model server" { return "Aucun serveur de modèles local"; }
         if en == "No local model server is running." { return "Aucun serveur de modèles local n'est démarré."; }
-        if en == "No models in this server" { return "Aucun modèle sur ce serveur"; }
         return tFr5(en);
     }
 
     function tFr5(en: string) -> string {
+        if en == "No models in this server" { return "Aucun modèle sur ce serveur"; }
         if en == "No models installed" { return "Aucun modèle installé"; }
         if en == "No project folder" { return "Aucun dossier de projet"; }
         if en == "No tracked changes to generate from." { return "Aucune modification suivie à générer."; }
@@ -988,11 +997,11 @@ export component AppWindow inherits Window {
         if en == "RECENT COMMITS" { return "COMMITS RÉCENTS"; }
         if en == "Reading changes" { return "Lecture des modifications"; }
         if en == "Ready" { return "Prêt"; }
-        if en == "Refresh changes" { return "Actualiser les modifications"; }
         return tFr6(en);
     }
 
     function tFr6(en: string) -> string {
+        if en == "Refresh changes" { return "Actualiser les modifications"; }
         if en == "Refresh models" { return "Actualiser les modèles"; }
         if en == "Refreshing..." { return "Actualisation..."; }
         if en == "Restore" { return "Restaurer"; }
@@ -1003,16 +1012,18 @@ export component AppWindow inherits Window {
         if en == "Settings" { return "Paramètres"; }
         if en == "Settings are saved automatically." { return "Les paramètres sont enregistrés automatiquement."; }
         if en == "Start here. Nothing is generated until you pick a folder." { return "Commencez ici. Rien n'est généré avant de choisir un dossier."; }
+        if en == "Start Ollama" { return "Démarrer Ollama"; }
         if en == "Start the local API server" { return "Démarrez le serveur API local"; }
         if en == "Start the local server" { return "Démarrez le serveur local"; }
         if en == "Start the server, or install the one you already use, then check again." { return "Démarrez le serveur ou installez celui que vous utilisez, puis vérifiez à nouveau."; }
         if en == "Start the subject and every bullet with an emoji." { return "Commence le sujet et chaque puce par un emoji."; }
-        if en == "That folder is not inside a git repository." { return "Ce dossier n'est pas dans un dépôt git."; }
-        if en == "The server is running, but it has no models. Load a model there, then check again." { return "Le serveur fonctionne mais n'a aucun modèle. Chargez-y un modèle, puis vérifiez à nouveau."; }
         return tFr7(en);
     }
 
     function tFr7(en: string) -> string {
+        if en == "Starting Ollama..." { return "Démarrage d'Ollama..."; }
+        if en == "That folder is not inside a git repository." { return "Ce dossier n'est pas dans un dépôt git."; }
+        if en == "The server is running, but it has no models. Load a model there, then check again." { return "Le serveur fonctionne mais n'a aucun modèle. Chargez-y un modèle, puis vérifiez à nouveau."; }
         if en == "Translating message" { return "Traduction du message"; }
         if en == "Turn changes into commit messages" { return "Transformez les modifications en messages de commit"; }
         if en == "Update available" { return "Mise à jour disponible"; }
@@ -1026,13 +1037,13 @@ export component AppWindow inherits Window {
         if en == "The model returned an empty message." { return "Le modèle a renvoyé un message vide."; }
         if en == "The first line is not a valid Conventional Commit subject." { return "La première ligne n'est pas un sujet Conventional Commits valide."; }
         if en == "The description is empty." { return "La description est vide."; }
-        if en == "The scope is not closed." { return "La portée n'est pas fermée."; }
-        if en == "The diff changes code, so 'docs' is not the right type." { return "Le diff modifie du code, donc 'docs' n'est pas le bon type."; }
-        if en == "The subject is longer than 50 characters." { return "Le sujet dépasse 50 caractères."; }
         return tFr8(en);
     }
 
     function tFr8(en: string) -> string {
+        if en == "The scope is not closed." { return "La portée n'est pas fermée."; }
+        if en == "The diff changes code, so 'docs' is not the right type." { return "Le diff modifie du code, donc 'docs' n'est pas le bon type."; }
+        if en == "The subject is longer than 50 characters." { return "Le sujet dépasse 50 caractères."; }
         if en == "The message contains code fences." { return "Le message contient des blocs de code."; }
         if en == "This is not a folder." { return "Ce n'est pas un dossier."; }
         if en == "Ollama is not running. Start it with: ollama serve" { return "Ollama n'est pas démarré. Lancez-le avec : ollama serve"; }
@@ -2285,23 +2296,44 @@ export component AppWindow inherits Window {
                 }
             }
 
-            HorizontalLayout {
-                spacing: 12px;
-                alignment: start;
+            VerticalLayout {
+                spacing: 10px;
 
-                PrimaryButton {
-                    width: 200px;
-                    height: 44px;
-                    label: root.t("Check again", "Tekrar kontrol et");
-                    icon: @image-url("../assets/icons/refresh-cw.svg");
-                    has-icon: true;
-                    clicked => {
-                        focus-root.focus();
-                        root.refresh-models();
+                HorizontalLayout {
+                    spacing: 12px;
+                    alignment: start;
+
+                    if root.can-start : PrimaryButton {
+                        width: 200px;
+                        height: 44px;
+                        label: root.t("Start Ollama", "Ollama'yı başlat");
+                        clicked => {
+                            focus-root.focus();
+                            root.start-server();
+                        }
+                    }
+
+                    PrimaryButton {
+                        width: root.can-start ? 150px : 200px;
+                        height: 44px;
+                        label: root.t("Check again", "Tekrar kontrol et");
+                        icon: @image-url("../assets/icons/refresh-cw.svg");
+                        has-icon: true;
+                        clicked => {
+                            focus-root.focus();
+                            root.refresh-models();
+                        }
+                    }
+
+                    if !root.can-start : SecondaryButton {
+                        width: 236px;
+                        height: 44px;
+                        label: root.t("Write the message myself", "Mesajı kendim yazayım");
+                        clicked => { root.ollama-help-dismissed = true; }
                     }
                 }
 
-                SecondaryButton {
+                if root.can-start : SecondaryButton {
                     width: 236px;
                     height: 44px;
                     label: root.t("Write the message myself", "Mesajı kendim yazayım");

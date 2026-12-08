@@ -215,6 +215,48 @@ fn choose(
     running.into_iter().next()
 }
 
+fn ollama_binary() -> &'static str {
+    if cfg!(windows) { "ollama.exe" } else { "ollama" }
+}
+
+fn find_in_paths(
+    paths: impl Iterator<Item = std::path::PathBuf>,
+    name: &str,
+) -> Option<std::path::PathBuf> {
+    paths
+        .map(|directory| directory.join(name))
+        .find(|candidate| candidate.is_file())
+}
+
+/// Only Ollama can be started from here. The other servers are GUI apps or need
+/// a model path on the command line, so they keep their start hints.
+pub fn can_start(provider: Provider) -> bool {
+    provider == Provider::Ollama && ollama_on_path()
+}
+
+fn ollama_on_path() -> bool {
+    std::env::var_os("PATH").is_some_and(|paths| {
+        find_in_paths(std::env::split_paths(&paths), ollama_binary()).is_some()
+    })
+}
+
+pub fn start(provider: Provider) -> bool {
+    if provider != Provider::Ollama {
+        return false;
+    }
+
+    let mut command = std::process::Command::new(ollama_binary());
+    command.arg("serve");
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        command.creation_flags(0x0800_0000); // CREATE_NO_WINDOW
+    }
+    // shortcut: the child is never reaped, so a stopped server stays a zombie
+    // until CommitQuill exits. Revisit if that shows up in ps.
+    command.spawn().is_ok()
+}
+
 fn ollama_models() -> Result<Vec<String>, LlmError> {
     let mut response = agent(Duration::from_secs(5))
         .get("http://127.0.0.1:11434/api/tags")
@@ -410,6 +452,19 @@ mod tests {
             Some("http://127.0.0.1:1234/v1")
         );
         assert!(Provider::Jan.download_url().starts_with("https://"));
+    }
+
+    #[test]
+    fn finds_a_server_binary_on_the_path() {
+        let directory = std::env::temp_dir().join("commitquill-find-in-paths");
+        std::fs::create_dir_all(&directory).expect("temp dir");
+        std::fs::write(directory.join("ollama"), b"").expect("file");
+
+        assert_eq!(
+            find_in_paths(std::iter::once(directory.clone()), "ollama"),
+            Some(directory.join("ollama"))
+        );
+        assert_eq!(find_in_paths(std::iter::once(directory), "lm-studio"), None);
     }
 
     #[test]
