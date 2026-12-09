@@ -2,6 +2,12 @@
 
 All notable changes to CommitQuill are documented here. The project adheres to [Semantic Versioning 2.0.0](https://semver.org/).
 
+## [1.13.1] - 2026-12-09
+
+### Fixed
+
+- Launching CommitQuill while it is already running no longer opens a second copy. The running window comes to the front, from the tray as well.
+
 ## [1.13.0] - 2026-12-08
 
 ### Added

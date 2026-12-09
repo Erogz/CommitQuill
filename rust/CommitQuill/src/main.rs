@@ -22,6 +22,10 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use text::Lang;
 
 fn main() -> anyhow::Result<()> {
+    if single_instance_claim() {
+        return Ok(());
+    }
+
     let ui = AppWindow::new()?;
     let settings = Rc::new(RefCell::new(settings::Settings::load()));
     let repo: Rc<RefCell<Option<PathBuf>>> = Rc::new(RefCell::new(None));
@@ -1381,6 +1385,40 @@ mod tests {
     }
 }
 
+// A second launch raises the running window instead of starting a duplicate.
+#[cfg(windows)]
+fn single_instance_claim() -> bool {
+    use windows_sys::Win32::Foundation::{ERROR_ALREADY_EXISTS, GetLastError, SetLastError};
+    use windows_sys::Win32::System::Threading::CreateMutexW;
+    use windows_sys::Win32::UI::WindowsAndMessaging::{FindWindowW, SW_SHOWNORMAL, ShowWindow};
+
+    let name: Vec<u16> = "CommitQuill.SingleInstance\0".encode_utf16().collect();
+    let handle = unsafe {
+        SetLastError(0);
+        CreateMutexW(std::ptr::null(), 0, name.as_ptr())
+    };
+    // The handle stays open for the process lifetime so the mutex lives as long as the app.
+    if !handle.is_null() && unsafe { GetLastError() } != ERROR_ALREADY_EXISTS {
+        return false;
+    }
+
+    let title: Vec<u16> = "CommitQuill\0".encode_utf16().collect();
+    let hwnd = unsafe { FindWindowW(std::ptr::null(), title.as_ptr()) };
+    if !hwnd.is_null() {
+        unsafe {
+            ShowWindow(hwnd, SW_SHOWNORMAL);
+        }
+        focus_hwnd(hwnd);
+    }
+
+    true
+}
+
+#[cfg(not(windows))]
+fn single_instance_claim() -> bool {
+    false
+}
+
 #[cfg(windows)]
 fn app_window() -> windows_sys::Win32::Foundation::HWND {
     use std::sync::atomic::{AtomicIsize, Ordering};
@@ -1538,13 +1576,17 @@ fn center_window() {}
 
 #[cfg(windows)]
 fn focus_window() {
+    focus_hwnd(app_window());
+}
+
+#[cfg(windows)]
+fn focus_hwnd(hwnd: windows_sys::Win32::Foundation::HWND) {
     use windows_sys::Win32::System::Threading::{AttachThreadInput, GetCurrentThreadId};
     use windows_sys::Win32::UI::Input::KeyboardAndMouse::SetFocus;
     use windows_sys::Win32::UI::WindowsAndMessaging::{
         BringWindowToTop, GetForegroundWindow, GetWindowThreadProcessId, SetForegroundWindow,
     };
 
-    let hwnd = app_window();
     if hwnd.is_null() {
         return;
     }
