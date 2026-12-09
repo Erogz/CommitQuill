@@ -1,0 +1,45 @@
+name: Feature request
+description: Suggest an improvement or a new behavior.
+title: "[Feature]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        CommitQuill has a fixed scope: local models only, no cloud, no telemetry, and two target platforms.
+        Read [CONTRIBUTING.md](https://github.com/Erogz/CommitQuill/blob/main/CONTRIBUTING.md) before opening a request that changes the product direction.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do that the app makes hard today?
+      placeholder: When I work on a monorepo, the diff is too large and the message misses the second package.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the behavior you want to see.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other tools, settings or workarounds you tried.
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      options:
+        - label: This keeps model calls on localhost and adds no cloud service, account or telemetry.
+          required: true
+        - label: This targets Windows 11 x64 and Linux x64 only.
+          required: true
+        - label: This does not need a WebView, Electron or Tauri.
+          required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Screenshots of another tool, links, or mockups.

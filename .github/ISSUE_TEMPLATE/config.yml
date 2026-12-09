@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security problem
+    url: https://github.com/Erogz/CommitQuill/security/policy
+    about: Report a vulnerability privately. Do not open a public issue.
+  - name: Accessibility barrier
+    url: https://github.com/Erogz/CommitQuill/issues/new?template=bug_report.yml&title=%5BA11y%5D%3A+
+    about: Report a screen reader, keyboard, focus, contrast or motion problem. See ACCESSIBILITY.md.
+  - name: Build from source and run tests
+    url: https://github.com/Erogz/CommitQuill/blob/main/CONTRIBUTING.md#development-setup
+    about: Toolchain requirements, build commands and the test command.

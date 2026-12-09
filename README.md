@@ -92,7 +92,7 @@ Before opening a pull request:
 - Do not add cloud services, telemetry, or a WebView.
 - Keep Windows 11 x64 and Linux x64 as the targets. macOS is out of scope.
 
-See [Build from source](#-build-from-source) for the full toolchain.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the full guide, and [SECURITY.md](SECURITY.md) for private vulnerability reporting.
 
 ## 🛡️ Trust and safety
 
