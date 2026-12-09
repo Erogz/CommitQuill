@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://erogz.github.io/CommitQuill/"><img src="https://img.shields.io/badge/website-live-0f766e?style=flat-square" alt="Website" /></a>
   <a href="https://apps.microsoft.com/detail/9NF2CWT604ZB"><img src="https://img.shields.io/badge/Microsoft%20Store-available-0f766e?style=flat-square&logo=microsoft" alt="Microsoft Store" /></a>
-  <a href="https://github.com/Erogz/CommitQuill/releases"><img src="https://img.shields.io/badge/version-1.13.0-0f766e?style=flat-square" alt="Version" /></a>
+  <a href="https://github.com/Erogz/CommitQuill/releases"><img src="https://img.shields.io/badge/version-1.13.2-0f766e?style=flat-square" alt="Version" /></a>
   <img src="https://img.shields.io/badge/Windows-11-0078d4?style=flat-square" alt="Windows 11" />
   <img src="https://img.shields.io/badge/Linux-x64-fcc624?style=flat-square&logo=linux&logoColor=black" alt="Linux" />
   <img src="https://img.shields.io/badge/Rust-1.100-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust" />
@@ -93,6 +93,22 @@ Before opening a pull request:
 - Keep Windows 11 x64 and Linux x64 as the targets. macOS is out of scope.
 
 See [Build from source](#-build-from-source) for the full toolchain.
+
+## 🛡️ Trust and safety
+
+<p align="center">
+  <img src="docs/trust.png" width="980" alt="Trust and safety: 0 of 93 VirusTotal engines flagged the setup, the Store build is signed by Microsoft, every release ships SHA256 checksums, and there is no telemetry" />
+</p>
+
+The Windows download for 1.13.2 was scanned on [VirusTotal](https://www.virustotal.com/gui/url/5ec0336e0324e4d1f025f9a409c11d74669448362d743ebedbf4f945a10aca0b): **0 of 93 engines** flagged it.
+
+- **Signed Store package.** Windows installs from the Microsoft Store arrive signed by Microsoft and update through the Store.
+- **Checksums.** Every release publishes `SHA256SUMS.txt`. After a download, run `sha256sum -c SHA256SUMS.txt` on Linux, or `Get-FileHash .\CommitQuill-<version>-setup.exe` on Windows, and compare the output.
+- **Build it yourself.** `.\build-setup.ps1` builds the same setup from this repository. No step is hidden.
+- **No telemetry.** No account, no analytics, no crash upload. Model calls stay on `127.0.0.1`. See [Privacy](#-privacy).
+- **Unsigned setup.** The setup file is not code signed, so SmartScreen may warn. The Store package or a hash check is the safer route.
+
+SHA256 of `CommitQuill-1.13.2-setup.exe`: `5509B7748978895301483F6E5F448FDB172F8901EA5E2B0F5A1279F7FC1F442A`
 
 ## ✨ What it does
 
@@ -279,6 +295,8 @@ The app icon and primary logo are the teal circle with a cream C: [docs/logo.png
 [MIT](LICENSE)
 
 The interface is built with [Slint](https://slint.dev) under the Slint Royalty-free 2.0 license.
+
+Icons in the documentation images come from [Font Awesome Free](https://fontawesome.com/license/free). The VirusTotal mark is a trademark of its owner and appears only to link the scan report.
 
 <p>
   <a href="https://slint.dev"><img src="docs/made-with-slint.png" alt="Made with Slint" height="48" /></a>

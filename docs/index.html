@@ -340,6 +340,28 @@ including this one.</pre>
     </div>
   </section>
 
+  <section class="section wrap" id="trust">
+    <div class="perf-grid">
+      <div>
+        <div class="perf-head">
+          <h2>Scanned, signed, and verifiable.</h2>
+          <p>The Windows setup for 1.13.2 came back with no detections from 93 VirusTotal engines. Every other download can be checked by hand before it runs.</p>
+        </div>
+        <ul class="facts">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>VirusTotal ran the 1.13.2 download through 93 engines and none flagged it.</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-store"/></svg>The Microsoft Store package is signed by Microsoft, and updates arrive through the Store.</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>The setup file itself is not code signed, so SmartScreen may warn. The Store build or a hash check avoids that.</li>
+        </ul>
+        <a class="text-link" href="https://www.virustotal.com/gui/url/5ec0336e0324e4d1f025f9a409c11d74669448362d743ebedbf4f945a10aca0b">See the VirusTotal report<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <dl class="perf-facts">
+        <div><dt>VirusTotal engines</dt><dd>0 of 93</dd></div>
+        <div><dt>Store package</dt><dd>Signed</dd></div>
+        <div><dt>SHA256 sums</dt><dd>Every release</dd></div>
+      </dl>
+    </div>
+  </section>
+
   <section class="section wrap" id="faq">
     <div class="sec-head">
       <h2>Common questions about local commit messages.</h2>
