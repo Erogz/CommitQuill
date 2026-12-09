@@ -32,7 +32,7 @@ The short version, with the app window, message examples and the measured number
 
 On Windows, install from the [Microsoft Store](https://apps.microsoft.com/detail/9NF2CWT604ZB), or run the setup file below. The Store build is signed, updates through the Store, and skips the GitHub update check.
 
-1. Download the latest **`CommitQuill-<version>-setup.exe`** from [Releases](https://github.com/Erogz/CommitQuill/releases).
+1. Download **`CommitQuill-setup.exe`** with the [direct link](https://github.com/Erogz/CommitQuill/releases/latest/download/CommitQuill-setup.exe), or pick the versioned file on [Releases](https://github.com/Erogz/CommitQuill/releases). Both are the same build.
 2. Run the setup. It installs for the current Windows account and does not need administrator rights. You can change the install folder before you continue.
 3. The setup creates a Start Menu shortcut and, if selected, a desktop shortcut.
 4. Run one local model server. CommitQuill detects it automatically on its default port:
@@ -55,19 +55,19 @@ The installed app lives in `%LOCALAPPDATA%\Programs\CommitQuill` by default. You
 
 ### Linux
 
-Download **`CommitQuill-<version>-amd64.deb`** from [Releases](https://github.com/Erogz/CommitQuill/releases) and install it:
+Download **[`CommitQuill-amd64.deb`](https://github.com/Erogz/CommitQuill/releases/latest/download/CommitQuill-amd64.deb)** and install it:
 
 ```sh
-sudo apt install ./CommitQuill-<version>-amd64.deb
+sudo apt install ./CommitQuill-amd64.deb
 ```
 
-On RPM based systems (Fedora, openSUSE) use the `.rpm` instead:
+On RPM based systems (Fedora, openSUSE) use the [`.rpm`](https://github.com/Erogz/CommitQuill/releases/latest/download/CommitQuill-x86_64.rpm) instead:
 
 ```sh
-sudo dnf install ./CommitQuill-<version>-x86_64.rpm
+sudo dnf install ./CommitQuill-x86_64.rpm
 ```
 
-Any other distribution can use the `CommitQuill-<version>-x86_64.AppImage` or the `CommitQuill-<version>-linux-x86_64.tar.gz` archive. The AppImage is one executable file. The archive contains the binary, desktop entry and icon under `usr/`.
+Any other distribution can use the [`CommitQuill-x86_64.AppImage`](https://github.com/Erogz/CommitQuill/releases/latest/download/CommitQuill-x86_64.AppImage) or the [`CommitQuill-linux-x86_64.tar.gz`](https://github.com/Erogz/CommitQuill/releases/latest/download/CommitQuill-linux-x86_64.tar.gz) archive. The AppImage is one executable file. The archive contains the binary, desktop entry and icon under `usr/`. The files on the release page carry the version in their name; these links always point at the newest build.
 
 Then start CommitQuill from the app grid and pick a project folder the same way.
 
@@ -103,7 +103,7 @@ See [Build from source](#-build-from-source) for the full toolchain.
 The Windows download for 1.13.2 was scanned on [VirusTotal](https://www.virustotal.com/gui/url/5ec0336e0324e4d1f025f9a409c11d74669448362d743ebedbf4f945a10aca0b): **0 of 93 engines** flagged it.
 
 - **Signed Store package.** Windows installs from the Microsoft Store arrive signed by Microsoft and update through the Store.
-- **Checksums.** Every release publishes `SHA256SUMS.txt`. After a download, run `sha256sum -c SHA256SUMS.txt` on Linux, or `Get-FileHash .\CommitQuill-<version>-setup.exe` on Windows, and compare the output.
+- **Checksums.** Every release publishes `SHA256SUMS.txt`. After a download, run `sha256sum -c SHA256SUMS.txt` on Linux, or `Get-FileHash .\CommitQuill-setup.exe` on Windows, and compare the output.
 - **Build it yourself.** `.\build-setup.ps1` builds the same setup from this repository. No step is hidden.
 - **No telemetry.** No account, no analytics, no crash upload. Model calls stay on `127.0.0.1`. See [Privacy](#-privacy).
 - **Unsigned setup.** The setup file is not code signed, so SmartScreen may warn. The Store package or a hash check is the safer route.

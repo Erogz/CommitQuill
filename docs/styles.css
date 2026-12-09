@@ -129,6 +129,49 @@ a:hover { color: var(--accent); }
 .lede { font-size: 15.5px; line-height: 1.62; color: var(--dim); max-width: 46ch; margin-top: 18px; }
 .hero-act { display: flex; flex-direction: column; gap: 10px; padding-bottom: 6px; }
 .fine { font-size: 12px; line-height: 1.55; color: var(--faint); }
+.fine a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Download page */
+.dl { padding: 64px 0 0; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.dl-grid { margin-top: 38px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.dl-card {
+  display: grid;
+  align-content: start;
+  gap: 3px;
+  min-width: 0;
+  padding: 20px 20px 18px;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: #212121;
+  transition: border-color 150ms ease-out, background 150ms ease-out;
+}
+.dl-card:hover { border-color: #2f6f66; background: #242424; }
+.dl-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dl-logos { display: flex; align-items: center; gap: 9px; height: 28px; margin-bottom: 12px; color: #dedede; transition: color 150ms ease-out; }
+.dl-card:hover .dl-logos { color: var(--accent); }
+.dl-logos .brand { width: 26px; height: 26px; fill: currentColor; }
+.dl-logos .glyph { width: 26px; height: 26px; }
+.dl-title { font-size: 15px; font-weight: 600; color: #ededed; letter-spacing: -0.005em; }
+.dl-sub { font-size: 12.5px; line-height: 1.55; color: var(--dim); }
+.dl-meta { margin-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.dl-meta .mono { font-size: 11px; color: #8f8f8f; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dl-go { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--accent); flex: none; }
+.dl-note { margin-top: 26px; font-size: 12px; line-height: 1.7; color: var(--faint); max-width: 78ch; }
+.dl-note a { color: var(--accent); }
+@media (max-width: 760px) {
+  .dl-grid { grid-template-columns: minmax(0, 1fr); }
+  .dl-nav a:not(.nav-dl) { display: none; }
+}
 
 .btn {
   display: flex;
