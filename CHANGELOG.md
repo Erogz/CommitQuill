@@ -2,6 +2,12 @@
 
 All notable changes to CommitQuill are documented here. The project adheres to [Semantic Versioning 2.0.0](https://semver.org/).
 
+## [1.13.2] - 2026-12-09
+
+### Fixed
+
+- Linux gets the single instance behavior Windows already had. A second launch no longer opens a second copy. The running window comes up, from the tray as well, and the second process exits.
+
 ## [1.13.1] - 2026-12-09
 
 ### Fixed

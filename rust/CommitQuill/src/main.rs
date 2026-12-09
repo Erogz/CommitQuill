@@ -22,9 +22,13 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use text::Lang;
 
 fn main() -> anyhow::Result<()> {
+    #[cfg(windows)]
     if single_instance_claim() {
         return Ok(());
     }
+
+    #[cfg(target_os = "linux")]
+    let instance = single_instance_listener();
 
     let ui = AppWindow::new()?;
     let settings = Rc::new(RefCell::new(settings::Settings::load()));
@@ -706,6 +710,11 @@ fn main() -> anyhow::Result<()> {
     ui.invoke_refresh_models();
     spawn_hotkey(ui.as_weak());
 
+    #[cfg(target_os = "linux")]
+    if let Some(listener) = instance {
+        listen_for_second_launch(listener, ui.as_weak());
+    }
+
     if settings.borrow().check_updates && !is_packaged() {
         let ui_weak = ui.as_weak();
         std::thread::spawn(move || {
@@ -728,6 +737,43 @@ fn is_packaged() -> bool {
     std::env::current_exe()
         .map(|path| path.to_string_lossy().contains("\\WindowsApps\\"))
         .unwrap_or(false)
+}
+
+// A second launch connects to this socket and exits. The running instance shows itself.
+#[cfg(target_os = "linux")]
+fn single_instance_listener() -> Option<std::os::unix::net::UnixListener> {
+    use std::os::unix::net::{UnixListener, UnixStream};
+
+    let dir = dirs::runtime_dir().or_else(dirs::cache_dir)?;
+    let _ = std::fs::create_dir_all(&dir);
+    let path = dir.join("commitquill.sock");
+
+    if let Ok(listener) = UnixListener::bind(&path) {
+        return Some(listener);
+    }
+    if UnixStream::connect(&path).is_ok() {
+        std::process::exit(0);
+    }
+    // A crash leaves the file behind. Replace it once nobody answers on it.
+    let _ = std::fs::remove_file(&path);
+    UnixListener::bind(&path).ok()
+}
+
+#[cfg(target_os = "linux")]
+fn listen_for_second_launch(listener: std::os::unix::net::UnixListener, ui: Weak<AppWindow>) {
+    std::thread::spawn(move || {
+        for _ in listener.incoming() {
+            let ui = ui.clone();
+            let _ = slint::invoke_from_event_loop(move || {
+                if let Some(ui) = ui.upgrade() {
+                    // Wayland needs an xdg-activation token to take focus, so a window that is
+                    // already visible can stay behind. It comes up from the tray every time.
+                    let _ = ui.show();
+                    ui.invoke_refresh();
+                }
+            });
+        }
+    });
 }
 
 #[cfg(windows)]
@@ -1412,11 +1458,6 @@ fn single_instance_claim() -> bool {
     }
 
     true
-}
-
-#[cfg(not(windows))]
-fn single_instance_claim() -> bool {
-    false
 }
 
 #[cfg(windows)]
