@@ -61,6 +61,14 @@ Download **`CommitQuill-<version>-amd64.deb`** from [Releases](https://github.co
 sudo apt install ./CommitQuill-<version>-amd64.deb
 ```
 
+On RPM based systems (Fedora, openSUSE) use the `.rpm` instead:
+
+```sh
+sudo dnf install ./CommitQuill-<version>-x86_64.rpm
+```
+
+Any other distribution can use the `CommitQuill-<version>-x86_64.AppImage` or the `CommitQuill-<version>-linux-x86_64.tar.gz` archive. The AppImage is one executable file. The archive contains the binary, desktop entry and icon under `usr/`.
+
 Then start CommitQuill from the app grid and pick a project folder the same way.
 
 The `Ctrl+Alt+G` shortcut is registered through the desktop portal on Wayland, so the system asks for permission once. Start the app from the app menu, not from a terminal: a process started from a shell has no desktop identity, and the portal refuses the shortcut. The app shows a footer note when that happens. Ubuntu 25.10 and newer only ship a Wayland session, because Xorg was removed upstream.
@@ -184,7 +192,7 @@ sudo apt install build-essential pkg-config libxkbcommon-dev libwayland-dev libs
 cargo build --release
 ```
 
-`sh packaging/build-deb.sh` builds a `.deb` into `dist/`.
+`sh packaging/build-linux.sh` builds a `.deb`, a `.rpm`, a `.tar.gz` and an `.AppImage` into `dist/`. The script needs `rpmbuild` for the RPM and `mksquashfs` for the AppImage (`sudo apt install rpm squashfs-tools`).
 
 ## 🎛️ Usage
 

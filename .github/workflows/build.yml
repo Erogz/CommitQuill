@@ -20,17 +20,21 @@ jobs:
       - name: Linux dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y pkg-config libxkbcommon-dev libwayland-dev libssl-dev libfontconfig1-dev
+          sudo apt-get install -y pkg-config libxkbcommon-dev libwayland-dev libssl-dev libfontconfig1-dev rpm squashfs-tools
 
       - name: Test
         working-directory: rust/CommitQuill
         run: cargo test
 
-      - name: Linux package
-        run: sh packaging/build-deb.sh
+      - name: Linux packages
+        run: sh packaging/build-linux.sh
 
-      - name: Upload Linux package
+      - name: Upload Linux packages
         uses: actions/upload-artifact@v7
         with:
-          name: commitquill-deb
-          path: dist/*.deb
+          name: commitquill-linux
+          path: |
+            dist/*.deb
+            dist/*.rpm
+            dist/*.tar.gz
+            dist/*.AppImage
