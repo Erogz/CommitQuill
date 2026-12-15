@@ -32,8 +32,6 @@ The short version, with the app window, message examples and the measured number
 
 https://github.com/user-attachments/assets/74d1bead-f45f-44dd-a97a-e936be146600
 
-38 second tour with on-screen captions and sound effects. It also works with sound off and is available on the [project site](https://erogz.github.io/CommitQuill/#video).
-
 ## <img src="docs/icons/download.png" width="22" height="22" alt="" align="absmiddle" /> Install
 
 On Windows, install from the [Microsoft Store](https://apps.microsoft.com/detail/9NF2CWT604ZB), or run the setup file below. The Store build is signed, updates through the Store, and skips the GitHub update check.
