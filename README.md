@@ -14,7 +14,7 @@
   <img src="https://img.shields.io/badge/license-MIT-2ea043?style=flat-square" alt="MIT" />
 </p>
 
-## <img src="docs/icons/quill.png" width="22" height="22" alt="" align="top" /> What is CommitQuill?
+## <sub><img src="docs/icons/quill.png" width="24" height="24" alt="" align="top" /></sub> What is CommitQuill?
 
 **CommitQuill is a small Windows 11 and Linux tray app that writes commit messages from your git diff with a local model server.**
 
@@ -28,11 +28,11 @@ The short version, with the app window, message examples and the measured number
 - <img src="docs/icons/quill.png" width="20" height="20" alt="" align="absmiddle" /> **Fits the workflow.** Works with a terminal, another editor, GitHub Desktop, or a folder that has no git repository yet.
 - <img src="docs/icons/target.png" width="20" height="20" alt="" align="absmiddle" /> **Your choice of style.** A strict 50/72 message or a detailed message with optional emoji.
 
-## <img src="docs/icons/play.png" width="22" height="22" alt="" align="top" /> Video
+## <sub><img src="docs/icons/play.png" width="24" height="24" alt="" align="top" /></sub> Video
 
 https://github.com/user-attachments/assets/74d1bead-f45f-44dd-a97a-e936be146600
 
-## <img src="docs/icons/download.png" width="22" height="22" alt="" align="top" /> Install
+## <sub><img src="docs/icons/download.png" width="24" height="24" alt="" align="top" /></sub> Install
 
 On Windows, install from the [Microsoft Store](https://apps.microsoft.com/detail/9NF2CWT604ZB), or run the setup file below. The Store build is signed, updates through the Store, and skips the GitHub update check.
 
@@ -77,7 +77,7 @@ Then start CommitQuill from the app grid and pick a project folder the same way.
 
 The `Ctrl+Alt+G` shortcut is registered through the desktop portal on Wayland, so the system asks for permission once. Start the app from the app menu, not from a terminal: a process started from a shell has no desktop identity, and the portal refuses the shortcut. The app shows a footer note when that happens. Ubuntu 25.10 and newer only ship a Wayland session, because Xorg was removed upstream.
 
-## <img src="docs/icons/pull-request.png" width="22" height="22" alt="" align="top" /> Contributing
+## <sub><img src="docs/icons/pull-request.png" width="24" height="24" alt="" align="top" /></sub> Contributing
 
 Issues and focused pull requests are welcome. Please open an issue before a larger pull request so the scope is clear.
 
@@ -98,7 +98,7 @@ Before opening a pull request:
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the full guide, and [SECURITY.md](SECURITY.md) for private vulnerability reporting.
 
-## <img src="docs/icons/shield.png" width="22" height="22" alt="" align="top" /> Trust and safety
+## <sub><img src="docs/icons/shield.png" width="24" height="24" alt="" align="top" /></sub> Trust and safety
 
 <p align="center">
   <img src="docs/trust.png" width="980" alt="Trust and safety: 0 of 93 VirusTotal engines flagged the setup, the Store build is signed by Microsoft, every release ships SHA256 checksums, and there is no telemetry" />
@@ -114,7 +114,7 @@ The Windows download for 1.15.0 was scanned on [VirusTotal](https://www.virustot
 
 SHA256 of `CommitQuill-1.15.0-setup.exe`: `A7DDDD1841005149AFA96FDC6B4D69D18100523EF4061FBC9498DA03C989AAE9`
 
-## <img src="docs/icons/sparkles.png" width="22" height="22" alt="" align="top" /> What it does
+## <sub><img src="docs/icons/sparkles.png" width="24" height="24" alt="" align="top" /></sub> What it does
 
 <p align="center">
   <img src="docs/what-it-does.png" width="980" alt="CommitQuill feature overview: shortcut, local model, message rules, progress, timeline, and languages" />
@@ -137,7 +137,7 @@ SHA256 of `CommitQuill-1.15.0-setup.exe`: `A7DDDD1841005149AFA96FDC6B4D69D181005
 - <img src="docs/icons/gear.png" width="20" height="20" alt="" align="absmiddle" /> General settings from the title bar gear or `Ctrl+,`.
 - <img src="docs/icons/copy.png" width="20" height="20" alt="" align="absmiddle" /> One-click copy.
 
-## <img src="docs/icons/ruler.png" width="22" height="22" alt="" align="top" /> Message rules
+## <sub><img src="docs/icons/ruler.png" width="24" height="24" alt="" align="top" /></sub> Message rules
 
 ### 50/72
 
@@ -157,7 +157,7 @@ Types and scopes are normalized: uppercase is lowercased, spaces become hyphens,
 
 A `docs` subject is retried when the diff also changes code, and a scope that only repeats the repository name is dropped before the message is shown.
 
-## <img src="docs/icons/image.png" width="22" height="22" alt="" align="top" /> Screenshots
+## <sub><img src="docs/icons/image.png" width="24" height="24" alt="" align="top" /></sub> Screenshots
 
 <p align="center">
   <img src="docs/screenshot.png" width="700" alt="CommitQuill source control panel" />
@@ -167,7 +167,7 @@ A `docs` subject is retried when the diff also changes code, and a scope that on
   <img src="docs/generating.png" width="700" alt="CommitQuill generating a message" />
 </p>
 
-## <img src="docs/icons/workflow.png" width="22" height="22" alt="" align="top" /> How it works
+## <sub><img src="docs/icons/workflow.png" width="24" height="24" alt="" align="top" /></sub> How it works
 
 <p align="center">
   <img src="docs/how-it-works.png" width="940" alt="CommitQuill pipeline: git diff, context builder, local model, validator, copy or commit" />
@@ -175,7 +175,7 @@ A `docs` subject is retried when the diff also changes code, and a scope that on
 
 The validator accepts Conventional Commits, strips code fences, normalizes the scope, and checks the selected character rules. If the first result is invalid, the request is repeated once with the validation error. A second failure is returned as an error.
 
-## <img src="docs/icons/bolt.png" width="22" height="22" alt="" align="top" /> Performance
+## <sub><img src="docs/icons/bolt.png" width="24" height="24" alt="" align="top" /></sub> Performance
 
 Measured on the target Windows 11 machine with the Release build:
 
@@ -185,7 +185,7 @@ Measured on the target Windows 11 machine with the Release build:
 
 The software renderer keeps the binary small and avoids a WebView process tree.
 
-## <img src="docs/icons/wrench.png" width="22" height="22" alt="" align="top" /> Build from source
+## <sub><img src="docs/icons/wrench.png" width="24" height="24" alt="" align="top" /></sub> Build from source
 
 Requirements:
 
@@ -214,7 +214,7 @@ cargo build --release
 
 `sh packaging/build-linux.sh` builds a `.deb`, a `.rpm`, a `.tar.gz` and an `.AppImage` into `dist/`. The script needs `rpmbuild` for the RPM and `mksquashfs` for the AppImage (`sudo apt install rpm squashfs-tools`).
 
-## <img src="docs/icons/sliders.png" width="22" height="22" alt="" align="top" /> Usage
+## <sub><img src="docs/icons/sliders.png" width="24" height="24" alt="" align="top" /></sub> Usage
 
 | Action | How |
 | --- | --- |
@@ -234,7 +234,7 @@ cargo build --release
 
 The app remembers the last project folder in its settings file.
 
-## <img src="docs/icons/gear.png" width="22" height="22" alt="" align="top" /> Settings
+## <sub><img src="docs/icons/gear.png" width="24" height="24" alt="" align="top" /></sub> Settings
 
 Open settings with the gear in the title bar or `Ctrl+,`. Every change is saved as soon as you make it.
 
@@ -250,7 +250,7 @@ Open settings with the gear in the title bar or `Ctrl+,`. Every change is saved 
 | Model server | Where the prompt is sent. `Auto` probes every local server and picks the one that serves the selected model, falling back to Ollama. |
 | Check for updates | One request to GitHub Releases at startup. Turn it off and the app makes no network request at all. |
 
-## <img src="docs/icons/braces.png" width="22" height="22" alt="" align="top" /> Configuration
+## <sub><img src="docs/icons/braces.png" width="24" height="24" alt="" align="top" /></sub> Configuration
 
 Settings live in `%APPDATA%\CommitQuill\settings.json` on Windows and `~/.local/share/CommitQuill/settings.json` on Linux:
 
@@ -275,7 +275,7 @@ Settings live in `%APPDATA%\CommitQuill\settings.json` on Windows and `~/.local/
 - `CheckUpdates`: `true` asks GitHub Releases for the latest version at startup. `false` skips the request.
 - `Model`: any model exposed by the selected local server.
 
-## <img src="docs/icons/lock.png" width="22" height="22" alt="" align="top" /> Privacy
+## <sub><img src="docs/icons/lock.png" width="24" height="24" alt="" align="top" /></sub> Privacy
 
 - The only model requests go to local servers on `127.0.0.1`: Ollama `11434`, LM Studio `1234`, Jan `1337`, KoboldCpp `5001`, llama.cpp `8080`.
 - At startup the app checks GitHub Releases once for a newer version. The request goes to `api.github.com` and sends no personal data. The Microsoft Store build skips this check.
@@ -283,18 +283,18 @@ Settings live in `%APPDATA%\CommitQuill\settings.json` on Windows and `~/.local/
 - No analytics, crash reporting, or update checks.
 - No account, API key, or cloud fallback.
 
-## <img src="docs/icons/folder.png" width="22" height="22" alt="" align="top" /> Repository layout
+## <sub><img src="docs/icons/folder.png" width="24" height="24" alt="" align="top" /></sub> Repository layout
 
 ```text
 rust/CommitQuill/    Rust + Slint application
 docs/                Logo, banner, screenshots, and attribution assets
 ```
 
-## <img src="docs/icons/mark.png" width="22" height="22" alt="" align="top" /> Logo
+## <sub><img src="docs/icons/mark.png" width="24" height="24" alt="" align="top" /></sub> Logo
 
 The app icon and primary logo are the teal circle with a cream C: [docs/logo.png](docs/logo.png). A raw transparent alternate is available in [black](docs/logo-raw-black.png).
 
-## <img src="docs/icons/file-text.png" width="22" height="22" alt="" align="top" /> License
+## <sub><img src="docs/icons/file-text.png" width="24" height="24" alt="" align="top" /></sub> License
 
 [MIT](LICENSE)
 
