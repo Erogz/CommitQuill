@@ -108,7 +108,7 @@ The Windows download for 1.13.2 was scanned on [VirusTotal](https://www.virustot
 - **No telemetry.** No account, no analytics, no crash upload. Model calls stay on `127.0.0.1`. See [Privacy](#-privacy).
 - **Unsigned setup.** The setup file is not code signed, so SmartScreen may warn. The Store package or a hash check is the safer route.
 
-SHA256 of `CommitQuill-1.15.0-setup.exe`: `4CC3D70AD6BA1F3B797A6BCAE794E782C8C18DE81299125FCAB2A08A1781DD14`
+SHA256 of `CommitQuill-1.15.0-setup.exe`: `A7DDDD1841005149AFA96FDC6B4D69D18100523EF4061FBC9498DA03C989AAE9`
 
 ## ✨ What it does
 
