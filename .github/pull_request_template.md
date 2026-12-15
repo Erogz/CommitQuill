@@ -1,14 +1,14 @@
-## <img src="docs/icons/square-pen.png" width="22" height="22" alt="" align="absmiddle" /> What changed
+## <img src="docs/icons/square-pen.png" width="22" height="22" alt="" align="absmiddle" />&nbsp;What changed
 
 <!-- One or two sentences. -->
 
-## <img src="docs/icons/info.png" width="22" height="22" alt="" align="absmiddle" /> Why
+## <img src="docs/icons/info.png" width="22" height="22" alt="" align="absmiddle" />&nbsp;Why
 
 <!-- The user facing reason. Link the issue this closes. -->
 
 Closes #
 
-## <img src="docs/icons/check-circle.png" width="22" height="22" alt="" align="absmiddle" /> Checklist
+## <img src="docs/icons/check-circle.png" width="22" height="22" alt="" align="absmiddle" />&nbsp;Checklist
 
 - [ ] I ran `.\build.cmd test` (or `cargo test` on Linux) and every test passes.
 - [ ] The change is focused on one problem.
@@ -19,6 +19,6 @@ Closes #
 - [ ] Startup time and memory stay inside the project budget.
 - [ ] Docs and UI text contain no em dash and no en dash.
 
-## <img src="docs/icons/image.png" width="22" height="22" alt="" align="absmiddle" /> Screenshots
+## <img src="docs/icons/image.png" width="22" height="22" alt="" align="absmiddle" />&nbsp;Screenshots
 
 <!-- Required when the interface changes. Remove this section otherwise. -->

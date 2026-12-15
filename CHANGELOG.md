@@ -1,4 +1,4 @@
-# <img src="docs/icons/tag.png" width="28" height="28" alt="" align="absmiddle" /> Changelog
+# <img src="docs/icons/tag.png" width="28" height="28" alt="" align="absmiddle" />&nbsp;Changelog
 
 All notable changes to CommitQuill are documented here. The project adheres to [Semantic Versioning 2.0.0](https://semver.org/).
 

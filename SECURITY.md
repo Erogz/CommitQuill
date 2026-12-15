@@ -1,6 +1,6 @@
-# <img src="docs/icons/shield.png" width="28" height="28" alt="" align="absmiddle" /> Security policy
+# <img src="docs/icons/shield.png" width="28" height="28" alt="" align="absmiddle" />&nbsp;Security policy
 
-## <img src="docs/icons/tag.png" width="22" height="22" alt="" align="absmiddle" /> Supported versions
+## <img src="docs/icons/tag.png" width="22" height="22" alt="" align="absmiddle" />&nbsp;Supported versions
 
 Security fixes land in the latest release. Older releases are not patched.
 
@@ -11,7 +11,7 @@ Security fixes land in the latest release. Older releases are not patched.
 
 Supported platforms are Windows 11 x64 and Linux x64. Windows 10 and macOS are out of scope.
 
-## <img src="docs/icons/bug.png" width="22" height="22" alt="" align="absmiddle" /> Reporting a vulnerability
+## <img src="docs/icons/bug.png" width="22" height="22" alt="" align="absmiddle" />&nbsp;Reporting a vulnerability
 
 Use GitHub private vulnerability reporting. Open the [Security tab](https://github.com/Erogz/CommitQuill/security) and click **Report a vulnerability**.
 
@@ -26,7 +26,7 @@ A useful report includes:
 - Impact, as you understand it
 - A proof of concept, if you have one
 
-## <img src="docs/icons/clock.png" width="22" height="22" alt="" align="absmiddle" /> What to expect
+## <img src="docs/icons/clock.png" width="22" height="22" alt="" align="absmiddle" />&nbsp;What to expect
 
 This project is maintained by one person, so timelines are best effort.
 
@@ -36,7 +36,7 @@ This project is maintained by one person, so timelines are best effort.
 
 There is no bug bounty. If you want credit, say so and the published advisory will list your name.
 
-## <img src="docs/icons/target.png" width="22" height="22" alt="" align="absmiddle" /> Scope
+## <img src="docs/icons/target.png" width="22" height="22" alt="" align="absmiddle" />&nbsp;Scope
 
 CommitQuill runs on your computer. It reads a git diff, sends it to a model server on localhost, and shows the generated commit message. It does not commit, push, or upload anything. The only request that leaves the machine is the optional update check to `api.github.com`, and that check can be turned off in settings.
 
@@ -60,10 +60,10 @@ Out of scope:
 - Missing hardening that requires administrator rights or physical access.
 - Feature requests, questions, and general bugs. Use issues for those.
 
-## <img src="docs/icons/anchor.png" width="22" height="22" alt="" align="absmiddle" /> Safe harbor
+## <img src="docs/icons/anchor.png" width="22" height="22" alt="" align="absmiddle" />&nbsp;Safe harbor
 
 Research that follows this policy is welcome. We will not pursue legal action for it. Do not access data that is not yours, do not attack other users, and give us time to ship a fix before publishing details.
 
-## <img src="docs/icons/workflow.png" width="22" height="22" alt="" align="absmiddle" /> Automated checks
+## <img src="docs/icons/workflow.png" width="22" height="22" alt="" align="absmiddle" />&nbsp;Automated checks
 
 Code scanning, Dependabot alerts, Dependabot security updates, and secret scanning are enabled on this repository.
