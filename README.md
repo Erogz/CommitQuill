@@ -100,7 +100,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the full guide, and [SECURITY.md](SEC
   <img src="docs/trust.png" width="980" alt="Trust and safety: 0 of 93 VirusTotal engines flagged the setup, the Store build is signed by Microsoft, every release ships SHA256 checksums, and there is no telemetry" />
 </p>
 
-The Windows download for 1.13.2 was scanned on [VirusTotal](https://www.virustotal.com/gui/url/5ec0336e0324e4d1f025f9a409c11d74669448362d743ebedbf4f945a10aca0b): **0 of 93 engines** flagged it.
+The Windows download for 1.15.0 was scanned on [VirusTotal](https://www.virustotal.com/gui/url/f2ecc130baa132ec918fe69235d5e3e0b71a2d1117127fb9e5680a19a7fc6cf8): **0 of 93 engines** flagged it.
 
 - **Signed Store package.** Windows installs from the Microsoft Store arrive signed by Microsoft and update through the Store.
 - **Checksums.** Every release publishes `SHA256SUMS.txt`. After a download, run `sha256sum -c SHA256SUMS.txt` on Linux, or `Get-FileHash .\CommitQuill-setup.exe` on Windows, and compare the output.
