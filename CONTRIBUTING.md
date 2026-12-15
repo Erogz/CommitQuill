@@ -1,8 +1,8 @@
-# Contributing to CommitQuill
+# <img src="docs/icons/quill.png" width="28" height="28" alt="" align="absmiddle" /> Contributing to CommitQuill
 
 Thanks for taking the time to help. CommitQuill is a small desktop app with a narrow scope, so a short readable change is worth more than a large one.
 
-## Ways to help
+## <img src="docs/icons/heart.png" width="22" height="22" alt="" align="absmiddle" /> Ways to help
 
 - Report a bug with the [bug report form](https://github.com/Erogz/CommitQuill/issues/new?template=bug_report.yml).
 - Suggest an idea with the [feature request form](https://github.com/Erogz/CommitQuill/issues/new?template=feature_request.yml).
@@ -11,11 +11,11 @@ Thanks for taking the time to help. CommitQuill is a small desktop app with a na
 - Report an accessibility barrier. See [ACCESSIBILITY.md](ACCESSIBILITY.md).
 - Report a security problem privately. See [SECURITY.md](SECURITY.md).
 
-## Before you start
+## <img src="docs/icons/info.png" width="22" height="22" alt="" align="absmiddle" /> Before you start
 
 Open an issue before a larger pull request so the scope is clear and nobody duplicates work. Small fixes, like a typo, a broken link or an obvious bug, can go straight to a pull request.
 
-## Project rules
+## <img src="docs/icons/shield.png" width="22" height="22" alt="" align="absmiddle" /> Project rules
 
 These are not preferences. A change that breaks one of them will not be merged.
 
@@ -27,7 +27,7 @@ These are not preferences. A change that breaks one of them will not be merged.
 - **Diffs are never logged and never written to disk.** They are held in memory and dropped.
 - **The UI thread never blocks.** Git and HTTP work runs on short lived threads.
 
-## Performance budget
+## <img src="docs/icons/bolt.png" width="22" height="22" alt="" align="absmiddle" /> Performance budget
 
 The app is a tray tool, so it has to stay small and quiet. On a Release build, after 10 seconds idle:
 
@@ -38,7 +38,7 @@ The app is a tray tool, so it has to stay small and quiet. On a Release build, a
 
 The 1.13 baseline is 483 ms warm start, 7.2 MB private memory and 15.7 MB for the executable. A change that pushes past the budget is not accepted, even when it is convenient.
 
-## Development setup
+## <img src="docs/icons/wrench.png" width="22" height="22" alt="" align="absmiddle" /> Development setup
 
 Requirements:
 
@@ -67,7 +67,7 @@ cargo test
 
 Linux packages are built from the repository root with `sh packaging/build-linux.sh`.
 
-## Writing style
+## <img src="docs/icons/square-pen.png" width="22" height="22" alt="" align="absmiddle" /> Writing style
 
 These rules apply to every file: code comments, UI text, README, docs and commit messages.
 
@@ -77,7 +77,7 @@ These rules apply to every file: code comments, UI text, README, docs and commit
 - No em dash and no en dash. Use a comma, a colon, a period or parentheses.
 - Say what the user sees, not what the code does internally.
 
-## Pull requests
+## <img src="docs/icons/pull-request.png" width="22" height="22" alt="" align="absmiddle" /> Pull requests
 
 - Keep the change focused. One problem per pull request.
 - Explain the user facing reason in the description.
@@ -87,10 +87,10 @@ These rules apply to every file: code comments, UI text, README, docs and commit
 
 A pull request is closed without merge when it adds macOS or Windows 10 support, a cloud fallback, telemetry, an account system, a WebView, or a bundled model server.
 
-## Translations
+## <img src="docs/icons/globe.png" width="22" height="22" alt="" align="absmiddle" /> Translations
 
 English is the source language. The other languages live in `rust/CommitQuill/src/i18n.rs`, and the matching strings are generated into `ui/app.slint`. The `cargo test` suite checks that every key in the table appears in the Slint file, so a missing string fails the build. Keep the key order and the sentence length close to the original, because the menus have fixed heights.
 
-## License
+## <img src="docs/icons/file-text.png" width="22" height="22" alt="" align="absmiddle" /> License
 
 Contributions are accepted under the MIT license, the same as the project. See [LICENSE](LICENSE).
