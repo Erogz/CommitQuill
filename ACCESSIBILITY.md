@@ -1,8 +1,8 @@
-# <img src="docs/icons/accessibility.png" width="28" height="28" alt="" align="absmiddle" />&nbsp;Accessibility
+# <img src="docs/icons/accessibility.png" width="22" height="22" alt="" />&nbsp;Accessibility
 
 CommitQuill is designed for quick keyboard use: a global shortcut opens the window, and the message editor takes focus. This page states what works today, where the app falls short, and how to report a barrier. It describes the current release. The version is shown in the app footer.
 
-## <img src="docs/icons/check-circle.png" width="22" height="22" alt="" align="absmiddle" />&nbsp;Commitment
+## <sub><img src="docs/icons/check-circle.png" width="24" height="24" alt="" align="top" /></sub>&nbsp;Commitment
 
 - The main flow works from the keyboard: open the window, choose a folder, generate a message, edit it, and open or close settings.
 - Every control exposes a name, a role and, where it has one, a state in the accessibility tree. Switches report on or off, dropdowns report their current value.
@@ -11,7 +11,7 @@ CommitQuill is designed for quick keyboard use: a global shortcut opens the wind
 - The app never commits, pushes or sends a diff anywhere on its own. There is no time limit, no auto dismiss and no flashing content.
 - A missing keyboard path or a wrong screen reader announcement is treated as a bug, not as a feature request.
 
-## <img src="docs/icons/monitor.png" width="22" height="22" alt="" align="absmiddle" />&nbsp;Supported environments
+## <sub><img src="docs/icons/monitor.png" width="24" height="24" alt="" align="top" /></sub>&nbsp;Supported environments
 
 | | Windows | Linux |
 | --- | --- | --- |
@@ -22,7 +22,7 @@ CommitQuill is designed for quick keyboard use: a global shortcut opens the wind
 
 The window opens at 760 x 700 pixels, can be resized, and stops at 640 x 560. The layout follows the display scale factor, so a 150 percent system scale makes the whole window larger.
 
-## <img src="docs/icons/keyboard.png" width="22" height="22" alt="" align="absmiddle" />&nbsp;Keyboard
+## <sub><img src="docs/icons/keyboard.png" width="24" height="24" alt="" align="top" /></sub>&nbsp;Keyboard
 
 | Key | Action |
 | --- | --- |
@@ -35,13 +35,13 @@ The window opens at 760 x 700 pixels, can be resized, and stops at 640 x 560. Th
 
 Focus is drawn as a teal outline, and the message editor switches to a lighter background when it has focus. Choosing a menu item or closing the settings screen returns focus to the message editor, so typing can continue.
 
-## <img src="docs/icons/speaker.png" width="22" height="22" alt="" align="absmiddle" />&nbsp;Screen readers
+## <sub><img src="docs/icons/speaker.png" width="24" height="24" alt="" align="top" /></sub>&nbsp;Screen readers
 
 Buttons, switches, dropdowns and text fields expose roles and names through AccessKit. The `Check for updates` switch reports its checked state, each dropdown reports its selected value, and the `RECENT COMMITS` header is a named button that opens or closes the timeline.
 
 The window uses an app drawn title bar, so the minimise, maximise and hide controls are regular buttons and not native window controls. A screen reader announces them as buttons, and the native window menu is not available. The hide button sends the window to the tray. Quitting is done from the tray menu.
 
-## <img src="docs/icons/alert.png" width="22" height="22" alt="" align="absmiddle" />&nbsp;Known limitations
+## <sub><img src="docs/icons/alert.png" width="24" height="24" alt="" align="top" /></sub>&nbsp;Known limitations
 
 - **Pointer required for several controls.** The model, message style and settings dropdowns, the switches, the window controls, the copy button and the `RECENT COMMITS` header are drawn as pointer targets and are not in the tab order yet. A keyboard user can open the window, pick a folder, generate a message and edit it, but changing the model or a setting or opening the commit timeline needs a mouse or a touchpad.
 - **Copy has no shortcut.** Select the message text and press `Ctrl+C`. The app shows the same hint when the clipboard call fails.
@@ -55,7 +55,7 @@ The window uses an app drawn title bar, so the minimise, maximise and hide contr
 - **Screen reader testing.** There is no published test matrix for specific screen readers or versions yet. If a control is announced with the wrong name, state or position, that is a bug worth reporting.
 - **No third party audit.** This page is not a certification. No external accessibility audit has been performed.
 
-## <img src="docs/icons/bug.png" width="22" height="22" alt="" align="absmiddle" />&nbsp;Reporting a barrier
+## <sub><img src="docs/icons/bug.png" width="24" height="24" alt="" align="top" /></sub>&nbsp;Reporting a barrier
 
 Open an [accessibility issue](https://github.com/Erogz/CommitQuill/issues/new?template=bug_report.yml&title=%5BA11y%5D%3A+) and start the description with what you use. Useful details:
 
@@ -67,6 +67,6 @@ Open an [accessibility issue](https://github.com/Erogz/CommitQuill/issues/new?te
 
 Include no diff and no private repository content. If the report has to stay private, email the maintainer at [oguzeren.dev@gmail.com](mailto:oguzeren.dev@gmail.com).
 
-## <img src="docs/icons/target.png" width="22" height="22" alt="" align="absmiddle" />&nbsp;What we aim for
+## <sub><img src="docs/icons/target.png" width="24" height="24" alt="" align="top" /></sub>&nbsp;What we aim for
 
 The target is WCAG 2.2 level AA where it applies to a desktop interface, plus the platform conventions of Windows and the common Linux desktops. When a requirement cannot be met, it is listed under known limitations instead of being left unsaid.

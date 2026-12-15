@@ -1,12 +1,12 @@
-# <img src="docs/icons/heart.png" width="28" height="28" alt="" align="absmiddle" />&nbsp;Contributor Covenant Code of Conduct
+# <img src="docs/icons/heart.png" width="22" height="22" alt="" />&nbsp;Contributor Covenant Code of Conduct
 
-## <img src="docs/icons/people.png" width="22" height="22" alt="" align="absmiddle" />&nbsp;Our Pledge
+## <sub><img src="docs/icons/people.png" width="24" height="24" alt="" align="top" /></sub>&nbsp;Our Pledge
 
 We pledge to make our community welcoming, safe, and equitable for all.
 
 We are committed to fostering an environment that respects and promotes the dignity, rights, and contributions of all individuals, regardless of characteristics including race, ethnicity, caste, color, age, physical characteristics, neurodiversity, disability, sex or gender, gender identity or expression, sexual orientation, language, philosophy or religion, national or social origin, socio-economic position, level of education, or other status. The same privileges of participation are extended to everyone who participates in good faith and in accordance with this Covenant.
 
-## <img src="docs/icons/check-circle.png" width="22" height="22" alt="" align="absmiddle" />&nbsp;Encouraged Behaviors
+## <sub><img src="docs/icons/check-circle.png" width="24" height="24" alt="" align="top" /></sub>&nbsp;Encouraged Behaviors
 
 While acknowledging differences in social norms, we all strive to meet our community's expectations for positive behavior. We also understand that our words and actions may be interpreted differently than we intend based on culture, background, or native language.
 
@@ -20,7 +20,7 @@ With these considerations in mind, we agree to behave mindfully toward each othe
 - Committing to repairing harm when it occurs.
 - Behaving in other ways that promote and sustain the well-being of our community.
 
-## <img src="docs/icons/ban.png" width="22" height="22" alt="" align="absmiddle" />&nbsp;Restricted Behaviors
+## <sub><img src="docs/icons/ban.png" width="24" height="24" alt="" align="top" /></sub>&nbsp;Restricted Behaviors
 
 We agree to restrict the following behaviors in our community. Instances, threats, and promotion of these behaviors are violations of this Code of Conduct.
 
@@ -39,7 +39,7 @@ We agree to restrict the following behaviors in our community. Instances, threat
 - **Promotional materials.** Sharing marketing or other commercial content in a way that is outside the norms of the community.
 - **Irresponsible communication.** Failing to responsibly present content which includes, links or describes any other restricted behaviors.
 
-## <img src="docs/icons/mail.png" width="22" height="22" alt="" align="absmiddle" />&nbsp;Reporting an Issue
+## <sub><img src="docs/icons/mail.png" width="24" height="24" alt="" align="top" /></sub>&nbsp;Reporting an Issue
 
 Tensions can occur between community members even when they are trying their best to collaborate. Not every conflict represents a code of conduct violation, and this Code of Conduct reinforces encouraged behaviors and norms that can help avoid conflicts and minimize harm.
 
@@ -47,7 +47,7 @@ When an incident does occur, it is important to report it promptly. To report a 
 
 Community moderators take reports of violations seriously and will make every effort to respond in a timely manner. This project is maintained by one person, so the target is an acknowledgement within 7 days. All reports will be reviewed, including any messages, logs or recordings shared with the maintainer, and witnesses may be interviewed. Investigation and enforcement stay as transparent as possible while prioritizing safety and confidentiality. Enforcement actions are carried out in private with the involved parties, though communicating with the wider community may be part of a mutually agreed resolution.
 
-## <img src="docs/icons/wrench.png" width="22" height="22" alt="" align="absmiddle" />&nbsp;Addressing and Repairing Harm
+## <sub><img src="docs/icons/wrench.png" width="24" height="24" alt="" align="top" /></sub>&nbsp;Addressing and Repairing Harm
 
 If an investigation finds that this Code of Conduct has been violated, the following enforcement ladder may be used to determine how best to repair harm, based on the incident's impact on the individuals involved and the community as a whole. Depending on the severity of a violation, lower rungs on the ladder may be skipped.
 
@@ -70,11 +70,11 @@ If an investigation finds that this Code of Conduct has been violated, the follo
 
 This enforcement ladder is intended as a guideline. It does not limit the ability of the maintainer to use their discretion and judgment, in keeping with the best interests of the community.
 
-## <img src="docs/icons/target.png" width="22" height="22" alt="" align="absmiddle" />&nbsp;Scope
+## <sub><img src="docs/icons/target.png" width="24" height="24" alt="" align="top" /></sub>&nbsp;Scope
 
 This Code of Conduct applies within all community spaces, and also applies when an individual is officially representing the community in public or other spaces. Examples of representing our community include using an official email address, posting via an official social media account, or acting as an appointed representative at an online or offline event.
 
-## <img src="docs/icons/file-text.png" width="22" height="22" alt="" align="absmiddle" />&nbsp;Attribution
+## <sub><img src="docs/icons/file-text.png" width="24" height="24" alt="" align="top" /></sub>&nbsp;Attribution
 
 This Code of Conduct is adapted from the [Contributor Covenant](https://www.contributor-covenant.org), version 3.0, permanently available at [https://www.contributor-covenant.org/version/3/0/](https://www.contributor-covenant.org/version/3/0/).
 
