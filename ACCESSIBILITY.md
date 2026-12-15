@@ -37,13 +37,13 @@ Focus is drawn as a teal outline, and the message editor switches to a lighter b
 
 ## Screen readers
 
-Buttons, switches, dropdowns and text fields expose roles and names through AccessKit. The `Check for updates` switch reports its checked state, and each dropdown reports its selected value.
+Buttons, switches, dropdowns and text fields expose roles and names through AccessKit. The `Check for updates` switch reports its checked state, each dropdown reports its selected value, and the `RECENT COMMITS` header is a named button that opens or closes the timeline.
 
 The window uses an app drawn title bar, so the minimise, maximise and hide controls are regular buttons and not native window controls. A screen reader announces them as buttons, and the native window menu is not available. The hide button sends the window to the tray. Quitting is done from the tray menu.
 
 ## Known limitations
 
-- **Pointer required for several controls.** The model, message style and settings dropdowns, the switches, the window controls and the copy button are drawn as pointer targets and are not in the tab order yet. A keyboard user can open the window, pick a folder, generate a message and edit it, but changing the model or a setting needs a mouse or a touchpad.
+- **Pointer required for several controls.** The model, message style and settings dropdowns, the switches, the window controls, the copy button and the `RECENT COMMITS` header are drawn as pointer targets and are not in the tab order yet. A keyboard user can open the window, pick a folder, generate a message and edit it, but changing the model or a setting or opening the commit timeline needs a mouse or a touchpad.
 - **Copy has no shortcut.** Select the message text and press `Ctrl+C`. The app shows the same hint when the clipboard call fails.
 - **Quitting is pointer only.** The tray menu holds `Exit`, and the tray is opened with the pointer. There is no keyboard item for it in the window.
 - **Menus ignore `Esc`.** An open dropdown closes when an item is chosen or when focus moves away, not with `Esc`.

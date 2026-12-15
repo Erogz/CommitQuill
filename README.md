@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://erogz.github.io/CommitQuill/"><img src="https://img.shields.io/badge/website-live-0f766e?style=flat-square" alt="Website" /></a>
   <a href="https://apps.microsoft.com/detail/9NF2CWT604ZB"><img src="https://img.shields.io/badge/Microsoft%20Store-available-0f766e?style=flat-square&logo=microsoft" alt="Microsoft Store" /></a>
-  <a href="https://github.com/Erogz/CommitQuill/releases"><img src="https://img.shields.io/badge/version-1.13.2-0f766e?style=flat-square" alt="Version" /></a>
+  <a href="https://github.com/Erogz/CommitQuill/releases"><img src="https://img.shields.io/badge/version-1.15.0-0f766e?style=flat-square" alt="Version" /></a>
   <img src="https://img.shields.io/badge/Windows-11-0078d4?style=flat-square" alt="Windows 11" />
   <img src="https://img.shields.io/badge/Linux-x64-fcc624?style=flat-square&logo=linux&logoColor=black" alt="Linux" />
   <img src="https://img.shields.io/badge/Rust-1.100-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust" />
@@ -108,7 +108,7 @@ The Windows download for 1.13.2 was scanned on [VirusTotal](https://www.virustot
 - **No telemetry.** No account, no analytics, no crash upload. Model calls stay on `127.0.0.1`. See [Privacy](#-privacy).
 - **Unsigned setup.** The setup file is not code signed, so SmartScreen may warn. The Store package or a hash check is the safer route.
 
-SHA256 of `CommitQuill-1.13.2-setup.exe`: `5509B7748978895301483F6E5F448FDB172F8901EA5E2B0F5A1279F7FC1F442A`
+SHA256 of `CommitQuill-1.15.0-setup.exe`: `4CC3D70AD6BA1F3B797A6BCAE794E782C8C18DE81299125FCAB2A08A1781DD14`
 
 ## ✨ What it does
 
@@ -121,8 +121,8 @@ SHA256 of `CommitQuill-1.13.2-setup.exe`: `5509B7748978895301483F6E5F448FDB172F8
 - 📁 Full-width project selector in a custom Windows title bar.
 - 📝 Commit composer that grows with the message. No inner scrollbar.
 - 📊 Live generation stages, elapsed time, and a percentage bar that finishes with a check mark.
-- 🌿 Changed-file list with VS Code-style status colors.
-- 🕘 Recent commits with hash and relative time.
+- 🌿 Changed-file list with VS Code-style status colors. Files and recent commits refresh by themselves after edits and git commits.
+- 🕘 Recent commits timeline with hash and relative time. The section starts closed and opens from its header.
 - 📦 First-commit support for untracked files and folders that are not git repositories yet.
 - 🤖 Local model server picker with auto-detect, plus online, missing-model, empty, and offline states. Auto picks the server that has your selected model.
 - 🟢 `Start Ollama` on the setup screen when Ollama is installed but stopped. The app runs `ollama serve` and refreshes itself when the server answers.
@@ -216,7 +216,7 @@ cargo build --release
 | --- | --- |
 | Open or hide the panel | `Ctrl+Alt+G` |
 | Choose a project folder | Project selector in the title bar |
-| Refresh changes and history | Refresh button next to `Changes` |
+| Refresh changes and history | Automatic when files or git state change. Click `RECENT COMMITS` to show or hide the timeline. |
 | Change the message style | Message style button next to Copy |
 | Change the app or commit language | Settings, or `Ctrl+,` |
 | Turn the update check on or off | Settings, `Check for updates` |

@@ -2,6 +2,16 @@
 
 All notable changes to CommitQuill are documented here. The project adheres to [Semantic Versioning 2.0.0](https://semver.org/).
 
+## [1.15.0] - 2026-12-15
+
+### Added
+
+- Recent commits is now collapsible. The section starts closed, and clicking the header opens or closes the timeline.
+
+### Fixed
+
+- After committing in VS Code or another tool, the changes list and recent commits now refresh right away. Git writes commit and staging state under `.git`, and the folder watcher skipped that folder before.
+
 ## [1.14.1] - 2026-12-15
 
 ### Security

@@ -573,6 +573,7 @@ export component AppWindow inherits Window {
     in-out property <bool> motion: true;
     in-out property <[ChangeItem]> changes: [];
     in-out property <[CommitItem]> commits: [];
+    in-out property <bool> recent-open: false;
 
     callback choose-repo();
     callback generate();
@@ -1872,8 +1873,24 @@ export component AppWindow inherits Window {
 
                     Rectangle {
                         height: 30px;
+                        border-radius: 3px;
+                        background: recent-header.has-hover ? #2a2d2e : #00000000;
+                        accessible-role: button;
+                        accessible-label: root.t("RECENT COMMITS", "SON COMMITLER");
+
+                        recent-header := TouchArea {
+                            width: 100%;
+                            height: 100%;
+                            mouse-cursor: pointer;
+                            clicked => {
+                                focus-root.focus();
+                                root.recent-open = !root.recent-open;
+                            }
+                        }
 
                         HorizontalLayout {
+                            padding-left: 0px;
+                            padding-right: 6px;
                             spacing: 6px;
                             alignment: start;
 
@@ -1896,11 +1913,26 @@ export component AppWindow inherits Window {
                                 color: #9d9d9d;
                                 letter-spacing: 0.6px;
                                 vertical-alignment: center;
+                                horizontal-stretch: 1;
+                            }
+
+                            VerticalLayout {
+                                width: 10px;
+                                vertical-stretch: 1;
+                                alignment: center;
+
+                                Icon {
+                                    source: root.recent-open
+                                        ? @image-url("../assets/icons/chevron-down.svg")
+                                        : @image-url("../assets/icons/chevron-right.svg");
+                                    size: 10px;
+                                    tint: #8a8a8a;
+                                }
                             }
                         }
                     }
 
-                    if root.commit-total == 0 : Rectangle {
+                    if root.commit-total == 0 && root.recent-open : Rectangle {
                         height: 48px;
 
                         HorizontalLayout {
@@ -1928,7 +1960,7 @@ export component AppWindow inherits Window {
                         }
                     }
 
-                    VerticalLayout {
+                    if root.recent-open : VerticalLayout {
                         width: 100%;
                         spacing: 0;
 

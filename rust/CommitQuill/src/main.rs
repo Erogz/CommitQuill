@@ -1114,6 +1114,16 @@ fn meaningful_change(path: &Path, root: &Path) -> bool {
     let Ok(relative) = path.strip_prefix(root) else {
         return true;
     };
+    let mut parts = relative.components();
+    let inside_git_dir = parts.next().is_some_and(|part| match part {
+        std::path::Component::Normal(name) => name == ".git",
+        _ => false,
+    });
+    if inside_git_dir {
+        // Commits and staging touch only .git (index, HEAD, refs), while the
+        // working tree stays unchanged. Keep those events so the panel clears.
+        return true;
+    }
     !relative.components().any(|part| match part {
         std::path::Component::Normal(name) => {
             git::SKIP_DIRS.contains(&name.to_string_lossy().as_ref())
@@ -1517,6 +1527,16 @@ mod tests {
     fn leaves_the_50_72_style_untouched() {
         let message = "feat: add x";
         assert_eq!(finalize_message(message.to_string(), CommitStyle::FiftySeventy, true), message);
+    }
+
+    #[test]
+    fn git_metadata_changes_refresh_but_build_dirs_do_not() {
+        let root = Path::new("/repo");
+        assert!(meaningful_change(&root.join(".git/index"), root));
+        assert!(meaningful_change(&root.join(".git/refs/heads/main"), root));
+        assert!(meaningful_change(&root.join("src/main.rs"), root));
+        assert!(!meaningful_change(&root.join("target/debug/app"), root));
+        assert!(!meaningful_change(&root.join("node_modules/pkg/index.js"), root));
     }
 }
 
