@@ -4,6 +4,7 @@ use serde_json::Value;
 use ureq::tls::{TlsConfig, TlsProvider};
 
 const LATEST_RELEASE: &str = "https://api.github.com/repos/Erogz/CommitQuill/releases/latest";
+const RELEASES_PAGE: &str = "https://github.com/Erogz/CommitQuill/releases";
 
 pub struct Update {
     pub version: String,
@@ -11,8 +12,7 @@ pub struct Update {
 }
 
 pub fn check(current: &str) -> Option<Update> {
-    let url = std::env::var("COMMITQUILL_UPDATE_URL").unwrap_or_else(|_| LATEST_RELEASE.to_string());
-    check_at(&url, current)
+    check_at(LATEST_RELEASE, current)
 }
 
 fn check_at(url: &str, current: &str) -> Option<Update> {
@@ -45,7 +45,8 @@ fn check_at(url: &str, current: &str) -> Option<Update> {
 
     let url = body["html_url"]
         .as_str()
-        .unwrap_or("https://github.com/Erogz/CommitQuill/releases")
+        .filter(|url| url.starts_with("https://github.com/Erogz/CommitQuill/"))
+        .unwrap_or(RELEASES_PAGE)
         .to_string();
 
     Some(Update {
@@ -117,6 +118,16 @@ mod tests {
 
         assert_eq!(update.version, "1.9.0");
         assert!(update.url.ends_with("v1.9.0"));
+    }
+
+    #[test]
+    fn ignores_a_release_url_outside_the_repository() {
+        let url = serve_once(r#"{"tag_name":"v1.9.0","html_url":"http://example.com/update.exe"}"#);
+
+        let update = check_at(&url, "1.8.0").expect("update");
+
+        assert!(update.version == "1.9.0");
+        assert!(update.url == RELEASES_PAGE);
     }
 
     #[test]

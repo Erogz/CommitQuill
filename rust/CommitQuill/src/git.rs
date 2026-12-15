@@ -5,7 +5,7 @@ use std::process::{Command, Output};
 pub const MAX_DIFF_CHARS: usize = 40_000;
 const MAX_WORKSPACE_FILES: usize = 200;
 const MAX_FILE_BYTES: u64 = 200_000;
-const SKIP_DIRS: &[&str] = &[
+pub const SKIP_DIRS: &[&str] = &[
     ".git",
     "target",
     "node_modules",
@@ -78,11 +78,25 @@ fn is_git_repo(root: &Path) -> bool {
 }
 
 fn run_git(root: &Path, args: &[&str]) -> Result<Output, String> {
+    // A repo ships its own .git/config. Without these overrides git runs
+    // core.fsmonitor, external diff and textconv programs from that config.
     let mut command = Command::new("git");
     command
         .current_dir(root)
+        .args([
+            "-c",
+            "core.fsmonitor=false",
+            "-c",
+            "core.untrackedCache=false",
+            "-c",
+            "core.pager=cat",
+            "-c",
+            "log.showSignature=false",
+        ])
         .args(args)
-        .env("GIT_TERMINAL_PROMPT", "0");
+        .env("GIT_TERMINAL_PROMPT", "0")
+        .env("GIT_PAGER", "cat")
+        .env("GIT_OPTIONAL_LOCKS", "0");
 
     #[cfg(windows)]
     {
@@ -99,6 +113,15 @@ fn diff_args<'a>(base: &'a [&'a str]) -> Vec<&'a str> {
     let mut args = base.to_vec();
     args.extend_from_slice(DIFF_EXCLUDES);
     args
+}
+
+fn excluded_untracked(path: &str) -> bool {
+    let name = path.rsplit('/').next().unwrap_or(path);
+    name.ends_with(".lock")
+        || matches!(name, "package-lock.json" | "pnpm-lock.yaml" | "yarn.lock")
+        || name.ends_with(".min.js")
+        || name.ends_with(".min.css")
+        || name.ends_with(".map")
 }
 
 fn walk_files(root: &Path, dir: &Path, files: &mut Vec<String>) {
@@ -128,7 +151,10 @@ fn walk_files(root: &Path, dir: &Path, files: &mut Vec<String>) {
         } else if file_type.is_file()
             && let Ok(relative) = path.strip_prefix(root)
         {
-            files.push(relative.to_string_lossy().replace('\\', "/"));
+            let name = relative.to_string_lossy().replace('\\', "/");
+            if !excluded_untracked(&name) {
+                files.push(name);
+            }
         }
     }
 }
@@ -152,7 +178,7 @@ fn untracked_files(root: &Path) -> Vec<String> {
         .map(|output| {
             String::from_utf8_lossy(&output.stdout)
                 .split('\0')
-                .filter(|path| !path.is_empty())
+                .filter(|path| !path.is_empty() && !excluded_untracked(path))
                 .take(MAX_WORKSPACE_FILES)
                 .map(str::to_string)
                 .collect()
@@ -160,15 +186,22 @@ fn untracked_files(root: &Path) -> Vec<String> {
         .unwrap_or_default()
 }
 
+const MAX_SYNTHETIC_CHARS: usize = MAX_DIFF_CHARS * 4;
+
 fn synthetic_diff(root: &Path, paths: &[String]) -> (String, bool) {
     let mut text = String::new();
     let mut truncated = false;
 
     for path in paths {
+        if text.chars().count() >= MAX_SYNTHETIC_CHARS {
+            truncated = true;
+            break;
+        }
+
         let full = root.join(path);
-        let content = fs::metadata(&full)
+        let content = fs::symlink_metadata(&full)
             .ok()
-            .filter(|metadata| metadata.len() <= MAX_FILE_BYTES)
+            .filter(|metadata| metadata.file_type().is_file() && metadata.len() <= MAX_FILE_BYTES)
             .and_then(|_| fs::read_to_string(&full).ok())
             .map(|content| content.chars().take(8_000).collect::<String>());
 
@@ -191,17 +224,53 @@ fn synthetic_diff(root: &Path, paths: &[String]) -> (String, bool) {
             }
         }
 
-        if text.chars().count() >= MAX_DIFF_CHARS {
-            truncated = true;
-            break;
-        }
-    }
-
-    if truncated {
-        text = text.chars().take(MAX_DIFF_CHARS).collect();
     }
 
     (text, truncated)
+}
+
+fn diff_blocks(full: &str) -> Vec<&str> {
+    let mut blocks = Vec::new();
+    let mut start = None;
+    let mut offset = 0;
+
+    for line in full.split_inclusive('\n') {
+        if line.starts_with("diff --git ") {
+            if let Some(begin) = start {
+                blocks.push(&full[begin..offset]);
+            }
+            start = Some(offset);
+        }
+        offset += line.len();
+    }
+
+    match start {
+        Some(begin) => blocks.push(&full[begin..]),
+        None if !full.is_empty() => blocks.push(full),
+        None => {}
+    }
+    blocks
+}
+
+// A long diff gets an equal share per changed file, so one huge file cannot
+// push the rest out of the prompt.
+fn fit_diff(full: &str) -> String {
+    let blocks = diff_blocks(full);
+    if blocks.is_empty() {
+        return full.chars().take(MAX_DIFF_CHARS).collect();
+    }
+
+    let share = (MAX_DIFF_CHARS / blocks.len()).max(240);
+    let mut text = String::new();
+    for block in blocks {
+        let used = text.chars().count();
+        if used >= MAX_DIFF_CHARS {
+            break;
+        }
+        let room = (MAX_DIFF_CHARS - used).min(share);
+        text.extend(block.chars().take(room));
+    }
+    text
 }
 
 pub fn snapshot(path: &Path) -> Result<DiffSnapshot, String> {
@@ -209,7 +278,7 @@ pub fn snapshot(path: &Path) -> Result<DiffSnapshot, String> {
     let git_repo = is_git_repo(&root);
 
     let staged = if git_repo {
-        run_git(&root, &diff_args(&["diff", "--cached", "--no-color", "--no-ext-diff", "-U3"])).ok()
+        run_git(&root, &diff_args(&["diff", "--cached", "--no-color", "--no-ext-diff", "--no-textconv", "-U3"])).ok()
     } else {
         None
     };
@@ -225,7 +294,7 @@ pub fn snapshot(path: &Path) -> Result<DiffSnapshot, String> {
     let tracked = if is_staged {
         staged_text
     } else if git_repo {
-        run_git(&root, &diff_args(&["diff", "HEAD", "--no-color", "--no-ext-diff", "-U3"]))
+        run_git(&root, &diff_args(&["diff", "HEAD", "--no-color", "--no-ext-diff", "--no-textconv", "-U3"]))
             .ok()
             .filter(|output| output.status.success())
             .map(|output| String::from_utf8_lossy(&output.stdout).into_owned())
@@ -234,16 +303,28 @@ pub fn snapshot(path: &Path) -> Result<DiffSnapshot, String> {
         String::new()
     };
 
-    let (full, synthetic_truncated) = if tracked.trim().is_empty() {
+    let tracked_empty = tracked.trim().is_empty();
+    let (mut full, mut synthetic_truncated) = if tracked_empty {
         synthetic_diff(&root, &untracked_files(&root))
     } else {
         (tracked, false)
     };
 
+    // git diff HEAD leaves out new files until they are added. The changes list
+    // counts them, so the prompt needs their content too.
+    if git_repo && !is_staged && !tracked_empty {
+        let untracked = untracked_files(&root);
+        if !untracked.is_empty() {
+            let (extra, extra_truncated) = synthetic_diff(&root, &untracked);
+            full.push_str(&extra);
+            synthetic_truncated |= extra_truncated;
+        }
+    }
+
     let files = full.lines().filter(|line| line.starts_with("diff --git ")).count();
     let truncated = synthetic_truncated || full.chars().count() > MAX_DIFF_CHARS;
     let text = if truncated {
-        full.chars().take(MAX_DIFF_CHARS).collect()
+        fit_diff(&full)
     } else {
         full
     };
@@ -293,6 +374,7 @@ struct StatusEntry {
     index: char,
     worktree: char,
     name: String,
+    path: String,
 }
 
 fn parse_status(text: &str) -> Vec<StatusEntry> {
@@ -318,6 +400,7 @@ fn parse_status(text: &str) -> Vec<StatusEntry> {
             index,
             worktree,
             name: path.rsplit('/').next().unwrap_or(path).to_string(),
+            path: path.to_string(),
         });
     }
 
@@ -358,6 +441,38 @@ pub fn changes(root: &Path) -> Vec<Change> {
         .filter(|output| output.status.success())
         .map(|output| parse_changes(&String::from_utf8_lossy(&output.stdout)))
         .unwrap_or_default()
+}
+
+// Every entry the panel shows, with its relative path and status letter.
+pub fn changed_paths(root: &Path) -> Vec<String> {
+    if !is_git_repo(root) {
+        return workspace_files(root)
+            .into_iter()
+            .map(|path| format!("U {path}"))
+            .collect();
+    }
+
+    let entries = run_git(root, &["status", "--porcelain=v1", "-z", "--untracked-files=all"])
+        .ok()
+        .filter(|output| output.status.success())
+        .map(|output| parse_status(&String::from_utf8_lossy(&output.stdout)))
+        .unwrap_or_default();
+    let staged_only = entries
+        .iter()
+        .any(|entry| entry.index != ' ' && entry.index != '?');
+
+    entries
+        .into_iter()
+        .filter(|entry| !staged_only || (entry.index != ' ' && entry.index != '?'))
+        .map(|entry| {
+            let status = if staged_only {
+                status_char(entry.index, ' ')
+            } else {
+                status_char(entry.index, entry.worktree)
+            };
+            format!("{status} {}", entry.path)
+        })
+        .collect()
 }
 
 fn parse_commits(text: &str) -> Vec<Commit> {
@@ -431,6 +546,18 @@ mod tests {
         fn commit(&self, message: &str) {
             self.git(&["add", "-A"]);
             self.git(&["commit", "-q", "-m", message]);
+        }
+
+        fn shell_script(&self, name: &str, marker: &Path) -> String {
+            let script = self.dir.path().join(name);
+            let target = marker.to_string_lossy().replace('\\', "/");
+            fs::write(&script, format!("#!/bin/sh\necho ran > \"{target}\"\n")).expect("script");
+            #[cfg(unix)]
+            {
+                use std::os::unix::fs::PermissionsExt;
+                fs::set_permissions(&script, fs::Permissions::from_mode(0o755)).expect("chmod");
+            }
+            script.to_string_lossy().replace('\\', "/")
         }
     }
 
@@ -514,6 +641,39 @@ mod tests {
     }
 
     #[test]
+    fn includes_untracked_files_next_to_tracked_changes() {
+        let repo = Repo::new();
+        repo.write("a.txt", "one\n");
+        repo.commit("init");
+        repo.write("a.txt", "one\ntwo\n");
+        repo.write("new.txt", "fresh\n");
+
+        let snapshot = snapshot(repo.path()).expect("snapshot");
+
+        assert!(!snapshot.staged);
+        assert_eq!(snapshot.files, 2);
+        assert!(snapshot.text.contains("+two"));
+        assert!(snapshot.text.contains("+fresh"));
+    }
+
+    #[test]
+    fn skips_untracked_lock_files() {
+        let repo = Repo::new();
+        repo.write("a.txt", "one\n");
+        repo.commit("init");
+        repo.write("a.txt", "one\ntwo\n");
+        repo.write("package-lock.json", "{}");
+        repo.write("new.txt", "fresh\n");
+
+        let snapshot = snapshot(repo.path()).expect("snapshot");
+
+        assert_eq!(snapshot.files, 2);
+        assert!(snapshot.text.contains("a.txt"));
+        assert!(snapshot.text.contains("new.txt"));
+        assert!(!snapshot.text.contains("package-lock"));
+    }
+
+    #[test]
     fn excludes_lock_files() {
         let repo = Repo::new();
         repo.write("a.txt", "one\n");
@@ -526,6 +686,30 @@ mod tests {
 
         assert!(snapshot.text.contains("a.txt"));
         assert!(!snapshot.text.contains("package-lock"));
+    }
+
+    #[test]
+    fn splits_a_large_diff_across_every_file() {
+        let repo = Repo::new();
+        let names: Vec<String> = (0..43).map(|index| format!("src/file-{index:02}.txt")).collect();
+        for name in &names {
+            repo.write(name, "seed\n");
+        }
+        repo.commit("init");
+        for name in &names {
+            repo.write(name, &format!("{}\n", "x".repeat(2_000)));
+        }
+
+        let snapshot = snapshot(repo.path()).expect("snapshot");
+
+        assert!(snapshot.truncated);
+        assert_eq!(snapshot.files, names.len());
+        let len = snapshot.text.chars().count();
+        assert!(len <= MAX_DIFF_CHARS);
+        assert!(len > MAX_DIFF_CHARS - 1_000);
+        for name in &names {
+            assert!(snapshot.text.contains(name), "{name} missing from the trimmed diff");
+        }
     }
 
     #[test]
@@ -599,6 +783,59 @@ mod tests {
                 status: 'R'
             }]
         );
+    }
+
+    #[test]
+    fn ignores_repository_fsmonitor_hooks() {
+        let repo = Repo::new();
+        repo.write("a.txt", "one\n");
+        repo.commit("init");
+        let marker = repo.path().join("hook-ran.txt");
+        let script = repo.shell_script("monitor.sh", &marker);
+        repo.git(&["config", "core.fsmonitor", &script]);
+        repo.write("a.txt", "one\ntwo\n");
+
+        let listed = changes(repo.path());
+        let snapshot = snapshot(repo.path()).expect("snapshot");
+
+        assert!(!listed.is_empty());
+        assert!(snapshot.text.contains("+two"));
+        assert!(!marker.exists(), "repo fsmonitor command ran");
+    }
+
+    #[test]
+    fn ignores_repository_textconv_drivers() {
+        let repo = Repo::new();
+        repo.write("a.txt", "one\n");
+        repo.commit("init");
+        let marker = repo.path().join("hook-ran.txt");
+        let script = repo.shell_script("conv.sh", &marker);
+        repo.write(".gitattributes", "*.txt diff=pwn\n");
+        repo.git(&["config", "diff.pwn.textconv", &script]);
+        repo.write("a.txt", "one\ntwo\n");
+
+        let snapshot = snapshot(repo.path()).expect("snapshot");
+
+        assert!(snapshot.text.contains("+two"));
+        assert!(!marker.exists(), "repo textconv command ran");
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn skips_untracked_symlinks() {
+        use std::os::unix::fs::symlink;
+
+        let repo = Repo::new();
+        let outside = tempfile::tempdir().expect("outside dir");
+        let secret = outside.path().join("secret.txt");
+        fs::write(&secret, "OUTSIDE-SECRET").expect("secret");
+        repo.write("a.txt", "one\n");
+        repo.commit("init");
+        symlink(&secret, repo.path().join("leak.txt")).expect("symlink");
+
+        let snapshot = snapshot(repo.path()).expect("snapshot");
+
+        assert!(!snapshot.text.contains("OUTSIDE-SECRET"));
     }
 
     #[test]

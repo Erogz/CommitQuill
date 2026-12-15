@@ -2,6 +2,38 @@
 
 All notable changes to CommitQuill are documented here. The project adheres to [Semantic Versioning 2.0.0](https://semver.org/).
 
+## [1.14.1] - 2026-12-15
+
+### Security
+
+- Git runs with repository config hooks disabled: `core.fsmonitor`, external diff drivers and textconv filters from an opened repo no longer execute commands. Diff calls also pass `--no-textconv` and git inherits `GIT_OPTIONAL_LOCKS=0`.
+- Untracked symlinks are not followed when building the synthetic diff, so files outside the repository stay out of the prompt.
+- Model requests only go to a loopback listener owned by the current user. Another local process on the port blocks the request with a clear message instead of receiving the diff.
+- The update check accepts only `https://github.com/Erogz/CommitQuill/` links, the `COMMITQUILL_UPDATE_URL` override is gone from release builds, and opening a URL requires `https://`.
+- GitHub Actions are pinned to full commit hashes, the CI toolchain is installed with a pinned rustup version, and `build-msix.ps1 -InstallTools` checks the SDK package sha256.
+- The site sends a Content-Security-Policy, loads its copy script from `site.js`, and uses CSS classes for the meter widths instead of inline styles.
+
+## [1.14.0] - 2026-12-15
+
+### Added
+
+- The changes list and recent commits now refresh by themselves when files in the project folder change. The folder is watched, an edit or git command burst settles before one refresh runs, and a hidden window skips the work.
+
+### Changed
+
+- The refresh button in the changes header is gone.
+
+### Fixed
+
+- A large diff no longer hides most of the changes from the model. When the diff passes the 40k character limit, every changed file gets an equal share of the budget, and the prompt also carries the full list of changed paths. Before, the first one or two big files could fill the limit, so a repo with 43 changed files still got a one-line message about one file.
+- The system prompt tells the model not to repeat or lightly edit a recent commit subject, after a truncated diff made it copy an older subject word for word.
+
+## [1.13.3] - 2026-12-15
+
+### Fixed
+
+- New files that are not added to git yet now reach the model. Before, a working tree with both modified and untracked files sent only the modified files, so the message ignored the new ones even though the changes list showed them. Lock files and minified files stay out of the diff when they are untracked.
+
 ## [1.13.2] - 2026-12-09
 
 ### Fixed

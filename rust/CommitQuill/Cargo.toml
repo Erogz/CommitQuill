@@ -1,6 +1,6 @@
 [package]
 name = "commitquill"
-version = "1.13.2"
+version = "1.14.1"
 edition = "2024"
 
 [[bin]]
@@ -11,6 +11,7 @@ path = "src/main.rs"
 anyhow = "1.0.105"
 arboard = "3.7.0"
 dirs = "7.0.0"
+notify = { version = "9.0.0", default-features = false }
 rfd = "0.18.0"
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.154"
@@ -32,7 +33,7 @@ slint-build = "1.19.1"
 tempfile = "3"
 
 [target.'cfg(windows)'.dependencies]
-windows-sys = { version = "0.101.0", features = ["Win32_UI_WindowsAndMessaging", "Win32_Foundation", "Win32_Security", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Shell", "Win32_System_Threading", "Win32_Graphics_Dwm"] }
+windows-sys = { version = "0.101.0", features = ["Win32_UI_WindowsAndMessaging", "Win32_Foundation", "Win32_Security", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Shell", "Win32_System_Threading", "Win32_Graphics_Dwm", "Win32_NetworkManagement_IpHelper"] }
 
 [target.'cfg(windows)'.build-dependencies]
 winres = "0.1"

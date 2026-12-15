@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- If the JSON-LD block below changes, recompute the sha256 hash in this policy. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self' 'sha256-znP1RgO6kI4GRDGX5r4lyEm6xQfa8GavrieBWrsLgSk='; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CommitQuill: a local commit message generator for Git</title>
 <meta name="description" content="CommitQuill reads your git diff and writes a Conventional Commits message with a local model server. Windows 11 and Linux. No cloud, no account, no telemetry.">
@@ -292,15 +294,15 @@ including this one.</pre>
       <div class="bars">
         <div class="bar-row">
           <div class="bar-top"><span>Warm start</span><span class="mono"><b>483 ms</b> of 800 ms</span></div>
-          <div class="meter"><span style="width: 60%"></span></div>
+          <div class="meter"><span class="meter-60"></span></div>
         </div>
         <div class="bar-row">
           <div class="bar-top"><span>Private memory, visible</span><span class="mono"><b>7.2 MB</b> of 80 MB</span></div>
-          <div class="meter"><span style="width: 9%"></span></div>
+          <div class="meter"><span class="meter-9"></span></div>
         </div>
         <div class="bar-row">
           <div class="bar-top"><span>Idle CPU, 5 second average</span><span class="mono"><b>0.00 %</b> of 0.5 %</span></div>
-          <div class="meter"><span style="width: 1.5%"></span></div>
+          <div class="meter"><span class="meter-2"></span></div>
         </div>
       </div>
       <dl class="perf-facts">
@@ -441,28 +443,6 @@ including this one.</pre>
   <p class="slint">The interface is built with <a href="https://slint.dev">Slint</a> under the Slint Royalty-free 2.0 license.</p>
 </footer>
 
-<script>
-  const copy = document.querySelector('[data-copy]');
-  const message = document.getElementById('message');
-  const label = copy.querySelector('.copy-label');
-  const labelText = label.textContent;
-
-  copy.addEventListener('click', async () => {
-    const text = message.innerText.trim();
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch {
-      const range = document.createRange();
-      range.selectNodeContents(message);
-      const sel = getSelection();
-      sel.removeAllRanges();
-      sel.addRange(range);
-      document.execCommand('copy');
-      sel.removeAllRanges();
-    }
-    label.textContent = 'Copied';
-    setTimeout(() => { label.textContent = labelText; }, 1600);
-  });
-</script>
+<script src="site.js" defer></script>
 </body>
 </html>

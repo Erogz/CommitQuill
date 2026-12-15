@@ -6,7 +6,9 @@ PRODUCT.md
 tools/
 build-setup.ps1
 SETUP.md
-dist/
+dist/*
+!dist/store-art/
+!dist/store-screenshots/
 build-msix.ps1
 .impeccable
 docs/store-listing.md

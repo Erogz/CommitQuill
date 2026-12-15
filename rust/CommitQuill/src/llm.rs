@@ -87,6 +87,7 @@ pub enum LlmError {
     NeedsKey(Provider),
     Empty(Provider),
     BadResponse(Provider, String),
+    ForeignServer(Provider, u16),
 }
 
 impl fmt::Display for LlmError {
@@ -125,6 +126,11 @@ impl fmt::Display for LlmError {
                 "{} returned an unexpected response: {message}",
                 provider.label()
             ),
+            Self::ForeignServer(provider, port) => write!(
+                f,
+                "{} port {port} is owned by another local process. Close it and try again.",
+                provider.label()
+            ),
         }
     }
 }
@@ -158,10 +164,281 @@ fn map_http_error(provider: Provider, model: Option<&str>, error: ureq::Error) -
     }
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Listener {
+    Absent,
+    Ours,
+    Foreign,
+}
+
+// The request carries the diff. A fixed loopback port can be claimed by any
+// local user before the real server starts, so only talk to our own process.
+fn ensure_local(provider: Provider, base: &str) -> Result<(), LlmError> {
+    let port = base
+        .strip_prefix("http://127.0.0.1:")
+        .and_then(|rest| rest.split('/').next())
+        .and_then(|port| port.parse::<u16>().ok())
+        .unwrap_or(0);
+    match listener_owner(port) {
+        Listener::Foreign => Err(LlmError::ForeignServer(provider, port)),
+        Listener::Absent | Listener::Ours => Ok(()),
+    }
+}
+
+#[cfg(unix)]
+fn own_uid() -> Option<u32> {
+    if cfg!(target_os = "linux") {
+        let status = std::fs::read_to_string("/proc/self/status").ok()?;
+        let line = status.lines().find(|line| line.starts_with("Uid:"))?;
+        let mut fields = line.split_whitespace().skip(1);
+        fields.next()?;
+        return fields.next()?.parse().ok();
+    }
+    None
+}
+
+#[cfg(target_os = "linux")]
+fn listener_owner(port: u16) -> Listener {
+    let Some(own) = own_uid() else {
+        return Listener::Foreign;
+    };
+    let Some(inode) = listener_inode(port) else {
+        return Listener::Absent;
+    };
+    let Ok(entries) = std::fs::read_dir("/proc") else {
+        return Listener::Foreign;
+    };
+    let needle = format!("socket:[{inode}]");
+    for entry in entries.flatten() {
+        if entry.file_name().to_string_lossy().parse::<u32>().is_err() {
+            continue;
+        }
+        let Ok(fds) = std::fs::read_dir(entry.path().join("fd")) else {
+            continue;
+        };
+        for fd in fds.flatten() {
+            let Ok(target) = std::fs::read_link(fd.path()) else {
+                continue;
+            };
+            if target.to_string_lossy() == needle {
+                let status = std::fs::read_to_string(entry.path().join("status")).unwrap_or_default();
+                let uid = status
+                    .lines()
+                    .find(|line| line.starts_with("Uid:"))
+                    .and_then(|line| line.split_whitespace().nth(2))
+                    .and_then(|value| value.parse::<u32>().ok());
+                return match uid {
+                    Some(uid) if uid == own => Listener::Ours,
+                    _ => Listener::Foreign,
+                };
+            }
+        }
+    }
+    Listener::Foreign
+}
+
+#[cfg(target_os = "linux")]
+fn listener_inode(port: u16) -> Option<String> {
+    for (path, v6) in [("/proc/net/tcp", false), ("/proc/net/tcp6", true)] {
+        let Ok(text) = std::fs::read_to_string(path) else {
+            continue;
+        };
+        for line in text.lines().skip(1) {
+            let fields: Vec<&str> = line.split_whitespace().collect();
+            if fields.len() < 10 || fields[3] != "0A" {
+                continue;
+            }
+            let Some((address, local_port)) = fields[1].split_once(':') else {
+                continue;
+            };
+            if u16::from_str_radix(local_port, 16) != Ok(port) {
+                continue;
+            }
+            let loopback = if v6 {
+                matches!(
+                    address,
+                    "00000000000000000000000001000000" | "00000000000000000000000000000000"
+                )
+            } else {
+                matches!(address, "0100007F" | "00000000")
+            };
+            if loopback {
+                return Some(fields[9].to_string());
+            }
+        }
+    }
+    None
+}
+
+#[cfg(windows)]
+fn listener_owner(port: u16) -> Listener {
+    use windows_sys::Win32::Foundation::CloseHandle;
+    use windows_sys::Win32::Security::EqualSid;
+    use windows_sys::Win32::System::Threading::{GetCurrentProcess, OpenProcess};
+
+    const PROCESS_QUERY_LIMITED_INFORMATION: u32 = 0x1000;
+
+    let pid = match listener_pid(port) {
+        Ok(Some(pid)) => pid,
+        Ok(None) => return Listener::Absent,
+        Err(()) => return Listener::Foreign,
+    };
+    if pid == std::process::id() {
+        return Listener::Ours;
+    }
+
+    unsafe {
+        let process = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, 0, pid);
+        if process.is_null() {
+            return Listener::Foreign;
+        }
+        let ours = (|| {
+            let (current_buffer, current_sid) = process_sid(GetCurrentProcess())?;
+            let (other_buffer, other_sid) = process_sid(process)?;
+            let same = EqualSid(current_sid, other_sid) != 0;
+            drop(current_buffer);
+            drop(other_buffer);
+            Some(same)
+        })();
+        CloseHandle(process);
+        match ours {
+            Some(true) => Listener::Ours,
+            _ => Listener::Foreign,
+        }
+    }
+}
+
+#[cfg(windows)]
+unsafe fn process_sid(
+    process: windows_sys::Win32::Foundation::HANDLE,
+) -> Option<(Vec<usize>, windows_sys::Win32::Security::PSID)> {
+    use windows_sys::Win32::Foundation::CloseHandle;
+    use windows_sys::Win32::Security::{GetTokenInformation, PSID, TOKEN_QUERY, TOKEN_USER, TokenUser};
+    use windows_sys::Win32::System::Threading::OpenProcessToken;
+
+    unsafe {
+        let mut token = std::ptr::null_mut();
+        if OpenProcessToken(process, TOKEN_QUERY, &mut token) == 0 {
+            return None;
+        }
+        let mut needed: u32 = 0;
+        let _ = GetTokenInformation(token, TokenUser, std::ptr::null_mut(), 0, &mut needed);
+        if needed == 0 {
+            CloseHandle(token);
+            return None;
+        }
+        let words = (needed as usize).div_ceil(std::mem::size_of::<usize>());
+        let mut buffer: Vec<usize> = vec![0; words];
+        let ok = GetTokenInformation(
+            token,
+            TokenUser,
+            buffer.as_mut_ptr().cast(),
+            needed,
+            &mut needed,
+        );
+        CloseHandle(token);
+        if ok == 0 {
+            return None;
+        }
+        let user = buffer.as_ptr().cast::<TOKEN_USER>();
+        let sid: PSID = (*user).User.Sid;
+        Some((buffer, sid))
+    }
+}
+
+#[cfg(windows)]
+fn listener_pid(port: u16) -> Result<Option<u32>, ()> {
+    use windows_sys::Win32::NetworkManagement::IpHelper::{
+        GetExtendedTcpTable, MIB_TCP6TABLE_OWNER_PID, MIB_TCP6ROW_OWNER_PID, MIB_TCPROW_OWNER_PID,
+        MIB_TCPTABLE_OWNER_PID, TCP_TABLE_OWNER_PID_LISTENER,
+    };
+    const AF_INET: u32 = 2;
+    const AF_INET6: u32 = 23;
+    const ERROR_INSUFFICIENT_BUFFER: u32 = 122;
+
+    unsafe {
+        for family in [AF_INET, AF_INET6] {
+            let mut size: u32 = 0;
+            let first = GetExtendedTcpTable(
+                std::ptr::null_mut(),
+                &mut size,
+                0,
+                family,
+                TCP_TABLE_OWNER_PID_LISTENER,
+                0,
+            );
+            if first != ERROR_INSUFFICIENT_BUFFER && first != 0 {
+                return Err(());
+            }
+            if size == 0 {
+                continue;
+            }
+            let words = (size as usize).div_ceil(std::mem::size_of::<usize>());
+            let mut buffer: Vec<usize> = vec![0; words];
+            let mut filled = size;
+            let code = GetExtendedTcpTable(
+                buffer.as_mut_ptr().cast(),
+                &mut filled,
+                0,
+                family,
+                TCP_TABLE_OWNER_PID_LISTENER,
+                0,
+            );
+            if code != 0 {
+                return Err(());
+            }
+            if family == AF_INET {
+                let table = buffer.as_ptr().cast::<MIB_TCPTABLE_OWNER_PID>();
+                let count = (*table).dwNumEntries as usize;
+                let rows = std::ptr::addr_of!((*table).table).cast::<MIB_TCPROW_OWNER_PID>();
+                for index in 0..count {
+                    let row = &*rows.add(index);
+                    if u16::from_be(row.dwLocalPort as u16) != port {
+                        continue;
+                    }
+                    let loopback = row.dwLocalAddr == 0
+                        || row.dwLocalAddr == u32::from_ne_bytes([127, 0, 0, 1]);
+                    if loopback {
+                        return Ok(Some(row.dwOwningPid));
+                    }
+                }
+            } else {
+                let table = buffer.as_ptr().cast::<MIB_TCP6TABLE_OWNER_PID>();
+                let count = (*table).dwNumEntries as usize;
+                let rows = std::ptr::addr_of!((*table).table).cast::<MIB_TCP6ROW_OWNER_PID>();
+                for index in 0..count {
+                    let row = &*rows.add(index);
+                    if u16::from_be(row.dwLocalPort as u16) != port {
+                        continue;
+                    }
+                    let mut loopback_addr = [0u8; 16];
+                    loopback_addr[15] = 1;
+                    let wildcard = [0u8; 16];
+                    if row.ucLocalAddr == loopback_addr || row.ucLocalAddr == wildcard {
+                        return Ok(Some(row.dwOwningPid));
+                    }
+                }
+            }
+        }
+    }
+    Ok(None)
+}
+
+#[cfg(not(any(windows, target_os = "linux")))]
+fn listener_owner(_port: u16) -> Listener {
+    Listener::Ours
+}
+
 pub fn models(provider: Provider) -> Result<Vec<String>, LlmError> {
     match provider.openai_base() {
-        Some(base) => openai_models_at(provider, base),
-        None => ollama_models(),
+        Some(base) => {
+            ensure_local(provider, base)?;
+            openai_models_at(provider, base)
+        }
+        None => {
+            ensure_local(provider, "http://127.0.0.1:11434")?;
+            ollama_models()
+        }
     }
 }
 
@@ -172,8 +449,14 @@ pub fn complete(
     user: &str,
 ) -> Result<String, LlmError> {
     match provider.openai_base() {
-        Some(base) => openai_complete_at(provider, base, model, system, user),
-        None => ollama_complete(model, system, user),
+        Some(base) => {
+            ensure_local(provider, base)?;
+            openai_complete_at(provider, base, model, system, user)
+        }
+        None => {
+            ensure_local(provider, "http://127.0.0.1:11434")?;
+            ollama_complete(model, system, user)
+        }
     }
 }
 
@@ -465,6 +748,17 @@ mod tests {
             Some(directory.join("ollama"))
         );
         assert_eq!(find_in_paths(std::iter::once(directory), "lm-studio"), None);
+    }
+
+    #[test]
+    fn allows_its_own_listener_and_an_absent_port() {
+        let listener = TcpListener::bind("127.0.0.1:0").expect("bind");
+        let address = listener.local_addr().expect("address");
+        let base = format!("http://{address}/v1");
+
+        assert!(ensure_local(Provider::Jan, &base).is_ok());
+        drop(listener);
+        assert!(ensure_local(Provider::Jan, &base).is_ok());
     }
 
     #[test]

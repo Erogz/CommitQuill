@@ -33,6 +33,7 @@ fn main() -> anyhow::Result<()> {
     let ui = AppWindow::new()?;
     let settings = Rc::new(RefCell::new(settings::Settings::load()));
     let repo: Rc<RefCell<Option<PathBuf>>> = Rc::new(RefCell::new(None));
+    let watch: WatchHandle = Rc::new(RefCell::new(None));
 
     let initial = settings
         .borrow()
@@ -76,11 +77,13 @@ fn main() -> anyhow::Result<()> {
     } else {
         ui.set_status(say(&ui, "Choose a project folder to start.", "Başlamak için proje klasörü seç.").into());
     }
+    watch_repo(ui.as_weak(), repo.clone(), watch.clone());
 
     ui.on_choose_repo({
         let ui = ui.as_weak();
         let settings = settings.clone();
         let repo = repo.clone();
+        let watch = watch.clone();
 
         move || {
             let Some(ui) = ui.upgrade() else {
@@ -108,6 +111,7 @@ fn main() -> anyhow::Result<()> {
             };
 
             *repo.borrow_mut() = Some(root.clone());
+            watch_repo(ui.as_weak(), repo.clone(), watch.clone());
 
             let model = {
                 let mut settings = settings.borrow_mut();
@@ -1034,6 +1038,90 @@ fn say(ui: &AppWindow, en: &'static str, tr: &'static str) -> &'static str {
     text::pick(lang(ui), en, tr)
 }
 
+type WatchHandle = Rc<RefCell<Option<notify::RecommendedWatcher>>>;
+static WATCH_GENERATION: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+
+// Watches the repo folder and refreshes the panel after files settle. A hidden
+// window skips the refresh; the next show refreshes anyway.
+fn watch_repo(ui: Weak<AppWindow>, repo: Rc<RefCell<Option<PathBuf>>>, handle: WatchHandle) {
+    use notify::{RecursiveMode, Watcher};
+    use std::sync::atomic::Ordering;
+
+    *handle.borrow_mut() = None;
+    let generation = WATCH_GENERATION.fetch_add(1, Ordering::SeqCst) + 1;
+    let Some(root) = repo.borrow().clone() else {
+        return;
+    };
+
+    let (tx, rx) = std::sync::mpsc::channel::<()>();
+    let watched_root = root.clone();
+    let Ok(mut watcher) =
+        notify::recommended_watcher(move |result: notify::Result<notify::Event>| {
+            let Ok(event) = result else {
+                return;
+            };
+            if matches!(event.kind, notify::EventKind::Access(_)) {
+                return;
+            }
+            if event
+                .paths
+                .iter()
+                .any(|path| meaningful_change(path, &watched_root))
+            {
+                let _ = tx.send(());
+            }
+        })
+    else {
+        return;
+    };
+
+    if watcher.watch(&root, RecursiveMode::Recursive).is_err() {
+        return;
+    }
+    *handle.borrow_mut() = Some(watcher);
+
+    let ui = ui.clone();
+    std::thread::spawn(move || {
+        while rx.recv().is_ok() {
+            // Editors and git write many events for one save. Wait for the burst to end,
+            // but do not starve a repo that gets written to non-stop.
+            let deadline = std::time::Instant::now() + std::time::Duration::from_secs(2);
+            while std::time::Instant::now() < deadline
+                && rx
+                    .recv_timeout(std::time::Duration::from_millis(400))
+                    .is_ok()
+            {}
+            let path = root.clone();
+            let ui = ui.clone();
+            let _ = slint::invoke_from_event_loop(move || {
+                if WATCH_GENERATION.load(Ordering::SeqCst) != generation {
+                    return;
+                }
+                let Some(app) = ui.upgrade() else {
+                    return;
+                };
+                if !app.window().is_visible() {
+                    return;
+                }
+                let model = app.get_model().to_string();
+                refresh(app.as_weak(), path, model);
+            });
+        }
+    });
+}
+
+fn meaningful_change(path: &Path, root: &Path) -> bool {
+    let Ok(relative) = path.strip_prefix(root) else {
+        return true;
+    };
+    !relative.components().any(|part| match part {
+        std::path::Component::Normal(name) => {
+            git::SKIP_DIRS.contains(&name.to_string_lossy().as_ref())
+        }
+        _ => false,
+    })
+}
+
 fn refresh(ui: Weak<AppWindow>, path: PathBuf, model: String) {
     std::thread::spawn(move || {
         let result: Result<_, String> = (|| {
@@ -1222,7 +1310,8 @@ fn generate_message(
         .into_iter()
         .map(|commit| commit.subject)
         .collect::<Vec<_>>();
-    let mut user_prompt = prompt::user_prompt(&snapshot, &subjects, language);
+    let paths = git::changed_paths(&snapshot.repo);
+    let mut user_prompt = prompt::user_prompt(&snapshot, &paths, &subjects, language);
     let system_prompt = prompt::system_prompt(style, emoji);
     let mut attempt = 0;
 
@@ -1557,6 +1646,10 @@ fn configure_window() {
 fn configure_window() {}
 
 fn open_url(url: &str) {
+    if !url.starts_with("https://") {
+        return;
+    }
+
     #[cfg(windows)]
     {
         use windows_sys::Win32::UI::Shell::ShellExecuteW;

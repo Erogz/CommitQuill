@@ -136,6 +136,13 @@ pub fn llm(lang: Lang, error: &LlmError) -> String {
                 format!("{} beklenmeyen bir yanıt döndürdü: {message}", provider.label())
             }
         }
+        LlmError::ForeignServer(_provider, port) => {
+            if english {
+                format!("Port {port} is used by another local process. Close it and try again.")
+            } else {
+                format!("{port} portunu başka bir yerel süreç kullanıyor. Kapatıp yeniden dene.")
+            }
+        }
     }
 }
 
@@ -328,6 +335,17 @@ fn llm_other(lang: Lang, error: &LlmError) -> String {
             Lang::Es => format!("{} devolvió una respuesta inesperada: {message}", provider.label()),
             Lang::Fr => format!("{} a renvoyé une réponse inattendue : {message}", provider.label()),
             _ => format!("{} hat unerwartet geantwortet: {message}", provider.label()),
+        },
+        LlmError::ForeignServer(_provider, port) => match lang {
+            Lang::Es => format!(
+                "El puerto {port} lo usa otro proceso local. Ciérralo e inténtalo de nuevo."
+            ),
+            Lang::Fr => format!(
+                "Le port {port} est utilisé par un autre processus local. Fermez-le et réessayez."
+            ),
+            _ => format!(
+                "Port {port} wird von einem anderen lokalen Prozess verwendet. Schließe ihn und versuche es erneut."
+            ),
         },
     }
 }
