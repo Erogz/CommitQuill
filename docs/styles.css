@@ -202,6 +202,7 @@ a:hover { color: var(--accent); }
 .flip {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 54px minmax(0, 1fr);
+  position: relative;
   border: 1px solid var(--edge);
   border-radius: var(--radius);
   background: var(--surface);
@@ -477,7 +478,7 @@ kbd {
   box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
   overflow: hidden;
 }
-.install-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+.install-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px; align-items: center; }
 .install-logo { border-radius: 50%; margin-bottom: 18px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45); }
 .install h2 { font-family: var(--display); font-size: clamp(26px, 3.2vw, 34px); line-height: 1.08; letter-spacing: -0.028em; font-weight: 600; color: #f1f1f1; }
 .install-copy p { margin-top: 12px; color: var(--dim); font-size: 14px; max-width: 48ch; }
@@ -554,4 +555,208 @@ kbd {
   .aw-btn { height: auto; min-height: 30px; padding: 4px 6px; font-size: 11px; line-height: 1.25; }
   .aw-card-head .mono { display: none; }
   .aw-foot { grid-template-columns: 1fr auto; }
+}
+
+
+/* Ambient particles, entrance motion, and scroll-driven details */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sky i {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--s, 3px);
+  height: var(--s, 3px);
+  border-radius: 50%;
+  background: rgba(55, 224, 200, 0.55);
+  opacity: 0;
+}
+.sky i:nth-child(5n) {
+  background: radial-gradient(circle, rgba(55, 224, 200, 0.32) 0%, rgba(55, 224, 200, 0.12) 45%, transparent 72%);
+}
+.sky i:nth-child(4n+2):not(:nth-child(5n)) {
+  border-radius: 0;
+  background: rgba(234, 255, 251, 0.78);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+.sky i:nth-child(4n+1) { --x: 6%; --y: 18%; --s: 3px; --dx: 14px; --dy: -56px; --dur: 11s; --delay: -3.2s; }
+.sky i:nth-child(4n+2) { --x: 18%; --y: 72%; --s: 6px; --dx: -10px; --dy: -44px; --dur: 9.5s; --delay: -6.4s; }
+.sky i:nth-child(4n+3) { --x: 27%; --y: 34%; --s: 3px; --dx: 8px; --dy: -66px; --dur: 12.5s; --delay: -1.6s; }
+.sky i:nth-child(4n+4) { --x: 38%; --y: 82%; --s: 2.5px; --dx: -12px; --dy: -52px; --dur: 10.5s; --delay: -8.1s; }
+.sky i:nth-child(1) { --x: 6%; --y: 18%; --s: 3px; }
+.sky i:nth-child(2) { --y: 72%; }
+.sky i:nth-child(3) { --x: 27%; --y: 34%; }
+.sky i:nth-child(4) { --x: 38%; --y: 82%; }
+.sky i:nth-child(5) { --x: 47%; --y: 22%; --s: 26px; }
+.sky i:nth-child(6) { --x: 58%; --y: 64%; --s: 5px; }
+.sky i:nth-child(7) { --x: 68%; --y: 28%; }
+.sky i:nth-child(8) { --x: 78%; --y: 78%; }
+.sky i:nth-child(9) { --x: 88%; --y: 42%; }
+.sky i:nth-child(10) { --x: 94%; --y: 14%; --s: 22px; }
+.sky i:nth-child(11) { --x: 12%; --y: 48%; }
+.sky i:nth-child(12) { --x: 23%; --y: 8%; }
+.sky i:nth-child(13) { --x: 33%; --y: 60%; }
+.sky i:nth-child(14) { --x: 44%; --y: 12%; --s: 5px; }
+.sky i:nth-child(15) { --x: 54%; --y: 88%; --s: 28px; }
+.sky i:nth-child(16) { --x: 64%; --y: 48%; --s: 2.5px; }
+.sky i:nth-child(17) { --x: 72%; --y: 8%; }
+.sky i:nth-child(18) { --x: 82%; --y: 58%; --s: 4px; }
+.sky i:nth-child(19) { --x: 91%; --y: 76%; }
+.sky i:nth-child(20) { --x: 4%; --y: 86%; --s: 22px; }
+.sky i:nth-child(21) { --x: 16%; --y: 30%; --s: 2.5px; }
+.sky i:nth-child(22) { --x: 26%; --y: 90%; --s: 4px; }
+.sky i:nth-child(23) { --x: 36%; --y: 46%; --s: 2px; }
+.sky i:nth-child(24) { --x: 49%; --y: 72%; --s: 2.5px; }
+.sky i:nth-child(25) { --x: 60%; --y: 16%; --s: 24px; }
+.sky i:nth-child(26) { --x: 70%; --y: 62%; --s: 4px; }
+.sky i:nth-child(27) { --x: 80%; --y: 20%; --s: 3px; }
+.sky i:nth-child(28) { --x: 90%; --y: 90%; --s: 2.5px; }
+.sky i:nth-child(29) { --x: 9%; --y: 6%; --s: 2px; }
+.sky i:nth-child(30) { --x: 52%; --y: 48%; --s: 26px; }
+.sky i:nth-child(31) { --x: 74%; --y: 92%; --s: 2.5px; }
+.sky i:nth-child(32) { --x: 98%; --y: 54%; --s: 2px; }
+
+.flip::after,
+.install::after {
+  content: "";
+  position: absolute;
+  top: -35%;
+  bottom: -35%;
+  left: 0;
+  width: 26%;
+  pointer-events: none;
+  transform: translateX(-140%) skewX(-18deg);
+  opacity: 0;
+}
+.flip::after { background: linear-gradient(90deg, transparent, rgba(234, 255, 251, 0.12), transparent); }
+.install::after { background: linear-gradient(90deg, transparent, rgba(234, 255, 251, 0.09), transparent); }
+
+.motion-toggle {
+  border: 1px solid #333333;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--dim);
+  font: inherit;
+  font-size: 11px;
+  line-height: 1.4;
+  padding: 4px 8px;
+  cursor: pointer;
+  transition: border-color 140ms ease-out, color 140ms ease-out;
+}
+.motion-toggle:hover { border-color: #555555; color: var(--text); }
+
+.dl-go .icon,
+.text-link .icon,
+.btn-icon .icon,
+.bar nav a .icon { transition: transform 140ms ease-out, color 140ms ease-out; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes glow-drift {
+    0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.88; }
+    50% { transform: translate3d(24px, 16px, 0); opacity: 1; }
+  }
+  @keyframes sky-drift {
+    0%, 100% { opacity: 0; transform: translate3d(0, 0, 0); }
+    12% { opacity: 0; }
+    38% { opacity: 1; transform: translate3d(calc(var(--dx) * 0.45), calc(var(--dy) * 0.45), 0); }
+    68% { opacity: 0.78; transform: translate3d(calc(var(--dx) * 0.8), calc(var(--dy) * 0.8), 0); }
+    88% { opacity: 0; transform: translate3d(var(--dx), var(--dy), 0); }
+  }
+  @keyframes rise-in {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes logo-open {
+    from { opacity: 0.35; transform: scale(0.88) rotate(-4deg); }
+    to { opacity: 1; transform: scale(1) rotate(0deg); }
+  }
+  @keyframes logo-breathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.045); }
+  }
+  @keyframes arrow-in {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes arrow-pulse {
+    0%, 100% { opacity: 0.72; }
+    50% { opacity: 1; }
+  }
+  @keyframes check-pulse {
+    0%, 100% { opacity: 0.78; transform: scale(0.94); }
+    50% { opacity: 1; transform: scale(1.08); }
+  }
+  @keyframes flip-sweep {
+    0%, 50% { transform: translateX(-140%) skewX(-18deg); opacity: 0; }
+    56% { opacity: 1; }
+    72%, 100% { transform: translateX(480%) skewX(-18deg); opacity: 0; }
+  }
+  @keyframes panel-sweep {
+    0%, 54% { transform: translateX(-150%) skewX(-18deg); opacity: 0; }
+    60% { opacity: 1; }
+    76%, 100% { transform: translateX(440%) skewX(-18deg); opacity: 0; }
+  }
+  @keyframes meter-grow {
+    from { opacity: 0.65; transform: scaleX(0.08); }
+    to { opacity: 1; transform: scaleX(1); }
+  }
+  @keyframes window-in {
+    from { opacity: 0.55; transform: translateY(14px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .home::before { animation: glow-drift 18s ease-in-out infinite alternate; }
+  .brand img { animation: logo-open 0.85s cubic-bezier(0.23, 1, 0.32, 1) 0.05s both; transform-origin: center; }
+  .hero-copy { animation: rise-in 0.75s cubic-bezier(0.23, 1, 0.32, 1) both; }
+  .hero-act { animation: rise-in 0.75s cubic-bezier(0.23, 1, 0.32, 1) 0.14s both; }
+  .flip-in { animation: rise-in 0.7s cubic-bezier(0.23, 1, 0.32, 1) 0.24s both; }
+  .flip-mid { animation: arrow-in 0.65s cubic-bezier(0.23, 1, 0.32, 1) 0.3s both; }
+  .flip-out { animation: rise-in 0.7s cubic-bezier(0.23, 1, 0.32, 1) 0.34s both; }
+  .flip::after { animation: flip-sweep 8s linear 1.3s infinite; }
+  .flip-mid .icon { animation: arrow-pulse 2.8s ease-in-out 0.8s infinite; }
+  .validated .icon { animation: check-pulse 4.2s ease-in-out 0.9s infinite; transform-box: fill-box; transform-origin: center; }
+  .install::after { animation: panel-sweep 9s linear 1.4s infinite; }
+  .aw-logo, .install-logo { animation: logo-breathe 6.4s ease-in-out 1s infinite; transform-origin: center; }
+  .sky i { animation: sky-drift var(--dur) ease-in-out var(--delay) infinite; }
+  .dl-card { animation: rise-in 0.65s cubic-bezier(0.23, 1, 0.32, 1) both; }
+  .dl-card:nth-child(1) { animation-delay: 0.04s; }
+  .dl-card:nth-child(2) { animation-delay: 0.09s; }
+  .dl-card:nth-child(3) { animation-delay: 0.14s; }
+  .dl-card:nth-child(4) { animation-delay: 0.19s; }
+  .dl-card:nth-child(5) { animation-delay: 0.24s; }
+  .dl-card:nth-child(6) { animation-delay: 0.29s; }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .app-window {
+      animation: window-in auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
+    .meter > span {
+      transform-origin: left center;
+      animation: meter-grow auto linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 75%;
+    }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dl-card:hover .dl-go .icon { transform: translateX(3px); }
+  .text-link:hover .icon { transform: translateX(2px); }
+  .btn:hover .btn-icon .icon { transform: translateY(1px); }
+  .bar nav a:hover .icon { transform: translateY(-1px); }
+}
+
+html.motion-paused *,
+html.motion-paused *::before,
+html.motion-paused *::after { animation-play-state: paused !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-toggle { display: none; }
 }

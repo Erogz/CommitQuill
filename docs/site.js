@@ -19,3 +19,16 @@ copy.addEventListener('click', async () => {
   label.textContent = 'Copied';
   setTimeout(() => { label.textContent = labelText; }, 1600);
 });
+
+const motionToggle = document.querySelector('[data-motion-toggle]');
+if (motionToggle) {
+  const root = document.documentElement;
+  const syncMotionLabel = () => {
+    motionToggle.textContent = root.classList.contains('motion-paused') ? 'Resume motion' : 'Pause motion';
+  };
+  motionToggle.addEventListener('click', () => {
+    root.classList.toggle('motion-paused');
+    syncMotionLabel();
+  });
+  syncMotionLabel();
+}
