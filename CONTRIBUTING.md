@@ -1,8 +1,8 @@
-# <img src="docs/icons/quill.png" width="22" height="22" alt="" />&nbsp;Contributing to CommitQuill
+# <img src="docs/icons/quill.svg" width="22" height="22" alt="" />&nbsp;Contributing to CommitQuill
 
 Thanks for taking the time to help. CommitQuill is a small desktop app with a narrow scope, so a short readable change is worth more than a large one.
 
-## <sub><img src="docs/icons/heart.png" width="24" height="24" alt="" align="top" /></sub>&nbsp;Ways to help
+## <sub><img src="docs/icons/heart.svg" width="24" height="24" alt="" align="top" /></sub>&nbsp;Ways to help
 
 - Report a bug with the [bug report form](https://github.com/Erogz/CommitQuill/issues/new?template=bug_report.yml).
 - Suggest an idea with the [feature request form](https://github.com/Erogz/CommitQuill/issues/new?template=feature_request.yml).
@@ -11,11 +11,11 @@ Thanks for taking the time to help. CommitQuill is a small desktop app with a na
 - Report an accessibility barrier. See [ACCESSIBILITY.md](ACCESSIBILITY.md).
 - Report a security problem privately. See [SECURITY.md](SECURITY.md).
 
-## <sub><img src="docs/icons/info.png" width="24" height="24" alt="" align="top" /></sub>&nbsp;Before you start
+## <sub><img src="docs/icons/info.svg" width="24" height="24" alt="" align="top" /></sub>&nbsp;Before you start
 
 Open an issue before a larger pull request so the scope is clear and nobody duplicates work. Small fixes, like a typo, a broken link or an obvious bug, can go straight to a pull request.
 
-## <sub><img src="docs/icons/shield.png" width="24" height="24" alt="" align="top" /></sub>&nbsp;Project rules
+## <sub><img src="docs/icons/shield.svg" width="24" height="24" alt="" align="top" /></sub>&nbsp;Project rules
 
 These are not preferences. A change that breaks one of them will not be merged.
 
@@ -27,7 +27,7 @@ These are not preferences. A change that breaks one of them will not be merged.
 - **Diffs are never logged and never written to disk.** They are held in memory and dropped.
 - **The UI thread never blocks.** Git and HTTP work runs on short lived threads.
 
-## <sub><img src="docs/icons/bolt.png" width="24" height="24" alt="" align="top" /></sub>&nbsp;Performance budget
+## <sub><img src="docs/icons/bolt.svg" width="24" height="24" alt="" align="top" /></sub>&nbsp;Performance budget
 
 The app is a tray tool, so it has to stay small and quiet. On a Release build, after 10 seconds idle:
 
@@ -38,7 +38,7 @@ The app is a tray tool, so it has to stay small and quiet. On a Release build, a
 
 The 1.13 baseline is 483 ms warm start, 7.2 MB private memory and 15.7 MB for the executable. A change that pushes past the budget is not accepted, even when it is convenient.
 
-## <sub><img src="docs/icons/wrench.png" width="24" height="24" alt="" align="top" /></sub>&nbsp;Development setup
+## <sub><img src="docs/icons/wrench.svg" width="24" height="24" alt="" align="top" /></sub>&nbsp;Development setup
 
 Requirements:
 
@@ -67,7 +67,7 @@ cargo test
 
 Linux packages are built from the repository root with `sh packaging/build-linux.sh`.
 
-## <sub><img src="docs/icons/square-pen.png" width="24" height="24" alt="" align="top" /></sub>&nbsp;Writing style
+## <sub><img src="docs/icons/square-pen.svg" width="24" height="24" alt="" align="top" /></sub>&nbsp;Writing style
 
 These rules apply to every file: code comments, UI text, README, docs and commit messages.
 
@@ -77,7 +77,7 @@ These rules apply to every file: code comments, UI text, README, docs and commit
 - No em dash and no en dash. Use a comma, a colon, a period or parentheses.
 - Say what the user sees, not what the code does internally.
 
-## <sub><img src="docs/icons/pull-request.png" width="24" height="24" alt="" align="top" /></sub>&nbsp;Pull requests
+## <sub><img src="docs/icons/pull-request.svg" width="24" height="24" alt="" align="top" /></sub>&nbsp;Pull requests
 
 - Keep the change focused. One problem per pull request.
 - Explain the user facing reason in the description.
@@ -87,10 +87,10 @@ These rules apply to every file: code comments, UI text, README, docs and commit
 
 A pull request is closed without merge when it adds macOS or Windows 10 support, a cloud fallback, telemetry, an account system, a WebView, or a bundled model server.
 
-## <sub><img src="docs/icons/globe.png" width="24" height="24" alt="" align="top" /></sub>&nbsp;Translations
+## <sub><img src="docs/icons/globe.svg" width="24" height="24" alt="" align="top" /></sub>&nbsp;Translations
 
 English is the source language. The other languages live in `rust/CommitQuill/src/i18n.rs`, and the matching strings are generated into `ui/app.slint`. The `cargo test` suite checks that every key in the table appears in the Slint file, so a missing string fails the build. Keep the key order and the sentence length close to the original, because the menus have fixed heights.
 
-## <sub><img src="docs/icons/file-text.png" width="24" height="24" alt="" align="top" /></sub>&nbsp;License
+## <sub><img src="docs/icons/file-text.svg" width="24" height="24" alt="" align="top" /></sub>&nbsp;License
 
 Contributions are accepted under the MIT license, the same as the project. See [LICENSE](LICENSE).

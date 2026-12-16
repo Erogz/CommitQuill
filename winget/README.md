@@ -1,10 +1,10 @@
-# <img src="../docs/icons/download.png" width="22" height="22" alt="" />&nbsp;winget package
+# <img src="../docs/icons/download.svg" width="22" height="22" alt="" />&nbsp;winget package
 
 The manifests under `Erogz/CommitQuill/<version>/` are ready to be copied into a
 fork of [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs) at the
 same path.
 
-## <sub><img src="../docs/icons/package.png" width="24" height="24" alt="" align="top" /></sub>&nbsp;Why the portable build
+## <sub><img src="../docs/icons/package.svg" width="24" height="24" alt="" align="top" /></sub>&nbsp;Why the portable build
 
 `CommitQuill-<version>-setup.exe` is a custom installer and accepts no silent
 switch, so the winget validation pipeline cannot install it unattended. The
@@ -15,7 +15,7 @@ If silent install is wanted later, add a `/S` flag to `tools/installer` that
 installs to the default folder without a window, then switch `InstallerType` to
 `exe` and point `InstallerUrl` at the setup file.
 
-## <sub><img src="../docs/icons/pull-request.png" width="24" height="24" alt="" align="top" /></sub>&nbsp;Submitting
+## <sub><img src="../docs/icons/pull-request.svg" width="24" height="24" alt="" align="top" /></sub>&nbsp;Submitting
 
 1. Attach the portable build to the release:
    `gh release upload v<version> dist/CommitQuill-<version>.exe`
@@ -26,7 +26,7 @@ installs to the default folder without a window, then switch `InstallerType` to
 5. Wait for the validation pipeline and a moderator merge, then
    `winget install Erogz.CommitQuill` works.
 
-## <sub><img src="../docs/icons/tag.png" width="24" height="24" alt="" align="top" /></sub>&nbsp;New version
+## <sub><img src="../docs/icons/tag.svg" width="24" height="24" alt="" align="top" /></sub>&nbsp;New version
 
 winget-pkgs takes one pull request per version. For each release:
 

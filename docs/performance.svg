@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="400" viewBox="0 0 1400 400">
+<!-- Performance budget diagram. Bar widths reflect the measured values. -->
+<style>
+@media (prefers-reduced-motion: no-preference) {
+@keyframes perf-pt-0 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(0.9px, -3.6px); opacity: 0.5; }
+  68% { transform: translate(1.68px, -6.72px); opacity: 0.39; }
+  88% { opacity: 0; }
+}
+.perf-pt-0 { animation: perf-pt-0 8.4s ease-in-out 0.6s infinite; }
+@keyframes perf-pt-1 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-0.9px, -4.05px); opacity: 0.46; }
+  68% { transform: translate(-1.68px, -7.56px); opacity: 0.36; }
+  88% { opacity: 0; }
+}
+.perf-pt-1 { animation: perf-pt-1 9s ease-in-out 2.9s infinite; }
+@keyframes perf-pt-2 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(0.9px, -3.6px); opacity: 0.44; }
+  68% { transform: translate(1.68px, -6.72px); opacity: 0.34; }
+  88% { opacity: 0; }
+}
+.perf-pt-2 { animation: perf-pt-2 8s ease-in-out 4.1s infinite; }
+@keyframes perf-pt-3 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(1.35px, -7.2px); opacity: 0.38; }
+  68% { transform: translate(2.52px, -13.44px); opacity: 0.3; }
+  88% { opacity: 0; }
+}
+.perf-pt-3 { animation: perf-pt-3 8.8s ease-in-out 1.3s infinite; }
+@keyframes perf-pt-4 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-1.35px, -7.65px); opacity: 0.36; }
+  68% { transform: translate(-2.52px, -14.28px); opacity: 0.28; }
+  88% { opacity: 0; }
+}
+.perf-pt-4 { animation: perf-pt-4 9.6s ease-in-out 3.4s infinite; }
+@keyframes perf-pt-5 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(1.35px, -6.75px); opacity: 0.38; }
+  68% { transform: translate(2.52px, -12.6px); opacity: 0.3; }
+  88% { opacity: 0; }
+}
+.perf-pt-5 { animation: perf-pt-5 8.2s ease-in-out 0.9s infinite; }
+@keyframes perf-pt-6 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-1.35px, -7.2px); opacity: 0.36; }
+  68% { transform: translate(-2.52px, -13.44px); opacity: 0.28; }
+  88% { opacity: 0; }
+}
+.perf-pt-6 { animation: perf-pt-6 9.2s ease-in-out 2.2s infinite; }
+@keyframes perf-pt-7 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(2.7px, -4.5px); opacity: 0.36; }
+  68% { transform: translate(5.04px, -8.4px); opacity: 0.28; }
+  88% { opacity: 0; }
+}
+.perf-pt-7 { animation: perf-pt-7 11.8s ease-in-out 1.6s infinite; }
+@keyframes perf-pt-8 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-2.7px, -4.5px); opacity: 0.36; }
+  68% { transform: translate(-5.04px, -8.4px); opacity: 0.28; }
+  88% { opacity: 0; }
+}
+.perf-pt-8 { animation: perf-pt-8 12.4s ease-in-out 3.2s infinite; }
+@keyframes card-sweep {
+  0% { transform: translateX(0); opacity: 0; }
+  54% { transform: translateX(540px); opacity: 0; }
+  58% { opacity: 1; }
+  74% { opacity: 1; }
+  78% { transform: translateX(820px); opacity: 0; }
+  100% { transform: translateX(820px); opacity: 0; }
+}
+@keyframes icon-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+@keyframes glow-drift {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  30% { opacity: 0.55; }
+  70% { opacity: 0.42; }
+}
+.sweep-0 { animation: card-sweep 7.2s linear 1s infinite; }
+.perf-icon-0 { animation: icon-bob 5.0s ease-in-out 0s infinite; }
+.sweep-1 { animation: card-sweep 7.2s linear 1.38s infinite; }
+.perf-icon-1 { animation: icon-bob 5.0s ease-in-out 0.3s infinite; }
+.sweep-2 { animation: card-sweep 7.2s linear 1.76s infinite; }
+.perf-icon-2 { animation: icon-bob 5.0s ease-in-out 0.6s infinite; }
+.sweep-3 { animation: card-sweep 7.2s linear 2.14s infinite; }
+.perf-icon-3 { animation: icon-bob 5.0s ease-in-out 0.9s infinite; }
+.perf-glow { animation: glow-drift 11.0s ease-in-out 0.4s infinite; transform-box: fill-box; transform-origin: center; }
+}
+</style>
+<defs>
+<clipPath id="perf-clip"><rect x="24" y="24" width="1352" height="352" rx="20"/></clipPath>
+<radialGradient id="perf-glow-grad" cx="0.5" cy="0.5" r="0.5">
+  <stop offset="0" stop-color="#37E0C8" stop-opacity="0.09"/>
+  <stop offset="1" stop-color="#37E0C8" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="perf-bokeh" cx="0.5" cy="0.5" r="0.5">
+  <stop offset="0" stop-color="#37E0C8" stop-opacity="0.28"/>
+  <stop offset="1" stop-color="#37E0C8" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="perf-sweep-grad" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#EAFFFB" stop-opacity="0"/>
+  <stop offset="0.5" stop-color="#EAFFFB" stop-opacity="0.15"/>
+  <stop offset="1" stop-color="#EAFFFB" stop-opacity="0"/>
+</linearGradient>
+<clipPath id="perf-bar-0"><rect x="330" y="138" width="112.32" height="20" rx="10.0"/></clipPath>
+<clipPath id="perf-bar-1"><rect x="330" y="198" width="274.95" height="20" rx="10.0"/></clipPath>
+<clipPath id="perf-bar-2"><rect x="330" y="258" width="470.93" height="20" rx="10.0"/></clipPath>
+<clipPath id="perf-bar-3"><rect x="330" y="318" width="6" height="20" rx="10.0"/></clipPath>
+</defs>
+<rect x="25" y="25" width="1350" height="350" rx="19" fill="#1E1E1E" stroke="#2B2B2B" stroke-width="2"/>
+<g clip-path="url(#perf-clip)" aria-hidden="true">
+  <g class="perf-glow" opacity="0">
+    <circle cx="250" cy="110" r="300" fill="url(#perf-glow-grad)"/>
+  </g>
+  <g class="perf-pt-0" opacity="0"><polygon points="330,55.8 330.62,57.38 332.2,58 330.62,58.62 330,60.2 329.38,58.62 327.8,58 329.38,57.38" fill="#37E0C8"/></g>
+  <g class="perf-pt-1" opacity="0"><polygon points="980,50 980.56,51.44 982,52 980.56,52.56 980,54 979.44,52.56 978,52 979.44,51.44" fill="#37E0C8"/></g>
+  <g class="perf-pt-2" opacity="0"><polygon points="1320,320 1320.56,321.44 1322,322 1320.56,322.56 1320,324 1319.44,322.56 1318,322 1319.44,321.44" fill="#37E0C8"/></g>
+  <g class="perf-pt-3" opacity="0"><circle cx="430" cy="50" r="1.6" fill="#37E0C8"/></g>
+  <g class="perf-pt-4" opacity="0"><circle cx="690" cy="64" r="1.5" fill="#37E0C8"/></g>
+  <g class="perf-pt-5" opacity="0"><circle cx="1180" cy="76" r="1.7" fill="#37E0C8"/></g>
+  <g class="perf-pt-6" opacity="0"><circle cx="1020" cy="332" r="1.6" fill="#37E0C8"/></g>
+  <g class="perf-pt-7" opacity="0"><circle cx="760" cy="334" r="16" fill="url(#perf-bokeh)"/></g>
+  <g class="perf-pt-8" opacity="0"><circle cx="1240" cy="66" r="18" fill="url(#perf-bokeh)"/></g>
+</g>
+<text x="52" y="69" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="600" fill="#8A8A8A" text-anchor="start">PERFORMANCE BUDGET</text>
+<text x="52" y="96" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#9D9D9D" text-anchor="start">Release build, Windows 11 x64, 10 s idle sample.</text>
+<g class="perf-row perf-row-0">
+  <g class="perf-icon-0"><text x="56" y="154" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif" font-size="22" font-weight="400" fill="#F5F5F5" text-anchor="start">🧠</text></g>
+  <text x="96" y="156" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" fill="#D4D4D4" text-anchor="start">Private memory</text>
+  <rect x="330" y="138" width="780" height="20" rx="10" fill="#333333"/>
+  <rect x="330" y="138" width="112.32" height="20" rx="10" fill="#37E0C8"/>
+  <g clip-path="url(#perf-bar-0)" aria-hidden="true">
+    <g class="sweep-0" opacity="0">
+      <g transform="translate(250 98) skewX(-18)">
+        <rect x="0" y="0" width="58" height="140" fill="url(#perf-sweep-grad)"/>
+      </g>
+    </g>
+  </g>
+  <text x="1136" y="155.5" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#9D9D9D" text-anchor="start">7.2 MB   /   50 MB budget</text>
+</g>
+<g class="perf-row perf-row-1">
+  <g class="perf-icon-1"><text x="56" y="214" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif" font-size="22" font-weight="400" fill="#F5F5F5" text-anchor="start">📦</text></g>
+  <text x="96" y="216" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" fill="#D4D4D4" text-anchor="start">Working set</text>
+  <rect x="330" y="198" width="780" height="20" rx="10" fill="#333333"/>
+  <rect x="330" y="198" width="274.95" height="20" rx="10" fill="#37E0C8"/>
+  <g clip-path="url(#perf-bar-1)" aria-hidden="true">
+    <g class="sweep-1" opacity="0">
+      <g transform="translate(250 158) skewX(-18)">
+        <rect x="0" y="0" width="58" height="140" fill="url(#perf-sweep-grad)"/>
+      </g>
+    </g>
+  </g>
+  <text x="1136" y="215.5" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#9D9D9D" text-anchor="start">28.2 MB   /   80 MB budget</text>
+</g>
+<g class="perf-row perf-row-2">
+  <g class="perf-icon-2"><text x="56" y="274" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif" font-size="22" font-weight="400" fill="#F5F5F5" text-anchor="start">⚡</text></g>
+  <text x="96" y="276" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" fill="#D4D4D4" text-anchor="start">Warm start</text>
+  <rect x="330" y="258" width="780" height="20" rx="10" fill="#333333"/>
+  <rect x="330" y="258" width="470.93" height="20" rx="10" fill="#37E0C8"/>
+  <g clip-path="url(#perf-bar-2)" aria-hidden="true">
+    <g class="sweep-2" opacity="0">
+      <g transform="translate(250 218) skewX(-18)">
+        <rect x="0" y="0" width="58" height="140" fill="url(#perf-sweep-grad)"/>
+      </g>
+    </g>
+  </g>
+  <text x="1136" y="275.5" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#9D9D9D" text-anchor="start">483 ms   /   800 ms budget</text>
+</g>
+<g class="perf-row perf-row-3">
+  <g class="perf-icon-3"><text x="56" y="334" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif" font-size="22" font-weight="400" fill="#F5F5F5" text-anchor="start">😴</text></g>
+  <text x="96" y="336" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" fill="#D4D4D4" text-anchor="start">Idle CPU</text>
+  <rect x="330" y="318" width="780" height="20" rx="10" fill="#333333"/>
+  <rect x="330" y="318" width="6" height="20" rx="10" fill="#37E0C8"/>
+  <g clip-path="url(#perf-bar-3)" aria-hidden="true">
+    <g class="sweep-3" opacity="0">
+      <g transform="translate(250 278) skewX(-18)">
+        <rect x="0" y="0" width="58" height="140" fill="url(#perf-sweep-grad)"/>
+      </g>
+    </g>
+  </g>
+  <text x="1136" y="335.5" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#9D9D9D" text-anchor="start">0.00%   /   0.5% budget</text>
+</g>
+<line x1="52" y1="346" x2="1348" y2="346" stroke="#333333" stroke-width="1"/>
+<text x="52" y="373" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#8A8A8A" text-anchor="start">Lower is better. Bars compare measured use with the budget.</text>
+</svg>

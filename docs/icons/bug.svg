@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 40 40">
+<!-- Element classes p1..p10 follow the top-level drawing order. -->
+<style>
+@media (prefers-reduced-motion: no-preference) {
+@keyframes ico-sweep {
+  0% { transform: translateX(-14px); opacity: 0; }
+  10% { transform: translateX(-14px); opacity: 0; }
+  14% { transform: translateX(-8px); opacity: 1; }
+  24% { transform: translateX(48px); opacity: 0; }
+  100% { transform: translateX(48px); opacity: 0; }
+}
+.glint { animation: ico-sweep 6.4s cubic-bezier(0.23, 1, 0.32, 1) 0.9s infinite; }
+.ico-bug .glyph { animation: sway-soft 4.4s ease-in-out 0s infinite; transform-box: fill-box; transform-origin: center; }
+.ico-bug .p3, .ico-bug .p4 { animation: twinkle-soft 4.4s ease-in-out 0.2s infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes sway-soft {
+  0%, 100% { transform: rotate(-3.5deg); }
+  50% { transform: rotate(3.5deg); }
+}
+@keyframes twinkle-soft {
+  0%, 100% { opacity: 0.74; transform: scale(0.97); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+}
+</style>
+<defs>
+<linearGradient id="glintGrad" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#EAFFFB" stop-opacity="0"/>
+  <stop offset="0.5" stop-color="#EAFFFB" stop-opacity="0.38"/>
+  <stop offset="1" stop-color="#EAFFFB" stop-opacity="0"/>
+</linearGradient>
+<clipPath id="tileClip"><rect x="1" y="1" width="38" height="38" rx="9"/></clipPath>
+</defs>
+<g class="ico-bug">
+<rect x="1" y="1" width="38" height="38" rx="9" fill="#123A36" stroke="#2B5A54" stroke-width="2"/>
+<g class="glyph">
+<polygon class="p1" points="26.2,22 26.17,22.8 26.08,23.6 25.93,24.38 25.73,25.14 25.47,25.87 25.16,26.56 24.79,27.2 24.38,27.8 23.93,28.34 23.44,28.82 22.92,29.23 22.37,29.58 21.8,29.85 21.21,30.04 20.61,30.16 20,30.2 19.39,30.16 18.79,30.04 18.2,29.85 17.63,29.58 17.08,29.23 16.56,28.82 16.07,28.34 15.62,27.8 15.21,27.2 14.84,26.56 14.53,25.87 14.27,25.14 14.07,24.38 13.92,23.6 13.83,22.8 13.8,22 13.83,21.2 13.92,20.4 14.07,19.62 14.27,18.86 14.53,18.13 14.84,17.44 15.21,16.8 15.62,16.2 16.07,15.66 16.56,15.18 17.08,14.77 17.63,14.42 18.2,14.15 18.79,13.96 19.39,13.84 20,13.8 20.61,13.84 21.21,13.96 21.8,14.15 22.37,14.42 22.92,14.77 23.44,15.18 23.93,15.66 24.38,16.2 24.79,16.8 25.16,17.44 25.47,18.13 25.73,18.86 25.93,19.62 26.08,20.4 26.17,21.2" fill="none" stroke="#37E0C8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline class="p2" points="20,13.8 20,30.2" fill="none" stroke="#37E0C8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline class="p3" points="18.4,14 16,10.5" fill="none" stroke="#37E0C8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline class="p4" points="21.6,14 24,10.5" fill="none" stroke="#37E0C8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline class="p5" points="14.2,18 9.8,15" fill="none" stroke="#37E0C8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline class="p6" points="25.8,18 30.2,15" fill="none" stroke="#37E0C8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline class="p7" points="14.2,22 9.8,13" fill="none" stroke="#37E0C8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline class="p8" points="25.8,22 30.2,13" fill="none" stroke="#37E0C8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline class="p9" points="14.2,26 9.8,15" fill="none" stroke="#37E0C8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline class="p10" points="25.8,26 30.2,15" fill="none" stroke="#37E0C8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g clip-path="url(#tileClip)" aria-hidden="true">
+  <g class="glint" opacity="0">
+    <g transform="rotate(18 20 20)">
+      <rect x="-20" y="-20" width="16" height="80" fill="url(#glintGrad)"/>
+    </g>
+  </g>
+</g>
+</g>
+</svg>

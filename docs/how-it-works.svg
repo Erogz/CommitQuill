@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="380" viewBox="0 0 1400 380">
+<!-- Pipeline diagram. Element sizes and colors follow the documentation layout. -->
+<style>
+@media (prefers-reduced-motion: no-preference) {
+@keyframes how-pt-0 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(0.9px, -3.6px); opacity: 0.5; }
+  68% { transform: translate(1.68px, -6.72px); opacity: 0.39; }
+  88% { opacity: 0; }
+}
+.how-pt-0 { animation: how-pt-0 8s ease-in-out 0.7s infinite; }
+@keyframes how-pt-1 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-1.35px, -7.2px); opacity: 0.38; }
+  68% { transform: translate(-2.52px, -13.44px); opacity: 0.3; }
+  88% { opacity: 0; }
+}
+.how-pt-1 { animation: how-pt-1 9s ease-in-out 2s infinite; }
+@keyframes how-pt-2 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-0.9px, -4.05px); opacity: 0.46; }
+  68% { transform: translate(-1.68px, -7.56px); opacity: 0.36; }
+  88% { opacity: 0; }
+}
+.how-pt-2 { animation: how-pt-2 8.6s ease-in-out 3.3s infinite; }
+@keyframes how-pt-3 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(3.15px, -4.5px); opacity: 0.4; }
+  68% { transform: translate(5.88px, -8.4px); opacity: 0.31; }
+  88% { opacity: 0; }
+}
+.how-pt-3 { animation: how-pt-3 11.4s ease-in-out 1.2s infinite; }
+@keyframes how-pt-4 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-2.7px, -4.5px); opacity: 0.38; }
+  68% { transform: translate(-5.04px, -8.4px); opacity: 0.3; }
+  88% { opacity: 0; }
+}
+.how-pt-4 { animation: how-pt-4 12.2s ease-in-out 2.6s infinite; }
+@keyframes how-pt-5 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(0.9px, -4.05px); opacity: 0.5; }
+  68% { transform: translate(1.68px, -7.56px); opacity: 0.39; }
+  88% { opacity: 0; }
+}
+.how-pt-5 { animation: how-pt-5 8.8s ease-in-out 1.2s infinite; }
+@keyframes how-pt-6 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-0.9px, -3.6px); opacity: 0.5; }
+  68% { transform: translate(-1.68px, -6.72px); opacity: 0.39; }
+  88% { opacity: 0; }
+}
+.how-pt-6 { animation: how-pt-6 7.8s ease-in-out 3.8s infinite; }
+@keyframes how-pt-7 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(0.9px, -4.05px); opacity: 0.46; }
+  68% { transform: translate(1.68px, -7.56px); opacity: 0.36; }
+  88% { opacity: 0; }
+}
+.how-pt-7 { animation: how-pt-7 9.2s ease-in-out 2.4s infinite; }
+@keyframes how-pt-8 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(1.35px, -7.2px); opacity: 0.4; }
+  68% { transform: translate(2.52px, -13.44px); opacity: 0.31; }
+  88% { opacity: 0; }
+}
+.how-pt-8 { animation: how-pt-8 8.4s ease-in-out 0.4s infinite; }
+@keyframes how-pt-9 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-1.35px, -7.65px); opacity: 0.38; }
+  68% { transform: translate(-2.52px, -14.28px); opacity: 0.3; }
+  88% { opacity: 0; }
+}
+.how-pt-9 { animation: how-pt-9 9.4s ease-in-out 2.8s infinite; }
+@keyframes how-pt-10 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(1.35px, -8.1px); opacity: 0.4; }
+  68% { transform: translate(2.52px, -15.12px); opacity: 0.31; }
+  88% { opacity: 0; }
+}
+.how-pt-10 { animation: how-pt-10 8.6s ease-in-out 4s infinite; }
+@keyframes how-pt-11 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-0.9px, -6.75px); opacity: 0.36; }
+  68% { transform: translate(-1.68px, -12.6px); opacity: 0.28; }
+  88% { opacity: 0; }
+}
+.how-pt-11 { animation: how-pt-11 9.6s ease-in-out 1.6s infinite; }
+@keyframes how-pt-12 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(2.7px, -4.5px); opacity: 0.36; }
+  68% { transform: translate(5.04px, -8.4px); opacity: 0.28; }
+  88% { opacity: 0; }
+}
+.how-pt-12 { animation: how-pt-12 11.8s ease-in-out 3s infinite; }
+@keyframes card-sweep {
+  0% { transform: translateX(0); opacity: 0; }
+  54% { transform: translateX(210px); opacity: 0; }
+  58% { opacity: 1; }
+  74% { opacity: 1; }
+  78% { transform: translateX(340px); opacity: 0; }
+  100% { transform: translateX(340px); opacity: 0; }
+}
+@keyframes badge-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.88; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+@keyframes arrow-flow {
+  0%, 100% { transform: translateX(0); opacity: 0.62; }
+  50% { transform: translateX(3px); opacity: 1; }
+}
+@keyframes local-ring {
+  0%, 100% { opacity: 0.08; }
+  50% { opacity: 0.28; }
+}
+.card-sweep { animation: card-sweep 7.2s linear var(--sweep-delay, 1s) infinite; }
+.badge { animation: badge-pulse 4.8s ease-in-out var(--badge-delay, 0s) infinite; transform-box: fill-box; transform-origin: center; }
+.flow-arrow { animation: arrow-flow 3.8s ease-in-out var(--arrow-delay, 0s) infinite; }
+.local-ring { animation: local-ring 5.4s ease-in-out 0.3s infinite; }
+.sweep-0 { animation-delay: 1s; }
+.badge-0 { animation-delay: 0s; }
+.arrow-0 { animation-delay: 0s; }
+.sweep-1 { animation-delay: 1.35s; }
+.badge-1 { animation-delay: 0.3s; }
+.arrow-1 { animation-delay: 0.35s; }
+.sweep-2 { animation-delay: 1.7s; }
+.badge-2 { animation-delay: 0.6s; }
+.arrow-2 { animation-delay: 0.7s; }
+.sweep-3 { animation-delay: 2.05s; }
+.badge-3 { animation-delay: 0.9s; }
+.arrow-3 { animation-delay: 1.05s; }
+.sweep-4 { animation-delay: 2.4s; }
+.badge-4 { animation-delay: 1.2s; }
+}
+</style>
+<defs>
+<radialGradient id="how-bokeh" cx="0.5" cy="0.5" r="0.5">
+  <stop offset="0" stop-color="#37E0C8" stop-opacity="0.32"/>
+  <stop offset="1" stop-color="#37E0C8" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="how-sweep-grad" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#EAFFFB" stop-opacity="0"/>
+  <stop offset="0.5" stop-color="#EAFFFB" stop-opacity="0.15"/>
+  <stop offset="1" stop-color="#EAFFFB" stop-opacity="0"/>
+</linearGradient>
+<clipPath id="how-card-0"><rect x="44" y="102" width="232" height="208" rx="16"/></clipPath>
+<clipPath id="how-card-1"><rect x="314" y="102" width="232" height="208" rx="16"/></clipPath>
+<clipPath id="how-card-2"><rect x="584" y="102" width="232" height="208" rx="16"/></clipPath>
+<clipPath id="how-card-3"><rect x="854" y="102" width="232" height="208" rx="16"/></clipPath>
+<clipPath id="how-card-4"><rect x="1124" y="102" width="232" height="208" rx="16"/></clipPath>
+</defs>
+<g aria-hidden="true">
+  <g class="how-pt-0" opacity="0"><polygon points="708,45.6 708.67,47.33 710.4,48 708.67,48.67 708,50.4 707.33,48.67 705.6,48 707.33,47.33" fill="#37E0C8"/></g>
+  <g class="how-pt-1" opacity="0"><circle cx="910" cy="56" r="1.7" fill="#37E0C8"/></g>
+  <g class="how-pt-2" opacity="0"><polygon points="1248,41.9 1248.59,43.41 1250.1,44 1248.59,44.59 1248,46.1 1247.41,44.59 1245.9,44 1247.41,43.41" fill="#37E0C8"/></g>
+  <g class="how-pt-3" opacity="0"><circle cx="742" cy="348" r="18" fill="url(#how-bokeh)"/></g>
+  <g class="how-pt-4" opacity="0"><circle cx="1320" cy="34" r="20" fill="url(#how-bokeh)"/></g>
+  <g class="how-pt-5" opacity="0"><polygon points="520,42 520.56,43.44 522,44 520.56,44.56 520,46 519.44,44.56 518,44 519.44,43.44" fill="#37E0C8"/></g>
+  <g class="how-pt-6" opacity="0"><polygon points="1040,45.8 1040.62,47.38 1042.2,48 1040.62,48.62 1040,50.2 1039.38,48.62 1037.8,48 1039.38,47.38" fill="#37E0C8"/></g>
+  <g class="how-pt-7" opacity="0"><polygon points="1300,340 1300.56,341.44 1302,342 1300.56,342.56 1300,344 1299.44,342.56 1298,342 1299.44,341.44" fill="#37E0C8"/></g>
+  <g class="how-pt-8" opacity="0"><circle cx="606" cy="48" r="1.6" fill="#37E0C8"/></g>
+  <g class="how-pt-9" opacity="0"><circle cx="860" cy="348" r="1.6" fill="#37E0C8"/></g>
+  <g class="how-pt-10" opacity="0"><circle cx="1170" cy="348" r="1.7" fill="#37E0C8"/></g>
+  <g class="how-pt-11" opacity="0"><circle cx="64" cy="84" r="1.5" fill="#37E0C8"/></g>
+  <g class="how-pt-12" opacity="0"><circle cx="1160" cy="40" r="16" fill="url(#how-bokeh)"/></g>
+</g>
+<text x="44" y="51" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="600" fill="#8A8A8A" text-anchor="start">HOW IT WORKS</text>
+<g class="how-card how-card-0">
+  <rect x="45" y="103" width="230" height="206" rx="15" fill="#252526" stroke="#333333" stroke-width="2"/>
+  <g clip-path="url(#how-card-0)" aria-hidden="true">
+    <g class="card-sweep sweep-0" opacity="0">
+      <g transform="translate(-66 62) skewX(-18)">
+        <rect x="0" y="0" width="72" height="360" fill="url(#how-sweep-grad)"/>
+      </g>
+    </g>
+  </g>
+  <g class="badge badge-0">
+    <circle cx="80" cy="138" r="15" fill="#0F3A35" stroke="#2B5A54" stroke-width="2"/>
+    <text x="80" y="145" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#37E0C8" text-anchor="middle">1</text>
+  </g>
+  <text x="64" y="200" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" fill="#F5F5F5" text-anchor="start">Git diff</text>
+  <text x="64" y="234" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#9D9D9D" text-anchor="start">Staged or working</text>
+  <text x="64" y="260" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#9D9D9D" text-anchor="start">tree. Lock files</text>
+  <text x="64" y="286" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#9D9D9D" text-anchor="start">skipped.</text>
+</g>
+<g class="flow-arrow arrow-0">
+  <line x1="284" y1="206" x2="297" y2="206" stroke="#37E0C8" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="306,206 297,199 297,213" fill="#37E0C8"/>
+</g>
+<g class="how-card how-card-1">
+  <rect x="315" y="103" width="230" height="206" rx="15" fill="#252526" stroke="#333333" stroke-width="2"/>
+  <g clip-path="url(#how-card-1)" aria-hidden="true">
+    <g class="card-sweep sweep-1" opacity="0">
+      <g transform="translate(204 62) skewX(-18)">
+        <rect x="0" y="0" width="72" height="360" fill="url(#how-sweep-grad)"/>
+      </g>
+    </g>
+  </g>
+  <g class="badge badge-1">
+    <circle cx="350" cy="138" r="15" fill="#0F3A35" stroke="#2B5A54" stroke-width="2"/>
+    <text x="350" y="145" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#37E0C8" text-anchor="middle">2</text>
+  </g>
+  <text x="334" y="200" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" fill="#F5F5F5" text-anchor="start">Context builder</text>
+  <text x="334" y="234" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#9D9D9D" text-anchor="start">Recent history and</text>
+  <text x="334" y="260" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#9D9D9D" text-anchor="start">your commit style.</text>
+</g>
+<g class="flow-arrow arrow-1">
+  <line x1="554" y1="206" x2="567" y2="206" stroke="#37E0C8" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="576,206 567,199 567,213" fill="#37E0C8"/>
+</g>
+<g class="how-card how-card-2">
+  <rect x="585" y="103" width="230" height="206" rx="15" fill="#123A36" stroke="#2B5A54" stroke-width="2"/>
+  <rect x="585" y="103" width="230" height="206" rx="15" fill="none" stroke="#37E0C8" stroke-width="2" class="local-ring" opacity="0"/>
+  <g clip-path="url(#how-card-2)" aria-hidden="true">
+    <g class="card-sweep sweep-2" opacity="0">
+      <g transform="translate(474 62) skewX(-18)">
+        <rect x="0" y="0" width="72" height="360" fill="url(#how-sweep-grad)"/>
+      </g>
+    </g>
+  </g>
+  <g class="badge badge-2">
+    <circle cx="620" cy="138" r="15" fill="#0F3A35" stroke="#2B5A54" stroke-width="2"/>
+    <text x="620" y="145" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#37E0C8" text-anchor="middle">3</text>
+  </g>
+  <text x="604" y="200" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" fill="#F5F5F5" text-anchor="start">Local model</text>
+  <text x="604" y="234" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#9D9D9D" text-anchor="start">127.0.0.1:11434.</text>
+  <text x="604" y="260" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#9D9D9D" text-anchor="start">Nothing leaves the PC.</text>
+</g>
+<g class="flow-arrow arrow-2">
+  <line x1="824" y1="206" x2="837" y2="206" stroke="#37E0C8" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="846,206 837,199 837,213" fill="#37E0C8"/>
+</g>
+<g class="how-card how-card-3">
+  <rect x="855" y="103" width="230" height="206" rx="15" fill="#252526" stroke="#333333" stroke-width="2"/>
+  <g clip-path="url(#how-card-3)" aria-hidden="true">
+    <g class="card-sweep sweep-3" opacity="0">
+      <g transform="translate(744 62) skewX(-18)">
+        <rect x="0" y="0" width="72" height="360" fill="url(#how-sweep-grad)"/>
+      </g>
+    </g>
+  </g>
+  <g class="badge badge-3">
+    <circle cx="890" cy="138" r="15" fill="#0F3A35" stroke="#2B5A54" stroke-width="2"/>
+    <text x="890" y="145" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#37E0C8" text-anchor="middle">4</text>
+  </g>
+  <text x="874" y="200" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" fill="#F5F5F5" text-anchor="start">Validator</text>
+  <text x="874" y="234" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#9D9D9D" text-anchor="start">Conventional Commits.</text>
+  <text x="874" y="260" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#9D9D9D" text-anchor="start">One retry on failure.</text>
+</g>
+<g class="flow-arrow arrow-3">
+  <line x1="1094" y1="206" x2="1107" y2="206" stroke="#37E0C8" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="1116,206 1107,199 1107,213" fill="#37E0C8"/>
+</g>
+<g class="how-card how-card-4">
+  <rect x="1125" y="103" width="230" height="206" rx="15" fill="#252526" stroke="#333333" stroke-width="2"/>
+  <g clip-path="url(#how-card-4)" aria-hidden="true">
+    <g class="card-sweep sweep-4" opacity="0">
+      <g transform="translate(1014 62) skewX(-18)">
+        <rect x="0" y="0" width="72" height="360" fill="url(#how-sweep-grad)"/>
+      </g>
+    </g>
+  </g>
+  <g class="badge badge-4">
+    <circle cx="1160" cy="138" r="15" fill="#0F3A35" stroke="#2B5A54" stroke-width="2"/>
+    <text x="1160" y="145" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#37E0C8" text-anchor="middle">5</text>
+  </g>
+  <text x="1144" y="200" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" fill="#F5F5F5" text-anchor="start">You decide</text>
+  <text x="1144" y="234" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#9D9D9D" text-anchor="start">Copy the message into</text>
+  <text x="1144" y="260" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#9D9D9D" text-anchor="start">your commit. It never</text>
+  <text x="1144" y="286" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#9D9D9D" text-anchor="start">pushes.</text>
+</g>
+<text x="44" y="362" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="600" fill="#8A8A8A" text-anchor="start">One keystroke. No cloud. No account.</text>
+</svg>

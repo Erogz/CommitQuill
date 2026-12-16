@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400">
+<!-- Trust and safety diagram. Icon outlines use the bundled Font Awesome glyph shapes. -->
+<style>
+@media (prefers-reduced-motion: no-preference) {
+@keyframes trust-pt-0 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(0.9px, -3.6px); opacity: 0.5; }
+  68% { transform: translate(1.68px, -6.72px); opacity: 0.39; }
+  88% { opacity: 0; }
+}
+.trust-pt-0 { animation: trust-pt-0 8.4s ease-in-out 0.6s infinite; }
+@keyframes trust-pt-1 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-1.35px, -6.75px); opacity: 0.38; }
+  68% { transform: translate(-2.52px, -12.6px); opacity: 0.3; }
+  88% { opacity: 0; }
+}
+.trust-pt-1 { animation: trust-pt-1 9s ease-in-out 2s infinite; }
+@keyframes trust-pt-2 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-2.7px, -4.5px); opacity: 0.36; }
+  68% { transform: translate(-5.04px, -8.4px); opacity: 0.28; }
+  88% { opacity: 0; }
+}
+.trust-pt-2 { animation: trust-pt-2 11.6s ease-in-out 1.4s infinite; }
+@keyframes trust-pt-3 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-0.9px, -4.05px); opacity: 0.5; }
+  68% { transform: translate(-1.68px, -7.56px); opacity: 0.39; }
+  88% { opacity: 0; }
+}
+.trust-pt-3 { animation: trust-pt-3 9.2s ease-in-out 3.2s infinite; }
+@keyframes trust-pt-4 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(1.35px, -7.2px); opacity: 0.36; }
+  68% { transform: translate(2.52px, -13.44px); opacity: 0.28; }
+  88% { opacity: 0; }
+}
+.trust-pt-4 { animation: trust-pt-4 9.6s ease-in-out 4s infinite; }
+@keyframes trust-pt-5 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(0.9px, -3.6px); opacity: 0.48; }
+  68% { transform: translate(1.68px, -6.72px); opacity: 0.37; }
+  88% { opacity: 0; }
+}
+.trust-pt-5 { animation: trust-pt-5 8.8s ease-in-out 1.2s infinite; }
+@keyframes trust-pt-6 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-0.9px, -4.05px); opacity: 0.5; }
+  68% { transform: translate(-1.68px, -7.56px); opacity: 0.39; }
+  88% { opacity: 0; }
+}
+.trust-pt-6 { animation: trust-pt-6 7.8s ease-in-out 2.8s infinite; }
+@keyframes trust-pt-7 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(0.9px, -3.6px); opacity: 0.46; }
+  68% { transform: translate(1.68px, -6.72px); opacity: 0.36; }
+  88% { opacity: 0; }
+}
+.trust-pt-7 { animation: trust-pt-7 9s ease-in-out 4.2s infinite; }
+@keyframes trust-pt-8 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(1.35px, -6.75px); opacity: 0.38; }
+  68% { transform: translate(2.52px, -12.6px); opacity: 0.3; }
+  88% { opacity: 0; }
+}
+.trust-pt-8 { animation: trust-pt-8 8.6s ease-in-out 0.4s infinite; }
+@keyframes trust-pt-9 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-1.35px, -7.2px); opacity: 0.38; }
+  68% { transform: translate(-2.52px, -13.44px); opacity: 0.3; }
+  88% { opacity: 0; }
+}
+.trust-pt-9 { animation: trust-pt-9 9.4s ease-in-out 3.4s infinite; }
+@keyframes trust-pt-10 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(0.9px, -6.3px); opacity: 0.36; }
+  68% { transform: translate(1.68px, -11.76px); opacity: 0.28; }
+  88% { opacity: 0; }
+}
+.trust-pt-10 { animation: trust-pt-10 8.2s ease-in-out 1.8s infinite; }
+@keyframes trust-pt-11 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-0.9px, -6.75px); opacity: 0.36; }
+  68% { transform: translate(-1.68px, -12.6px); opacity: 0.28; }
+  88% { opacity: 0; }
+}
+.trust-pt-11 { animation: trust-pt-11 9.8s ease-in-out 2.6s infinite; }
+@keyframes trust-pt-12 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-2.25px, -4.5px); opacity: 0.36; }
+  68% { transform: translate(-4.2px, -8.4px); opacity: 0.28; }
+  88% { opacity: 0; }
+}
+.trust-pt-12 { animation: trust-pt-12 11.8s ease-in-out 3.8s infinite; }
+@keyframes trust-pt-13 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(0.9px, -3.6px); opacity: 0.46; }
+  68% { transform: translate(1.68px, -6.72px); opacity: 0.36; }
+  88% { opacity: 0; }
+}
+.trust-pt-13 { animation: trust-pt-13 8.4s ease-in-out 1s infinite; }
+@keyframes card-sweep-left {
+  0% { transform: translateX(0); opacity: 0; }
+  54% { transform: translateX(420px); opacity: 0; }
+  58% { opacity: 1; }
+  74% { opacity: 1; }
+  78% { transform: translateX(600px); opacity: 0; }
+  100% { transform: translateX(600px); opacity: 0; }
+}
+@keyframes card-sweep-right {
+  0% { transform: translateX(0); opacity: 0; }
+  54% { transform: translateX(480px); opacity: 0; }
+  58% { opacity: 1; }
+  74% { opacity: 1; }
+  78% { transform: translateX(680px); opacity: 0; }
+  100% { transform: translateX(680px); opacity: 0; }
+}
+@keyframes shield-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.045); }
+}
+@keyframes check-pop {
+  0%, 100% { opacity: 0.82; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+@keyframes pill-pulse {
+  0%, 100% { opacity: 0.82; }
+  50% { opacity: 1; }
+}
+@keyframes trust-icon-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.4px); }
+}
+@keyframes glow-drift {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  35% { opacity: 0.55; }
+  70% { opacity: 0.45; }
+}
+.trust-sweep-left { animation: card-sweep-left 7.2s linear 1.0s infinite; }
+.trust-sweep-right { animation: card-sweep-right 7.2s linear 1.0s infinite; }
+.shield-breathe { animation: shield-breathe 5.0s ease-in-out 0.2s infinite; transform-box: fill-box; transform-origin: center; }
+.check-pop { animation: check-pop 5.0s ease-in-out 0.35s infinite; transform-box: fill-box; transform-origin: center; }
+.clean-pill { animation: pill-pulse 4.8s ease-in-out 0.3s infinite; }
+.trust-glow { animation: glow-drift 11.0s ease-in-out 0.4s infinite; transform-box: fill-box; transform-origin: center; }
+.trust-icon-0 { animation: trust-icon-bob 5.0s ease-in-out 0s infinite; }
+.trust-icon-1 { animation: trust-icon-bob 5.0s ease-in-out 0.26s infinite; }
+.trust-icon-2 { animation: trust-icon-bob 5.0s ease-in-out 0.52s infinite; }
+.trust-icon-3 { animation: trust-icon-bob 5.0s ease-in-out 0.78s infinite; }
+}
+</style>
+<defs>
+<radialGradient id="trust-bokeh" cx="0.5" cy="0.5" r="0.5">
+  <stop offset="0" stop-color="#37E0C8" stop-opacity="0.3"/>
+  <stop offset="1" stop-color="#37E0C8" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="trust-glow-grad" cx="0.5" cy="0.5" r="0.5">
+  <stop offset="0" stop-color="#37E0C8" stop-opacity="0.12"/>
+  <stop offset="1" stop-color="#37E0C8" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="trust-sweep-grad" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#EAFFFB" stop-opacity="0"/>
+  <stop offset="0.5" stop-color="#EAFFFB" stop-opacity="0.15"/>
+  <stop offset="1" stop-color="#EAFFFB" stop-opacity="0"/>
+</linearGradient>
+<clipPath id="trust-left"><rect x="44" y="92" width="512" height="280" rx="18"/></clipPath>
+<clipPath id="trust-right"><rect x="580" y="92" width="576" height="280" rx="18"/></clipPath>
+</defs>
+<g aria-hidden="true">
+  <g class="trust-pt-0" opacity="0"><polygon points="540,41.8 540.62,43.38 542.2,44 540.62,44.62 540,46.2 539.38,44.62 537.8,44 539.38,43.38" fill="#37E0C8"/></g>
+  <g class="trust-pt-1" opacity="0"><circle cx="760" cy="52" r="1.6" fill="#37E0C8"/></g>
+  <g class="trust-pt-2" opacity="0"><circle cx="1120" cy="52" r="20" fill="url(#trust-bokeh)"/></g>
+  <g class="trust-pt-3" opacity="0"><polygon points="1174,350 1174.56,351.44 1176,352 1174.56,352.56 1174,354 1173.44,352.56 1172,352 1173.44,351.44" fill="#37E0C8"/></g>
+  <g class="trust-pt-4" opacity="0"><circle cx="24" cy="350" r="1.5" fill="#37E0C8"/></g>
+  <g class="trust-pt-5" opacity="0"><polygon points="620,50 620.56,51.44 622,52 620.56,52.56 620,54 619.44,52.56 618,52 619.44,51.44" fill="#37E0C8"/></g>
+  <g class="trust-pt-6" opacity="0"><polygon points="880,41.7 880.64,43.36 882.3,44 880.64,44.64 880,46.3 879.36,44.64 877.7,44 879.36,43.36" fill="#37E0C8"/></g>
+  <g class="trust-pt-7" opacity="0"><polygon points="1008,54.1 1008.53,55.47 1009.9,56 1008.53,56.53 1008,57.9 1007.47,56.53 1006.1,56 1007.47,55.47" fill="#37E0C8"/></g>
+  <g class="trust-pt-8" opacity="0"><circle cx="740" cy="34" r="1.6" fill="#37E0C8"/></g>
+  <g class="trust-pt-9" opacity="0"><circle cx="1064" cy="62" r="1.6" fill="#37E0C8"/></g>
+  <g class="trust-pt-10" opacity="0"><circle cx="1180" cy="124" r="1.5" fill="#37E0C8"/></g>
+  <g class="trust-pt-11" opacity="0"><circle cx="1180" cy="286" r="1.5" fill="#37E0C8"/></g>
+  <g class="trust-pt-12" opacity="0"><circle cx="1182" cy="346" r="15" fill="url(#trust-bokeh)"/></g>
+  <g class="trust-pt-13" opacity="0"><polygon points="18,308.2 18.5,309.5 19.8,310 18.5,310.5 18,311.8 17.5,310.5 16.2,310 17.5,309.5" fill="#37E0C8"/></g>
+</g>
+<text x="44" y="49" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="600" fill="#8A8A8A" text-anchor="start">TRUST AND SAFETY</text>
+<rect x="45" y="93" width="510" height="278" rx="17" fill="#123A36" stroke="#2B5A54" stroke-width="2"/>
+<rect x="581" y="93" width="574" height="278" rx="17" fill="#252526" stroke="#333333" stroke-width="2"/>
+<g clip-path="url(#trust-left)" aria-hidden="true">
+  <g class="trust-glow" opacity="0">
+    <circle cx="168" cy="170" r="190" fill="url(#trust-glow-grad)"/>
+  </g>
+  <g class="trust-sweep-left" opacity="0">
+    <g transform="translate(-66 52) skewX(-18)">
+      <rect x="0" y="0" width="72" height="520" fill="url(#trust-sweep-grad)"/>
+    </g>
+  </g>
+</g>
+<g clip-path="url(#trust-right)" aria-hidden="true">
+  <g class="trust-sweep-right" opacity="0">
+    <g transform="translate(470 52) skewX(-18)">
+      <rect x="0" y="0" width="72" height="520" fill="url(#trust-sweep-grad)"/>
+    </g>
+  </g>
+</g>
+<g class="shield-breathe">
+  <path d="M108.0 121.193359375Q108.90234375 121.193359375 109.67578125 121.580078125L134.0390625 131.892578125Q136.23046875 132.794921875 137.51953125 134.728515625Q138.9375 136.662109375 138.9375 139.240234375Q139.06640625 145.814453125 136.74609375 154.708984375Q134.42578125 163.603515625 128.3671875 171.982421875Q122.4375 180.490234375 111.3515625 186.033203125Q108.0 187.580078125 104.6484375 186.033203125Q93.5625 180.490234375 87.6328125 171.982421875Q81.57421875 163.603515625 79.25390625 154.708984375Q76.93359375 145.814453125 77.0625 139.240234375Q77.0625 136.662109375 78.48046875 134.728515625Q79.76953125 132.794921875 81.9609375 131.892578125L106.32421875 121.580078125Q107.09765625 121.193359375 108.0 121.193359375Z" fill="#37E0C8"/>
+</g>
+<g class="check-pop">
+  <path d="M120.59765625 153.15234375Q121.125 153.73828125 121.125 154.5Q121.125 155.26171875 120.59765625 155.84765625L105.59765625 170.84765625Q105.01171875 171.375 104.25 171.375Q103.48828125 171.375 102.90234375 170.84765625L95.40234375 163.34765625Q94.875 162.76171875 94.875 162.0Q94.875 161.23828125 95.40234375 160.65234375Q95.98828125 160.125 96.75 160.125Q97.51171875 160.125 98.09765625 160.65234375L104.25 166.86328125L117.90234375 153.15234375Q118.48828125 152.625 119.25 152.625Q120.01171875 152.625 120.59765625 153.15234375Z" fill="#123A36"/>
+</g>
+<text x="170" y="182" font-family="Segoe UI, Arial, sans-serif" font-size="64" font-weight="700" fill="#37E0C8" text-anchor="start">0 / 93</text>
+<text x="76" y="231" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" fill="#F5F5F5" text-anchor="start">engines flagged the download</text>
+<text x="76" y="268" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#9D9D9D" text-anchor="start">CommitQuill 1.13.2 setup, 29.7 MB</text>
+<g class="clean-pill">
+  <rect x="77" y="297" width="130" height="32" rx="16" fill="none" stroke="#37E0C8" stroke-width="2"/>
+  <text x="96" y="320" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#37E0C8" text-anchor="start">CLEAN SCAN</text>
+</g>
+<rect x="230" y="297" width="30" height="30" rx="8" fill="#0B4DDA"/>
+<image x="234" y="302" width="22" height="20" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAUCAYAAACJfM0wAAABYklEQVR42q3Vy2oUQRQG4K8vM4kXEEQQ38KXEATBjVvNa7gwmYnJuPEh3OnCC+rClY/jNtsGTZyZbP6WTuM43TEFRV+q+LrqVNepommaQ8yxRInCFZQah7mf43fgE9zMx4aUAmtUuNHCVfACM/zCAm9wC2cD4CqDuI/vWNdY5QPzdJrhNX7g68gInLQ3Zaaw7ODHuIZPeJJ+08xoU61znXRhPXwWvMI7PMZp2tYD6gV4Ez7FezxKrCdDY1L2nvv4Ajv4iIfB68vAffwAr7CLz3iQX7K8DNzH91N38SUxX2/DyxEbYIXruB242LbzNkFVpr3Ai7x/ircZ0HLsiLvocdBVB2031agY99H9IHtBJ2kblIT+hh510GfZKJOBeeMC3EcPskB7QadBi3+sSdFtr3voy6A/g35Iv9MtA2zDc9aFyw7aps3n+IZ7I9PmnT9TaJpG8vGVJ/ru0VSl093/PZrOAehkbYGFi3dzAAAAAElFTkSuQmCC"/>
+<text x="272" y="319.5" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="600" fill="#F5F5F5" text-anchor="start">VirusTotal</text>
+<rect x="608.5" y="112.5" width="35" height="35" rx="8.5" fill="#16403A" stroke="#2B5A54" stroke-width="1"/>
+<g class="trust-icon-0">
+  <path d="M617.6875 121.6875H625.666015625H617.6875H625.666015625V129.666015625H617.6875V121.6875ZM626.333984375 121.6875H634.3125H626.333984375H634.3125V129.666015625H626.333984375V121.6875ZM617.6875 130.333984375H625.666015625H617.6875H625.666015625V138.3125H617.6875V130.333984375ZM626.333984375 130.333984375H634.3125H626.333984375H634.3125V138.3125H626.333984375V130.333984375Z" fill="#37E0C8"/>
+</g>
+<text x="662" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#F5F5F5" text-anchor="start">Signed by Microsoft</text>
+<text x="662" y="154" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#9D9D9D" text-anchor="start">The Store build is signed and updates there</text>
+<rect x="608.5" y="178.5" width="35" height="35" rx="8.5" fill="#16403A" stroke="#2B5A54" stroke-width="1"/>
+<g class="trust-icon-1">
+  <path d="M618.28125 196.158828125Q618.35546875 192.893203125 620.544921875 190.70375Q622.734375 188.514296875 626.0 188.440078125Q627.78125 188.440078125 629.265625 189.182265625Q630.787109375 189.88734375 631.86328125 191.1490625Q632.45703125 191.705703125 633.125 191.22328125Q633.681640625 190.62953125 633.19921875 189.9615625Q631.900390625 188.440078125 630.044921875 187.549453125Q628.189453125 186.658828125 626.0 186.658828125Q623.328125 186.6959375 621.212890625 187.95765625Q619.060546875 189.219375 617.798828125 191.37171875Q616.537109375 193.486953125 616.5 196.158828125V197.643203125Q616.57421875 198.459609375 617.390625 198.533828125Q618.20703125 198.459609375 618.28125 197.643203125V196.158828125ZM635.314453125 194.19203125Q635.0546875 193.412734375 634.23828125 193.5240625Q633.458984375 193.74671875 633.5703125 194.563125Q633.71875 195.342421875 633.71875 196.158828125V197.643203125Q633.79296875 198.459609375 634.609375 198.533828125Q635.42578125 198.459609375 635.5 197.643203125V196.158828125Q635.5 195.156875 635.314453125 194.19203125ZM626.0 189.627578125Q624.923828125 189.627578125 623.99609375 189.9615625Q623.55078125 190.11 623.4765625 190.518203125Q623.365234375 190.92640625 623.662109375 191.2975Q624.107421875 191.7428125 624.775390625 191.557265625Q625.369140625 191.408828125 626.0 191.408828125Q628.00390625 191.4459375 629.376953125 192.781875Q630.712890625 194.154921875 630.75 196.158828125V197.0865625Q630.75 198.49671875 630.6015625 199.869765625Q630.564453125 200.315078125 630.82421875 200.611953125Q631.046875 200.908828125 631.4921875 200.908828125Q632.197265625 200.87171875 632.345703125 200.166640625Q632.53125 198.64515625 632.53125 197.0865625V196.158828125Q632.45703125 193.375625 630.638671875 191.557265625Q628.783203125 189.701796875 626.0 189.627578125ZM622.103515625 192.188125Q621.806640625 191.89125 621.47265625 191.854140625Q621.1015625 191.854140625 620.841796875 192.151015625Q619.505859375 193.858046875 619.46875 196.158828125V197.0865625Q619.46875 198.4225 619.171875 199.7584375Q619.09765625 200.20375 619.357421875 200.537734375Q619.6171875 200.908828125 620.0625 200.908828125Q620.693359375 200.87171875 620.87890625 200.27796875Q621.25 198.682265625 621.25 197.0865625V196.158828125Q621.287109375 194.63734375 622.103515625 193.44984375Q622.51171875 192.781875 622.103515625 192.188125ZM626.0 192.596328125Q624.478515625 192.6334375 623.4765625 193.635390625Q622.474609375 194.63734375 622.4375 196.158828125V197.0865625Q622.4375 199.09046875 621.91796875 201.02015625Q621.84375 201.428359375 622.06640625 201.76234375Q622.2890625 202.096328125 622.734375 202.096328125Q623.291015625 202.05921875 623.4765625 201.5396875Q624.0703125 199.350234375 624.0703125 197.0865625V196.158828125Q624.107421875 195.342421875 624.626953125 194.78578125Q625.18359375 194.26625 626.0 194.229140625Q626.81640625 194.26625 627.373046875 194.78578125Q627.892578125 195.342421875 627.9296875 196.158828125V197.0865625Q627.9296875 199.09046875 627.55859375 201.094375Q627.484375 201.502578125 627.70703125 201.799453125Q627.966796875 202.096328125 628.337890625 202.096328125Q628.96875 202.05921875 629.1171875 201.46546875Q629.5625 199.313125 629.5625 197.0865625V196.158828125Q629.525390625 194.63734375 628.5234375 193.635390625Q627.521484375 192.6334375 626.0 192.596328125ZM626.890625 196.158828125Q626.81640625 195.342421875 626.0 195.268203125Q625.18359375 195.342421875 625.109375 196.158828125V197.0865625Q625.109375 200.463515625 623.921875 203.580703125L623.69921875 204.13734375Q623.4765625 204.95375 624.181640625 205.287734375Q624.998046875 205.510390625 625.33203125 204.8053125L625.5546875 204.2115625Q626.890625 200.760390625 626.890625 197.0865625V196.158828125Z" fill="#37E0C8"/>
+</g>
+<text x="662" y="198" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#F5F5F5" text-anchor="start">SHA256 checksums</text>
+<text x="662" y="220" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#9D9D9D" text-anchor="start">SHA256SUMS.txt in every release</text>
+<rect x="608.5" y="244.5" width="35" height="35" rx="8.5" fill="#16403A" stroke="#2B5A54" stroke-width="1"/>
+<g class="trust-icon-2">
+  <path d="M623.03125 257.84375V259.625V257.84375V259.625H628.96875V257.84375Q628.931640625 256.58203125 628.115234375 255.728515625Q627.26171875 254.912109375 626.0 254.875Q624.73828125 254.912109375 623.884765625 255.728515625Q623.068359375 256.58203125 623.03125 257.84375ZM620.65625 259.625V257.84375V259.625V257.84375Q620.73046875 255.580078125 622.21484375 254.05859375Q623.736328125 252.57421875 626.0 252.5Q628.263671875 252.57421875 629.78515625 254.05859375Q631.26953125 255.580078125 631.34375 257.84375V259.625H631.9375Q632.939453125 259.662109375 633.607421875 260.330078125Q634.275390625 260.998046875 634.3125 262.0V269.125Q634.275390625 270.126953125 633.607421875 270.794921875Q632.939453125 271.462890625 631.9375 271.5H620.0625Q619.060546875 271.462890625 618.392578125 270.794921875Q617.724609375 270.126953125 617.6875 269.125V262.0Q617.724609375 260.998046875 618.392578125 260.330078125Q619.060546875 259.662109375 620.0625 259.625H620.65625Z" fill="#37E0C8"/>
+</g>
+<text x="662" y="264" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#F5F5F5" text-anchor="start">No telemetry, no account</text>
+<text x="662" y="286" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#9D9D9D" text-anchor="start">Model calls stay on 127.0.0.1</text>
+<rect x="608.5" y="310.5" width="35" height="35" rx="8.5" fill="#16403A" stroke="#2B5A54" stroke-width="1"/>
+<g class="trust-icon-3">
+  <path d="M628.708984375 318.537109375Q628.2265625 318.42578125 627.78125 318.6484375Q627.373046875 318.87109375 627.224609375 319.353515625L622.474609375 335.978515625Q622.36328125 336.4609375 622.5859375 336.90625Q622.80859375 337.314453125 623.291015625 337.462890625Q623.7734375 337.57421875 624.21875 337.3515625Q624.626953125 337.12890625 624.775390625 336.646484375L629.525390625 320.021484375Q629.63671875 319.5390625 629.4140625 319.09375Q629.19140625 318.685546875 628.708984375 318.537109375ZM631.677734375 322.990234375Q631.34375 323.361328125 631.34375 323.84375Q631.34375 324.326171875 631.677734375 324.697265625L635.017578125 328.0L631.677734375 331.302734375Q631.34375 331.673828125 631.34375 332.15625Q631.34375 332.638671875 631.677734375 333.009765625Q632.048828125 333.34375 632.53125 333.34375Q633.013671875 333.34375 633.384765625 333.009765625L637.541015625 328.853515625Q637.875 328.482421875 637.875 328.0Q637.875 327.517578125 637.541015625 327.146484375L633.384765625 322.990234375Q633.013671875 322.65625 632.53125 322.65625Q632.048828125 322.65625 631.677734375 322.990234375ZM620.322265625 322.990234375Q619.951171875 322.65625 619.46875 322.65625Q618.986328125 322.65625 618.615234375 322.990234375L614.458984375 327.146484375Q614.125 327.517578125 614.125 328.0Q614.125 328.482421875 614.458984375 328.853515625L618.615234375 333.009765625Q618.986328125 333.34375 619.46875 333.34375Q619.951171875 333.34375 620.322265625 333.009765625Q620.65625 332.638671875 620.65625 332.15625Q620.65625 331.673828125 620.322265625 331.302734375L616.982421875 328.0L620.322265625 324.697265625Q620.65625 324.326171875 620.65625 323.84375Q620.65625 323.361328125 620.322265625 322.990234375Z" fill="#37E0C8"/>
+</g>
+<text x="662" y="330" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#F5F5F5" text-anchor="start">Build it yourself</text>
+<text x="662" y="352" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#9D9D9D" text-anchor="start">Same setup from source with one script</text>
+</svg>

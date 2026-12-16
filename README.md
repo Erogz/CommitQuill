@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://erogz.github.io/CommitQuill/"><img src="docs/banner.png" alt="CommitQuill" /></a>
+  <a href="https://erogz.github.io/CommitQuill/"><img src="docs/banner.svg" alt="CommitQuill" /></a>
 </p>
 
 <p align="center">
@@ -14,7 +14,7 @@
   <img src="https://img.shields.io/badge/license-MIT-2ea043?style=flat-square" alt="MIT" />
 </p>
 
-## <sub><img src="docs/icons/quill.png" width="24" height="24" alt="" align="top" /></sub> What is CommitQuill?
+## <sub><img src="docs/icons/quill.svg" width="24" height="24" alt="" align="top" /></sub> What is CommitQuill?
 
 **CommitQuill is a small Windows 11 and Linux tray app that writes commit messages from your git diff with a local model server.**
 
@@ -22,17 +22,17 @@ It is for developers who want a quick, clean Conventional Commits message withou
 
 The short version, with the app window, message examples and the measured numbers, is at **[erogz.github.io/CommitQuill](https://erogz.github.io/CommitQuill/)**.
 
-- <img src="docs/icons/monitor.png" width="20" height="20" alt="" align="absmiddle" /> **Native desktop.** Rust and Slint on Windows 11 and Linux. No WebView, no Electron, no background timers.
-- <img src="docs/icons/lock.png" width="20" height="20" alt="" align="absmiddle" /> **Local by design.** Model requests go to local servers on `127.0.0.1`. One HTTPS request checks GitHub Releases for updates; the Store build skips it.
-- <img src="docs/icons/keyboard.png" width="20" height="20" alt="" align="absmiddle" /> **One shortcut.** `Ctrl+Alt+G` opens the panel anywhere.
-- <img src="docs/icons/quill.png" width="20" height="20" alt="" align="absmiddle" /> **Fits the workflow.** Works with a terminal, another editor, GitHub Desktop, or a folder that has no git repository yet.
-- <img src="docs/icons/target.png" width="20" height="20" alt="" align="absmiddle" /> **Your choice of style.** A strict 50/72 message or a detailed message with optional emoji.
+- <img src="docs/icons/monitor.svg" width="20" height="20" alt="" align="absmiddle" /> **Native desktop.** Rust and Slint on Windows 11 and Linux. No WebView, no Electron, no background timers.
+- <img src="docs/icons/lock.svg" width="20" height="20" alt="" align="absmiddle" /> **Local by design.** Model requests go to local servers on `127.0.0.1`. One HTTPS request checks GitHub Releases for updates; the Store build skips it.
+- <img src="docs/icons/keyboard.svg" width="20" height="20" alt="" align="absmiddle" /> **One shortcut.** `Ctrl+Alt+G` opens the panel anywhere.
+- <img src="docs/icons/quill.svg" width="20" height="20" alt="" align="absmiddle" /> **Fits the workflow.** Works with a terminal, another editor, GitHub Desktop, or a folder that has no git repository yet.
+- <img src="docs/icons/target.svg" width="20" height="20" alt="" align="absmiddle" /> **Your choice of style.** A strict 50/72 message or a detailed message with optional emoji.
 
-## <sub><img src="docs/icons/play.png" width="24" height="24" alt="" align="top" /></sub> Video
+## <sub><img src="docs/icons/play.svg" width="24" height="24" alt="" align="top" /></sub> Video
 
 https://github.com/user-attachments/assets/74d1bead-f45f-44dd-a97a-e936be146600
 
-## <sub><img src="docs/icons/download.png" width="24" height="24" alt="" align="top" /></sub> Install
+## <sub><img src="docs/icons/download.svg" width="24" height="24" alt="" align="top" /></sub> Install
 
 On Windows, install from the [Microsoft Store](https://apps.microsoft.com/detail/9NF2CWT604ZB), or run the setup file below. The Store build is signed, updates through the Store, and skips the GitHub update check.
 
@@ -77,7 +77,7 @@ Then start CommitQuill from the app grid and pick a project folder the same way.
 
 The `Ctrl+Alt+G` shortcut is registered through the desktop portal on Wayland, so the system asks for permission once. Start the app from the app menu, not from a terminal: a process started from a shell has no desktop identity, and the portal refuses the shortcut. The app shows a footer note when that happens. Ubuntu 25.10 and newer only ship a Wayland session, because Xorg was removed upstream.
 
-## <sub><img src="docs/icons/pull-request.png" width="24" height="24" alt="" align="top" /></sub> Contributing
+## <sub><img src="docs/icons/pull-request.svg" width="24" height="24" alt="" align="top" /></sub> Contributing
 
 Issues and focused pull requests are welcome. Please open an issue before a larger pull request so the scope is clear.
 
@@ -98,10 +98,10 @@ Before opening a pull request:
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the full guide, and [SECURITY.md](SECURITY.md) for private vulnerability reporting.
 
-## <sub><img src="docs/icons/shield.png" width="24" height="24" alt="" align="top" /></sub> Trust and safety
+## <sub><img src="docs/icons/shield.svg" width="24" height="24" alt="" align="top" /></sub> Trust and safety
 
 <p align="center">
-  <img src="docs/trust.png" width="980" alt="Trust and safety: 0 of 93 VirusTotal engines flagged the setup, the Store build is signed by Microsoft, every release ships SHA256 checksums, and there is no telemetry" />
+  <img src="docs/trust.svg" width="980" alt="Trust and safety: 0 of 93 VirusTotal engines flagged the setup, the Store build is signed by Microsoft, every release ships SHA256 checksums, and there is no telemetry" />
 </p>
 
 The Windows download for 1.15.0 was scanned on [VirusTotal](https://www.virustotal.com/gui/url/f2ecc130baa132ec918fe69235d5e3e0b71a2d1117127fb9e5680a19a7fc6cf8): **0 of 93 engines** flagged it.
@@ -114,30 +114,30 @@ The Windows download for 1.15.0 was scanned on [VirusTotal](https://www.virustot
 
 SHA256 of `CommitQuill-1.15.0-setup.exe`: `A7DDDD1841005149AFA96FDC6B4D69D18100523EF4061FBC9498DA03C989AAE9`
 
-## <sub><img src="docs/icons/sparkles.png" width="24" height="24" alt="" align="top" /></sub> What it does
+## <sub><img src="docs/icons/sparkles.svg" width="24" height="24" alt="" align="top" /></sub> What it does
 
 <p align="center">
-  <img src="docs/what-it-does.png" width="980" alt="CommitQuill feature overview: shortcut, local model, message rules, progress, timeline, and languages" />
+  <img src="docs/what-it-does.svg" width="980" alt="CommitQuill feature overview: shortcut, local model, message rules, progress, timeline, and languages" />
 </p>
 
-- <img src="docs/icons/monitor.png" width="20" height="20" alt="" align="absmiddle" /> Tray icon and a global `Ctrl+Alt+G` shortcut.
-- <img src="docs/icons/rocket.png" width="20" height="20" alt="" align="absmiddle" /> First-run guide with one clear project folder action. No sample data.
-- <img src="docs/icons/folder.png" width="20" height="20" alt="" align="absmiddle" /> Full-width project selector in a custom Windows title bar.
-- <img src="docs/icons/square-pen.png" width="20" height="20" alt="" align="absmiddle" /> Commit composer that grows with the message. No inner scrollbar.
-- <img src="docs/icons/bars.png" width="20" height="20" alt="" align="absmiddle" /> Live generation stages, elapsed time, and a percentage bar that finishes with a check mark.
-- <img src="docs/icons/list.png" width="20" height="20" alt="" align="absmiddle" /> Changed-file list with VS Code-style status colors. Files and recent commits refresh by themselves after edits and git commits.
-- <img src="docs/icons/clock.png" width="20" height="20" alt="" align="absmiddle" /> Recent commits timeline with hash and relative time. The section starts closed and opens from its header.
-- <img src="docs/icons/package.png" width="20" height="20" alt="" align="absmiddle" /> First-commit support for untracked files and folders that are not git repositories yet.
-- <img src="docs/icons/chip.png" width="20" height="20" alt="" align="absmiddle" /> Local model server picker with auto-detect, plus online, missing-model, empty, and offline states. Auto picks the server that has your selected model.
-- <img src="docs/icons/play.png" width="20" height="20" alt="" align="absmiddle" /> `Start Ollama` on the setup screen when Ollama is installed but stopped. The app runs `ollama serve` and refreshes itself when the server answers.
-- <img src="docs/icons/plug.png" width="20" height="20" alt="" align="absmiddle" /> The footer model button shows the active server next to the model.
-- <img src="docs/icons/bell.png" width="20" height="20" alt="" align="absmiddle" /> A footer badge appears when a newer GitHub release is available. The check can be turned off in settings.
-- <img src="docs/icons/text-lines.png" width="20" height="20" alt="" align="absmiddle" /> 50/72 and Detailed message styles.
-- <img src="docs/icons/globe.png" width="20" height="20" alt="" align="absmiddle" /> Five languages for the interface and the commit message, set separately: English, Turkish, German, Spanish, and French.
-- <img src="docs/icons/gear.png" width="20" height="20" alt="" align="absmiddle" /> General settings from the title bar gear or `Ctrl+,`.
-- <img src="docs/icons/copy.png" width="20" height="20" alt="" align="absmiddle" /> One-click copy.
+- <img src="docs/icons/monitor.svg" width="20" height="20" alt="" align="absmiddle" /> Tray icon and a global `Ctrl+Alt+G` shortcut.
+- <img src="docs/icons/rocket.svg" width="20" height="20" alt="" align="absmiddle" /> First-run guide with one clear project folder action. No sample data.
+- <img src="docs/icons/folder.svg" width="20" height="20" alt="" align="absmiddle" /> Full-width project selector in a custom Windows title bar.
+- <img src="docs/icons/square-pen.svg" width="20" height="20" alt="" align="absmiddle" /> Commit composer that grows with the message. No inner scrollbar.
+- <img src="docs/icons/bars.svg" width="20" height="20" alt="" align="absmiddle" /> Live generation stages, elapsed time, and a percentage bar that finishes with a check mark.
+- <img src="docs/icons/list.svg" width="20" height="20" alt="" align="absmiddle" /> Changed-file list with VS Code-style status colors. Files and recent commits refresh by themselves after edits and git commits.
+- <img src="docs/icons/clock.svg" width="20" height="20" alt="" align="absmiddle" /> Recent commits timeline with hash and relative time. The section starts closed and opens from its header.
+- <img src="docs/icons/package.svg" width="20" height="20" alt="" align="absmiddle" /> First-commit support for untracked files and folders that are not git repositories yet.
+- <img src="docs/icons/chip.svg" width="20" height="20" alt="" align="absmiddle" /> Local model server picker with auto-detect, plus online, missing-model, empty, and offline states. Auto picks the server that has your selected model.
+- <img src="docs/icons/play.svg" width="20" height="20" alt="" align="absmiddle" /> `Start Ollama` on the setup screen when Ollama is installed but stopped. The app runs `ollama serve` and refreshes itself when the server answers.
+- <img src="docs/icons/plug.svg" width="20" height="20" alt="" align="absmiddle" /> The footer model button shows the active server next to the model.
+- <img src="docs/icons/bell.svg" width="20" height="20" alt="" align="absmiddle" /> A footer badge appears when a newer GitHub release is available. The check can be turned off in settings.
+- <img src="docs/icons/text-lines.svg" width="20" height="20" alt="" align="absmiddle" /> 50/72 and Detailed message styles.
+- <img src="docs/icons/globe.svg" width="20" height="20" alt="" align="absmiddle" /> Five languages for the interface and the commit message, set separately: English, Turkish, German, Spanish, and French.
+- <img src="docs/icons/gear.svg" width="20" height="20" alt="" align="absmiddle" /> General settings from the title bar gear or `Ctrl+,`.
+- <img src="docs/icons/copy.svg" width="20" height="20" alt="" align="absmiddle" /> One-click copy.
 
-## <sub><img src="docs/icons/ruler.png" width="24" height="24" alt="" align="top" /></sub> Message rules
+## <sub><img src="docs/icons/ruler.svg" width="24" height="24" alt="" align="top" /></sub> Message rules
 
 ### 50/72
 
@@ -157,7 +157,7 @@ Types and scopes are normalized: uppercase is lowercased, spaces become hyphens,
 
 A `docs` subject is retried when the diff also changes code, and a scope that only repeats the repository name is dropped before the message is shown.
 
-## <sub><img src="docs/icons/image.png" width="24" height="24" alt="" align="top" /></sub> Screenshots
+## <sub><img src="docs/icons/image.svg" width="24" height="24" alt="" align="top" /></sub> Screenshots
 
 <p align="center">
   <img src="docs/screenshot.png" width="700" alt="CommitQuill source control panel" />
@@ -167,25 +167,25 @@ A `docs` subject is retried when the diff also changes code, and a scope that on
   <img src="docs/generating.png" width="700" alt="CommitQuill generating a message" />
 </p>
 
-## <sub><img src="docs/icons/workflow.png" width="24" height="24" alt="" align="top" /></sub> How it works
+## <sub><img src="docs/icons/workflow.svg" width="24" height="24" alt="" align="top" /></sub> How it works
 
 <p align="center">
-  <img src="docs/how-it-works.png" width="940" alt="CommitQuill pipeline: git diff, context builder, local model, validator, copy or commit" />
+  <img src="docs/how-it-works.svg" width="940" alt="CommitQuill pipeline: git diff, context builder, local model, validator, copy or commit" />
 </p>
 
 The validator accepts Conventional Commits, strips code fences, normalizes the scope, and checks the selected character rules. If the first result is invalid, the request is repeated once with the validation error. A second failure is returned as an error.
 
-## <sub><img src="docs/icons/bolt.png" width="24" height="24" alt="" align="top" /></sub> Performance
+## <sub><img src="docs/icons/bolt.svg" width="24" height="24" alt="" align="top" /></sub> Performance
 
 Measured on the target Windows 11 machine with the Release build:
 
 <p align="center">
-  <img src="docs/performance.png" width="940" alt="CommitQuill memory, startup, and idle CPU against its budgets" />
+  <img src="docs/performance.svg" width="940" alt="CommitQuill memory, startup, and idle CPU against its budgets" />
 </p>
 
 The software renderer keeps the binary small and avoids a WebView process tree.
 
-## <sub><img src="docs/icons/wrench.png" width="24" height="24" alt="" align="top" /></sub> Build from source
+## <sub><img src="docs/icons/wrench.svg" width="24" height="24" alt="" align="top" /></sub> Build from source
 
 Requirements:
 
@@ -214,7 +214,7 @@ cargo build --release
 
 `sh packaging/build-linux.sh` builds a `.deb`, a `.rpm`, a `.tar.gz` and an `.AppImage` into `dist/`. The script needs `rpmbuild` for the RPM and `mksquashfs` for the AppImage (`sudo apt install rpm squashfs-tools`).
 
-## <sub><img src="docs/icons/sliders.png" width="24" height="24" alt="" align="top" /></sub> Usage
+## <sub><img src="docs/icons/sliders.svg" width="24" height="24" alt="" align="top" /></sub> Usage
 
 | Action | How |
 | --- | --- |
@@ -234,7 +234,7 @@ cargo build --release
 
 The app remembers the last project folder in its settings file.
 
-## <sub><img src="docs/icons/gear.png" width="24" height="24" alt="" align="top" /></sub> Settings
+## <sub><img src="docs/icons/gear.svg" width="24" height="24" alt="" align="top" /></sub> Settings
 
 Open settings with the gear in the title bar or `Ctrl+,`. Every change is saved as soon as you make it.
 
@@ -250,7 +250,7 @@ Open settings with the gear in the title bar or `Ctrl+,`. Every change is saved 
 | Model server | Where the prompt is sent. `Auto` probes every local server and picks the one that serves the selected model, falling back to Ollama. |
 | Check for updates | One request to GitHub Releases at startup. Turn it off and the app makes no network request at all. |
 
-## <sub><img src="docs/icons/braces.png" width="24" height="24" alt="" align="top" /></sub> Configuration
+## <sub><img src="docs/icons/braces.svg" width="24" height="24" alt="" align="top" /></sub> Configuration
 
 Settings live in `%APPDATA%\CommitQuill\settings.json` on Windows and `~/.local/share/CommitQuill/settings.json` on Linux:
 
@@ -275,7 +275,7 @@ Settings live in `%APPDATA%\CommitQuill\settings.json` on Windows and `~/.local/
 - `CheckUpdates`: `true` asks GitHub Releases for the latest version at startup. `false` skips the request.
 - `Model`: any model exposed by the selected local server.
 
-## <sub><img src="docs/icons/lock.png" width="24" height="24" alt="" align="top" /></sub> Privacy
+## <sub><img src="docs/icons/lock.svg" width="24" height="24" alt="" align="top" /></sub> Privacy
 
 - The only model requests go to local servers on `127.0.0.1`: Ollama `11434`, LM Studio `1234`, Jan `1337`, KoboldCpp `5001`, llama.cpp `8080`.
 - At startup the app checks GitHub Releases once for a newer version. The request goes to `api.github.com` and sends no personal data. The Microsoft Store build skips this check.
@@ -283,18 +283,18 @@ Settings live in `%APPDATA%\CommitQuill\settings.json` on Windows and `~/.local/
 - No analytics, crash reporting, or update checks.
 - No account, API key, or cloud fallback.
 
-## <sub><img src="docs/icons/folder.png" width="24" height="24" alt="" align="top" /></sub> Repository layout
+## <sub><img src="docs/icons/folder.svg" width="24" height="24" alt="" align="top" /></sub> Repository layout
 
 ```text
 rust/CommitQuill/    Rust + Slint application
 docs/                Logo, banner, screenshots, and attribution assets
 ```
 
-## <sub><img src="docs/icons/mark.png" width="24" height="24" alt="" align="top" /></sub> Logo
+## <sub><img src="docs/icons/mark.svg" width="24" height="24" alt="" align="top" /></sub> Logo
 
 The app icon and primary logo are the teal circle with a cream C: [docs/logo.png](docs/logo.png). A raw transparent alternate is available in [black](docs/logo-raw-black.png).
 
-## <sub><img src="docs/icons/file-text.png" width="24" height="24" alt="" align="top" /></sub> License
+## <sub><img src="docs/icons/file-text.svg" width="24" height="24" alt="" align="top" /></sub> License
 
 [MIT](LICENSE)
 

@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="660" viewBox="0 0 1400 660">
+<!-- Feature grid. Icon tile parts follow the top-level drawing order. -->
+<style>
+@media (prefers-reduced-motion: no-preference) {
+@keyframes what-pt-0 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(0.9px, -3.6px); opacity: 0.52; }
+  68% { transform: translate(1.68px, -6.72px); opacity: 0.41; }
+  88% { opacity: 0; }
+}
+.what-pt-0 { animation: what-pt-0 8.2s ease-in-out 0.6s infinite; }
+@keyframes what-pt-1 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-1.35px, -7.2px); opacity: 0.4; }
+  68% { transform: translate(-2.52px, -13.44px); opacity: 0.31; }
+  88% { opacity: 0; }
+}
+.what-pt-1 { animation: what-pt-1 9.2s ease-in-out 1.8s infinite; }
+@keyframes what-pt-2 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-0.9px, -4.05px); opacity: 0.48; }
+  68% { transform: translate(-1.68px, -7.56px); opacity: 0.37; }
+  88% { opacity: 0; }
+}
+.what-pt-2 { animation: what-pt-2 8.8s ease-in-out 3s infinite; }
+@keyframes what-pt-3 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-3.15px, -4.5px); opacity: 0.38; }
+  68% { transform: translate(-5.88px, -8.4px); opacity: 0.3; }
+  88% { opacity: 0; }
+}
+.what-pt-3 { animation: what-pt-3 11.8s ease-in-out 1.4s infinite; }
+@keyframes what-pt-4 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(3.15px, -4.5px); opacity: 0.36; }
+  68% { transform: translate(5.88px, -8.4px); opacity: 0.28; }
+  88% { opacity: 0; }
+}
+.what-pt-4 { animation: what-pt-4 12.4s ease-in-out 2.8s infinite; }
+@keyframes what-pt-5 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(1.8px, -8.1px); opacity: 0.38; }
+  68% { transform: translate(3.36px, -15.12px); opacity: 0.3; }
+  88% { opacity: 0; }
+}
+.what-pt-5 { animation: what-pt-5 9.6s ease-in-out 4s infinite; }
+@keyframes what-pt-6 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(0.9px, -3.6px); opacity: 0.5; }
+  68% { transform: translate(1.68px, -6.72px); opacity: 0.39; }
+  88% { opacity: 0; }
+}
+.what-pt-6 { animation: what-pt-6 8.6s ease-in-out 1.1s infinite; }
+@keyframes what-pt-7 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-0.9px, -4.05px); opacity: 0.5; }
+  68% { transform: translate(-1.68px, -7.56px); opacity: 0.39; }
+  88% { opacity: 0; }
+}
+.what-pt-7 { animation: what-pt-7 9s ease-in-out 2.2s infinite; }
+@keyframes what-pt-8 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(0.9px, -3.6px); opacity: 0.46; }
+  68% { transform: translate(1.68px, -6.72px); opacity: 0.36; }
+  88% { opacity: 0; }
+}
+.what-pt-8 { animation: what-pt-8 7.8s ease-in-out 4.2s infinite; }
+@keyframes what-pt-9 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(1.35px, -7.2px); opacity: 0.4; }
+  68% { transform: translate(2.52px, -13.44px); opacity: 0.31; }
+  88% { opacity: 0; }
+}
+.what-pt-9 { animation: what-pt-9 8.8s ease-in-out 0.4s infinite; }
+@keyframes what-pt-10 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-1.35px, -7.2px); opacity: 0.38; }
+  68% { transform: translate(-2.52px, -13.44px); opacity: 0.3; }
+  88% { opacity: 0; }
+}
+.what-pt-10 { animation: what-pt-10 9.4s ease-in-out 3.4s infinite; }
+@keyframes what-pt-11 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(1.35px, -7.65px); opacity: 0.4; }
+  68% { transform: translate(2.52px, -14.28px); opacity: 0.31; }
+  88% { opacity: 0; }
+}
+.what-pt-11 { animation: what-pt-11 8.4s ease-in-out 1.6s infinite; }
+@keyframes what-pt-12 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-1.35px, -8.1px); opacity: 0.4; }
+  68% { transform: translate(-2.52px, -15.12px); opacity: 0.31; }
+  88% { opacity: 0; }
+}
+.what-pt-12 { animation: what-pt-12 9.8s ease-in-out 2.5s infinite; }
+@keyframes what-pt-13 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-2.7px, -4.5px); opacity: 0.36; }
+  68% { transform: translate(-5.04px, -8.4px); opacity: 0.28; }
+  88% { opacity: 0; }
+}
+.what-pt-13 { animation: what-pt-13 11.6s ease-in-out 3.6s infinite; }
+@keyframes card-sweep {
+  0% { transform: translateX(0); opacity: 0; }
+  54% { transform: translateX(290px); opacity: 0; }
+  58% { opacity: 1; }
+  74% { opacity: 1; }
+  78% { transform: translateX(430px); opacity: 0; }
+  100% { transform: translateX(430px); opacity: 0; }
+}
+@keyframes icon-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.2px); }
+}
+@keyframes icon-sway {
+  0%, 100% { transform: rotate(-3.5deg); }
+  50% { transform: rotate(3.5deg); }
+}
+@keyframes icon-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.86; }
+  50% { transform: scale(1.045); opacity: 1; }
+}
+@keyframes icon-write {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  30% { transform: translate(0.7px, -0.5px) rotate(-5deg); }
+  65% { transform: translate(-0.5px, 0.4px) rotate(4deg); }
+}
+@keyframes icon-nudge {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(0.9px); }
+}
+@keyframes node-twinkle {
+  0%, 100% { opacity: 0.72; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+.art-key { animation: icon-bob 4.4s ease-in-out 0s infinite; }
+.art-folder { animation: icon-sway 5.0s ease-in-out 0.2s infinite; transform-box: fill-box; transform-origin: center; }
+.art-chip { animation: icon-pulse 4.6s ease-in-out 0.35s infinite; transform-box: fill-box; transform-origin: center; }
+.art-pen { animation: icon-write 4.2s ease-in-out 0.1s infinite; transform-box: fill-box; transform-origin: center; }
+.art-bar-1 { animation: icon-bob 4.2s ease-in-out 0s infinite; }
+.art-bar-2 { animation: icon-bob 4.2s ease-in-out 0.18s infinite; }
+.art-bar-3 { animation: icon-bob 4.2s ease-in-out 0.36s infinite; }
+.art-copy-front { animation: icon-nudge 4.0s ease-in-out 0.2s infinite; }
+.art-globe { animation: icon-sway 6.0s ease-in-out 0.3s infinite; transform-box: fill-box; transform-origin: center; }
+.art-node-1 { animation: node-twinkle 4.8s ease-in-out 0s infinite; transform-box: fill-box; transform-origin: center; }
+.art-node-2 { animation: node-twinkle 4.8s ease-in-out 0.35s infinite; transform-box: fill-box; transform-origin: center; }
+.art-node-3 { animation: node-twinkle 4.8s ease-in-out 0.7s infinite; transform-box: fill-box; transform-origin: center; }
+.sweep-0 { animation: card-sweep 7.2s linear 1s infinite; }
+.sweep-1 { animation: card-sweep 7.2s linear 1.32s infinite; }
+.sweep-2 { animation: card-sweep 7.2s linear 1.64s infinite; }
+.sweep-3 { animation: card-sweep 7.2s linear 1.96s infinite; }
+.sweep-4 { animation: card-sweep 7.2s linear 2.28s infinite; }
+.sweep-5 { animation: card-sweep 7.2s linear 2.6s infinite; }
+.sweep-6 { animation: card-sweep 7.2s linear 2.92s infinite; }
+.sweep-7 { animation: card-sweep 7.2s linear 3.24s infinite; }
+}
+</style>
+<defs>
+<radialGradient id="what-bokeh" cx="0.5" cy="0.5" r="0.5">
+  <stop offset="0" stop-color="#37E0C8" stop-opacity="0.3"/>
+  <stop offset="1" stop-color="#37E0C8" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="what-sweep-grad" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#EAFFFB" stop-opacity="0"/>
+  <stop offset="0.5" stop-color="#EAFFFB" stop-opacity="0.14"/>
+  <stop offset="1" stop-color="#EAFFFB" stop-opacity="0"/>
+</linearGradient>
+<clipPath id="what-card-0"><rect x="44" y="156" width="313" height="200" rx="16"/></clipPath>
+<clipPath id="what-card-1"><rect x="377" y="156" width="313" height="200" rx="16"/></clipPath>
+<clipPath id="what-card-2"><rect x="710" y="156" width="313" height="200" rx="16"/></clipPath>
+<clipPath id="what-card-3"><rect x="1043" y="156" width="313" height="200" rx="16"/></clipPath>
+<clipPath id="what-card-4"><rect x="44" y="376" width="313" height="200" rx="16"/></clipPath>
+<clipPath id="what-card-5"><rect x="377" y="376" width="313" height="200" rx="16"/></clipPath>
+<clipPath id="what-card-6"><rect x="710" y="376" width="313" height="200" rx="16"/></clipPath>
+<clipPath id="what-card-7"><rect x="1043" y="376" width="313" height="200" rx="16"/></clipPath>
+</defs>
+<g aria-hidden="true">
+  <g class="what-pt-0" opacity="0"><polygon points="742,45.5 742.7,47.3 744.5,48 742.7,48.7 742,50.5 741.3,48.7 739.5,48 741.3,47.3" fill="#37E0C8"/></g>
+  <g class="what-pt-1" opacity="0"><circle cx="912" cy="40" r="1.8" fill="#37E0C8"/></g>
+  <g class="what-pt-2" opacity="0"><polygon points="1272,57.8 1272.62,59.38 1274.2,60 1272.62,60.62 1272,62.2 1271.38,60.62 1269.8,60 1271.38,59.38" fill="#37E0C8"/></g>
+  <g class="what-pt-3" opacity="0"><circle cx="1332" cy="126" r="22" fill="url(#what-bokeh)"/></g>
+  <g class="what-pt-4" opacity="0"><circle cx="700" cy="620" r="20" fill="url(#what-bokeh)"/></g>
+  <g class="what-pt-5" opacity="0"><circle cx="1290" cy="610" r="1.6" fill="#37E0C8"/></g>
+  <g class="what-pt-6" opacity="0"><polygon points="560,41.9 560.59,43.41 562.1,44 560.59,44.59 560,46.1 559.41,44.59 557.9,44 559.41,43.41" fill="#37E0C8"/></g>
+  <g class="what-pt-7" opacity="0"><polygon points="1080,41.6 1080.67,43.33 1082.4,44 1080.67,44.67 1080,46.4 1079.33,44.67 1077.6,44 1079.33,43.33" fill="#37E0C8"/></g>
+  <g class="what-pt-8" opacity="0"><polygon points="1320,56.1 1320.53,57.47 1321.9,58 1320.53,58.53 1320,59.9 1319.47,58.53 1318.1,58 1319.47,57.47" fill="#37E0C8"/></g>
+  <g class="what-pt-9" opacity="0"><circle cx="640" cy="58" r="1.7" fill="#37E0C8"/></g>
+  <g class="what-pt-10" opacity="0"><circle cx="1000" cy="56" r="1.6" fill="#37E0C8"/></g>
+  <g class="what-pt-11" opacity="0"><circle cx="920" cy="632" r="1.6" fill="#37E0C8"/></g>
+  <g class="what-pt-12" opacity="0"><circle cx="1100" cy="632" r="1.7" fill="#37E0C8"/></g>
+  <g class="what-pt-13" opacity="0"><circle cx="1330" cy="598" r="16" fill="url(#what-bokeh)"/></g>
+</g>
+<text x="44" y="51" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="600" fill="#8A8A8A" text-anchor="start">WHAT IT DOES</text>
+<text x="44" y="101" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" fill="#37E0C8" text-anchor="start">One shortcut. Clean commits. Zero cloud.</text>
+<text x="44" y="131" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#9D9D9D" text-anchor="start">Everything CommitQuill does, without leaving your machine.</text>
+<g class="what-card what-card-0">
+  <rect x="45" y="157" width="311" height="198" rx="15" fill="#252526" stroke="#333333" stroke-width="2"/>
+  <g clip-path="url(#what-card-0)" aria-hidden="true">
+    <g class="sweep-0" opacity="0">
+      <g transform="translate(-66 116) skewX(-18)">
+        <rect x="0" y="0" width="72" height="360" fill="url(#what-sweep-grad)"/>
+      </g>
+    </g>
+  </g>
+  <rect x="65" y="177" width="38" height="38" rx="9" fill="#0F3A35" stroke="#2B5A54" stroke-width="2"/>
+<g class="art-key">
+  <rect x="74" y="189" width="20" height="16" rx="4" fill="none" stroke="#37E0C8" stroke-width="2"/>
+  <text x="84" y="202.5" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#37E0C8" text-anchor="middle">G</text>
+  <polyline points="79,184 84,180 89,184" fill="none" stroke="#37E0C8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+</g>
+  <text x="64" y="255" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700" fill="#F5F5F5" text-anchor="start">One shortcut</text>
+  <text x="64" y="280" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="400" fill="#9D9D9D" text-anchor="start">Ctrl+Alt+G opens the panel from any</text>
+  <text x="64" y="301" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="400" fill="#9D9D9D" text-anchor="start">app.</text>
+</g>
+<g class="what-card what-card-1">
+  <rect x="378" y="157" width="311" height="198" rx="15" fill="#252526" stroke="#333333" stroke-width="2"/>
+  <g clip-path="url(#what-card-1)" aria-hidden="true">
+    <g class="sweep-1" opacity="0">
+      <g transform="translate(267 116) skewX(-18)">
+        <rect x="0" y="0" width="72" height="360" fill="url(#what-sweep-grad)"/>
+      </g>
+    </g>
+  </g>
+  <rect x="398" y="177" width="38" height="38" rx="9" fill="#0F3A35" stroke="#2B5A54" stroke-width="2"/>
+<g class="art-folder">
+  <polyline points="406,190 415,190 418,194 428,194" fill="none" stroke="#37E0C8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+  <rect x="407" y="192" width="20" height="13" rx="2.5" fill="none" stroke="#37E0C8" stroke-width="2"/>
+</g>
+  <text x="397" y="255" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700" fill="#F5F5F5" text-anchor="start">Any project</text>
+  <text x="397" y="280" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="400" fill="#9D9D9D" text-anchor="start">Pick a folder once. CommitQuill</text>
+  <text x="397" y="301" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="400" fill="#9D9D9D" text-anchor="start">remembers it.</text>
+</g>
+<g class="what-card what-card-2">
+  <rect x="711" y="157" width="311" height="198" rx="15" fill="#252526" stroke="#333333" stroke-width="2"/>
+  <g clip-path="url(#what-card-2)" aria-hidden="true">
+    <g class="sweep-2" opacity="0">
+      <g transform="translate(600 116) skewX(-18)">
+        <rect x="0" y="0" width="72" height="360" fill="url(#what-sweep-grad)"/>
+      </g>
+    </g>
+  </g>
+  <rect x="731" y="177" width="38" height="38" rx="9" fill="#0F3A35" stroke="#2B5A54" stroke-width="2"/>
+<g class="art-chip">
+  <rect x="743" y="189" width="14" height="14" rx="2.5" fill="none" stroke="#37E0C8" stroke-width="2"/>
+  <rect x="746.5" y="192.5" width="7" height="7" rx="1" fill="none" stroke="#37E0C8" stroke-width="1"/>
+  <line x1="745" y1="188" x2="745" y2="184" stroke="#37E0C8" stroke-width="2"/>
+  <line x1="745" y1="204" x2="745" y2="208" stroke="#37E0C8" stroke-width="2"/>
+  <line x1="742" y1="191" x2="738" y2="191" stroke="#37E0C8" stroke-width="2"/>
+  <line x1="758" y1="191" x2="762" y2="191" stroke="#37E0C8" stroke-width="2"/>
+  <line x1="750" y1="188" x2="750" y2="184" stroke="#37E0C8" stroke-width="2"/>
+  <line x1="750" y1="204" x2="750" y2="208" stroke="#37E0C8" stroke-width="2"/>
+  <line x1="742" y1="196" x2="738" y2="196" stroke="#37E0C8" stroke-width="2"/>
+  <line x1="758" y1="196" x2="762" y2="196" stroke="#37E0C8" stroke-width="2"/>
+  <line x1="755" y1="188" x2="755" y2="184" stroke="#37E0C8" stroke-width="2"/>
+  <line x1="755" y1="204" x2="755" y2="208" stroke="#37E0C8" stroke-width="2"/>
+  <line x1="742" y1="201" x2="738" y2="201" stroke="#37E0C8" stroke-width="2"/>
+  <line x1="758" y1="201" x2="762" y2="201" stroke="#37E0C8" stroke-width="2"/>
+</g>
+  <text x="730" y="255" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700" fill="#F5F5F5" text-anchor="start">Local model</text>
+  <text x="730" y="280" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="400" fill="#9D9D9D" text-anchor="start">Local servers on 127.0.0.1. No cloud, no</text>
+  <text x="730" y="301" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="400" fill="#9D9D9D" text-anchor="start">account.</text>
+</g>
+<g class="what-card what-card-3">
+  <rect x="1044" y="157" width="311" height="198" rx="15" fill="#252526" stroke="#333333" stroke-width="2"/>
+  <g clip-path="url(#what-card-3)" aria-hidden="true">
+    <g class="sweep-3" opacity="0">
+      <g transform="translate(933 116) skewX(-18)">
+        <rect x="0" y="0" width="72" height="360" fill="url(#what-sweep-grad)"/>
+      </g>
+    </g>
+  </g>
+  <rect x="1064" y="177" width="38" height="38" rx="9" fill="#0F3A35" stroke="#2B5A54" stroke-width="2"/>
+<g class="art-pen">
+  <line x1="1075" y1="204" x2="1090" y2="189" stroke="#37E0C8" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="1091,187 1093,193 1087,189" fill="#37E0C8"/>
+  <line x1="1074" y1="206" x2="1078" y2="206" stroke="#37E0C8" stroke-width="2" stroke-linecap="round"/>
+</g>
+  <text x="1063" y="255" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700" fill="#F5F5F5" text-anchor="start">Your rules</text>
+  <text x="1063" y="280" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="400" fill="#9D9D9D" text-anchor="start">50/72 or a detailed message. Emoji is</text>
+  <text x="1063" y="301" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="400" fill="#9D9D9D" text-anchor="start">optional.</text>
+</g>
+<g class="what-card what-card-4">
+  <rect x="45" y="377" width="311" height="198" rx="15" fill="#252526" stroke="#333333" stroke-width="2"/>
+  <g clip-path="url(#what-card-4)" aria-hidden="true">
+    <g class="sweep-4" opacity="0">
+      <g transform="translate(-66 336) skewX(-18)">
+        <rect x="0" y="0" width="72" height="360" fill="url(#what-sweep-grad)"/>
+      </g>
+    </g>
+  </g>
+  <rect x="65" y="397" width="38" height="38" rx="9" fill="#0F3A35" stroke="#2B5A54" stroke-width="2"/>
+<g class="art-bar art-bar-1"><rect x="74" y="417" width="5" height="9" rx="2" fill="#37E0C8"/></g>
+<g class="art-bar art-bar-2"><rect x="82" y="411" width="5" height="15" rx="2" fill="#37E0C8"/></g>
+<g class="art-bar art-bar-3"><rect x="90" y="406" width="5" height="20" rx="2" fill="#37E0C8"/></g>
+  <text x="64" y="475" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700" fill="#F5F5F5" text-anchor="start">Live progress</text>
+  <text x="64" y="500" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="400" fill="#9D9D9D" text-anchor="start">A stage checklist and a visible 0-100 bar.</text>
+</g>
+<g class="what-card what-card-5">
+  <rect x="378" y="377" width="311" height="198" rx="15" fill="#252526" stroke="#333333" stroke-width="2"/>
+  <g clip-path="url(#what-card-5)" aria-hidden="true">
+    <g class="sweep-5" opacity="0">
+      <g transform="translate(267 336) skewX(-18)">
+        <rect x="0" y="0" width="72" height="360" fill="url(#what-sweep-grad)"/>
+      </g>
+    </g>
+  </g>
+  <rect x="398" y="397" width="38" height="38" rx="9" fill="#0F3A35" stroke="#2B5A54" stroke-width="2"/>
+  <rect x="408" y="408" width="12" height="12" rx="2.5" fill="none" stroke="#37E0C8" stroke-width="2"/>
+<g class="art-copy-front"><rect x="416" y="415" width="12" height="12" rx="2.5" fill="none" stroke="#37E0C8" stroke-width="2"/></g>
+  <text x="397" y="475" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700" fill="#F5F5F5" text-anchor="start">Copy, then commit</text>
+  <text x="397" y="500" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="400" fill="#9D9D9D" text-anchor="start">Edit and copy the message, then commit</text>
+  <text x="397" y="521" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="400" fill="#9D9D9D" text-anchor="start">in your own tool. It never pushes.</text>
+</g>
+<g class="what-card what-card-6">
+  <rect x="711" y="377" width="311" height="198" rx="15" fill="#252526" stroke="#333333" stroke-width="2"/>
+  <g clip-path="url(#what-card-6)" aria-hidden="true">
+    <g class="sweep-6" opacity="0">
+      <g transform="translate(600 336) skewX(-18)">
+        <rect x="0" y="0" width="72" height="360" fill="url(#what-sweep-grad)"/>
+      </g>
+    </g>
+  </g>
+  <rect x="731" y="397" width="38" height="38" rx="9" fill="#0F3A35" stroke="#2B5A54" stroke-width="2"/>
+<g class="art-globe">
+  <circle cx="750" cy="416" r="10" fill="none" stroke="#37E0C8" stroke-width="2"/>
+  <ellipse cx="750" cy="416" rx="4.5" ry="10" fill="none" stroke="#37E0C8" stroke-width="2"/>
+  <line x1="740" y1="416" x2="760" y2="416" stroke="#37E0C8" stroke-width="2"/>
+</g>
+  <text x="730" y="475" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700" fill="#F5F5F5" text-anchor="start">Five languages</text>
+  <text x="730" y="500" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="400" fill="#9D9D9D" text-anchor="start">English, Turkish, German, Spanish, and</text>
+  <text x="730" y="521" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="400" fill="#9D9D9D" text-anchor="start">French. Interface and commit language</text>
+  <text x="730" y="542" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="400" fill="#9D9D9D" text-anchor="start">are set separately.</text>
+</g>
+<g class="what-card what-card-7">
+  <rect x="1044" y="377" width="311" height="198" rx="15" fill="#252526" stroke="#333333" stroke-width="2"/>
+  <g clip-path="url(#what-card-7)" aria-hidden="true">
+    <g class="sweep-7" opacity="0">
+      <g transform="translate(933 336) skewX(-18)">
+        <rect x="0" y="0" width="72" height="360" fill="url(#what-sweep-grad)"/>
+      </g>
+    </g>
+  </g>
+  <rect x="1064" y="397" width="38" height="38" rx="9" fill="#0F3A35" stroke="#2B5A54" stroke-width="2"/>
+<line x1="1083" y1="404" x2="1083" y2="428" stroke="#2B5A54" stroke-width="3"/>
+<g class="art-node art-node-1"><circle cx="1083" cy="405" r="2.5" fill="#0F3A35" stroke="#37E0C8" stroke-width="2"/></g>
+<g class="art-node art-node-2"><circle cx="1083" cy="416" r="2.5" fill="#37E0C8" stroke="#37E0C8" stroke-width="2"/></g>
+<g class="art-node art-node-3"><circle cx="1083" cy="427" r="2.5" fill="#0F3A35" stroke="#37E0C8" stroke-width="2"/></g>
+  <text x="1063" y="475" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700" fill="#F5F5F5" text-anchor="start">Commit timeline</text>
+  <text x="1063" y="500" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="400" fill="#9D9D9D" text-anchor="start">Recent commits with connected history.</text>
+</g>
+<text x="44" y="630" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#8A8A8A" text-anchor="start">One keystroke. Local by design. Built for Windows and Linux.</text>
+</svg>

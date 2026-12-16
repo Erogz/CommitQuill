@@ -1,4 +1,4 @@
-# <img src="docs/icons/lock.png" width="22" height="22" alt="" />&nbsp;Privacy
+# <img src="docs/icons/lock.svg" width="22" height="22" alt="" />&nbsp;Privacy
 
 CommitQuill runs entirely on your device.
 

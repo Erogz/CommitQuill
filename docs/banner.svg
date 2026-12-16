@@ -1,0 +1,913 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360">
+<!-- Brand banner. Image assets are embedded so the SVG stays self-contained. -->
+<style>
+@media (prefers-reduced-motion: no-preference) {
+@keyframes banner-pt-0 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(3.15px, -4.5px); opacity: 0.44; }
+  68% { transform: translate(5.88px, -8.4px); opacity: 0.34; }
+  88% { opacity: 0; }
+}
+.banner-pt-0 { animation: banner-pt-0 10.8s ease-in-out 0s infinite; }
+@keyframes banner-pt-1 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-3.15px, -5.4px); opacity: 0.47; }
+  68% { transform: translate(-5.88px, -10.08px); opacity: 0.37; }
+  88% { opacity: 0; }
+}
+.banner-pt-1 { animation: banner-pt-1 11.6s ease-in-out -1.73s infinite; }
+@keyframes banner-pt-2 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(3.15px, -6.3px); opacity: 0.5; }
+  68% { transform: translate(5.88px, -11.76px); opacity: 0.39; }
+  88% { opacity: 0; }
+}
+.banner-pt-2 { animation: banner-pt-2 12.4s ease-in-out -3.46s infinite; }
+@keyframes banner-pt-3 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-3.15px, -4.5px); opacity: 0.44; }
+  68% { transform: translate(-5.88px, -8.4px); opacity: 0.34; }
+  88% { opacity: 0; }
+}
+.banner-pt-3 { animation: banner-pt-3 13.2s ease-in-out -5.19s infinite; }
+@keyframes banner-pt-4 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(3.15px, -5.4px); opacity: 0.47; }
+  68% { transform: translate(5.88px, -10.08px); opacity: 0.37; }
+  88% { opacity: 0; }
+}
+.banner-pt-4 { animation: banner-pt-4 10.8s ease-in-out -6.92s infinite; }
+@keyframes banner-pt-5 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-3.15px, -6.3px); opacity: 0.5; }
+  68% { transform: translate(-5.88px, -11.76px); opacity: 0.39; }
+  88% { opacity: 0; }
+}
+.banner-pt-5 { animation: banner-pt-5 11.6s ease-in-out -8.65s infinite; }
+@keyframes banner-pt-6 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(3.15px, -4.5px); opacity: 0.44; }
+  68% { transform: translate(5.88px, -8.4px); opacity: 0.34; }
+  88% { opacity: 0; }
+}
+.banner-pt-6 { animation: banner-pt-6 12.4s ease-in-out -10.38s infinite; }
+@keyframes banner-pt-7 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-3.15px, -5.4px); opacity: 0.47; }
+  68% { transform: translate(-5.88px, -10.08px); opacity: 0.37; }
+  88% { opacity: 0; }
+}
+.banner-pt-7 { animation: banner-pt-7 13.2s ease-in-out -12.11s infinite; }
+@keyframes banner-pt-8 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(3.15px, -6.3px); opacity: 0.5; }
+  68% { transform: translate(5.88px, -11.76px); opacity: 0.39; }
+  88% { opacity: 0; }
+}
+.banner-pt-8 { animation: banner-pt-8 10.8s ease-in-out -3.04s infinite; }
+@keyframes banner-pt-9 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-3.15px, -4.5px); opacity: 0.44; }
+  68% { transform: translate(-5.88px, -8.4px); opacity: 0.34; }
+  88% { opacity: 0; }
+}
+.banner-pt-9 { animation: banner-pt-9 11.6s ease-in-out -3.97s infinite; }
+@keyframes banner-pt-10 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(3.15px, -5.4px); opacity: 0.47; }
+  68% { transform: translate(5.88px, -10.08px); opacity: 0.37; }
+  88% { opacity: 0; }
+}
+.banner-pt-10 { animation: banner-pt-10 12.4s ease-in-out -4.9s infinite; }
+@keyframes banner-pt-11 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-3.15px, -6.3px); opacity: 0.5; }
+  68% { transform: translate(-5.88px, -11.76px); opacity: 0.39; }
+  88% { opacity: 0; }
+}
+.banner-pt-11 { animation: banner-pt-11 13.2s ease-in-out -5.83s infinite; }
+@keyframes banner-pt-12 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(1.35px, -4.05px); opacity: 0.56; }
+  68% { transform: translate(2.52px, -7.56px); opacity: 0.44; }
+  88% { opacity: 0; }
+}
+.banner-pt-12 { animation: banner-pt-12 7.2s ease-in-out 0s infinite; }
+@keyframes banner-pt-13 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-1.35px, -4.5px); opacity: 0.61; }
+  68% { transform: translate(-2.52px, -8.4px); opacity: 0.48; }
+  88% { opacity: 0; }
+}
+.banner-pt-13 { animation: banner-pt-13 7.75s ease-in-out -0.97s infinite; }
+@keyframes banner-pt-14 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(1.35px, -4.95px); opacity: 0.66; }
+  68% { transform: translate(2.52px, -9.24px); opacity: 0.51; }
+  88% { opacity: 0; }
+}
+.banner-pt-14 { animation: banner-pt-14 8.3s ease-in-out -1.94s infinite; }
+@keyframes banner-pt-15 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-1.35px, -4.05px); opacity: 0.71; }
+  68% { transform: translate(-2.52px, -7.56px); opacity: 0.55; }
+  88% { opacity: 0; }
+}
+.banner-pt-15 { animation: banner-pt-15 8.85s ease-in-out -2.91s infinite; }
+@keyframes banner-pt-16 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(1.35px, -4.5px); opacity: 0.56; }
+  68% { transform: translate(2.52px, -8.4px); opacity: 0.44; }
+  88% { opacity: 0; }
+}
+.banner-pt-16 { animation: banner-pt-16 9.4s ease-in-out -3.88s infinite; }
+@keyframes banner-pt-17 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-1.35px, -4.95px); opacity: 0.61; }
+  68% { transform: translate(-2.52px, -9.24px); opacity: 0.48; }
+  88% { opacity: 0; }
+}
+.banner-pt-17 { animation: banner-pt-17 7.2s ease-in-out -4.85s infinite; }
+@keyframes banner-pt-18 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(1.35px, -4.05px); opacity: 0.66; }
+  68% { transform: translate(2.52px, -7.56px); opacity: 0.51; }
+  88% { opacity: 0; }
+}
+.banner-pt-18 { animation: banner-pt-18 7.75s ease-in-out -5.82s infinite; }
+@keyframes banner-pt-19 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-1.35px, -4.5px); opacity: 0.71; }
+  68% { transform: translate(-2.52px, -8.4px); opacity: 0.55; }
+  88% { opacity: 0; }
+}
+.banner-pt-19 { animation: banner-pt-19 8.3s ease-in-out -6.79s infinite; }
+@keyframes banner-pt-20 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(1.35px, -4.95px); opacity: 0.56; }
+  68% { transform: translate(2.52px, -9.24px); opacity: 0.44; }
+  88% { opacity: 0; }
+}
+.banner-pt-20 { animation: banner-pt-20 8.85s ease-in-out -7.76s infinite; }
+@keyframes banner-pt-21 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-1.35px, -4.05px); opacity: 0.61; }
+  68% { transform: translate(-2.52px, -7.56px); opacity: 0.48; }
+  88% { opacity: 0; }
+}
+.banner-pt-21 { animation: banner-pt-21 9.4s ease-in-out -8.73s infinite; }
+@keyframes banner-pt-22 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(1.35px, -4.5px); opacity: 0.66; }
+  68% { transform: translate(2.52px, -8.4px); opacity: 0.51; }
+  88% { opacity: 0; }
+}
+.banner-pt-22 { animation: banner-pt-22 7.2s ease-in-out -2.5s infinite; }
+@keyframes banner-pt-23 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-1.35px, -4.95px); opacity: 0.71; }
+  68% { transform: translate(-2.52px, -9.24px); opacity: 0.55; }
+  88% { opacity: 0; }
+}
+.banner-pt-23 { animation: banner-pt-23 7.75s ease-in-out -2.92s infinite; }
+@keyframes banner-pt-24 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(1.35px, -4.05px); opacity: 0.56; }
+  68% { transform: translate(2.52px, -7.56px); opacity: 0.44; }
+  88% { opacity: 0; }
+}
+.banner-pt-24 { animation: banner-pt-24 8.3s ease-in-out -3.34s infinite; }
+@keyframes banner-pt-25 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-1.35px, -4.5px); opacity: 0.61; }
+  68% { transform: translate(-2.52px, -8.4px); opacity: 0.48; }
+  88% { opacity: 0; }
+}
+.banner-pt-25 { animation: banner-pt-25 8.85s ease-in-out -3.76s infinite; }
+@keyframes banner-pt-26 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(1.35px, -4.95px); opacity: 0.66; }
+  68% { transform: translate(2.52px, -9.24px); opacity: 0.51; }
+  88% { opacity: 0; }
+}
+.banner-pt-26 { animation: banner-pt-26 9.4s ease-in-out -4.18s infinite; }
+@keyframes banner-pt-27 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-1.35px, -4.05px); opacity: 0.71; }
+  68% { transform: translate(-2.52px, -7.56px); opacity: 0.55; }
+  88% { opacity: 0; }
+}
+.banner-pt-27 { animation: banner-pt-27 7.2s ease-in-out -0.15s infinite; }
+@keyframes banner-pt-28 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(1.35px, -4.5px); opacity: 0.56; }
+  68% { transform: translate(2.52px, -8.4px); opacity: 0.44; }
+  88% { opacity: 0; }
+}
+.banner-pt-28 { animation: banner-pt-28 7.75s ease-in-out -0.02s infinite; }
+@keyframes banner-pt-29 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-1.35px, -4.95px); opacity: 0.61; }
+  68% { transform: translate(-2.52px, -9.24px); opacity: 0.48; }
+  88% { opacity: 0; }
+}
+.banner-pt-29 { animation: banner-pt-29 8.3s ease-in-out -8.19s infinite; }
+@keyframes banner-pt-30 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(1.35px, -4.05px); opacity: 0.66; }
+  68% { transform: translate(2.52px, -7.56px); opacity: 0.51; }
+  88% { opacity: 0; }
+}
+.banner-pt-30 { animation: banner-pt-30 8.85s ease-in-out -8.61s infinite; }
+@keyframes banner-pt-31 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-1.35px, -4.5px); opacity: 0.71; }
+  68% { transform: translate(-2.52px, -8.4px); opacity: 0.55; }
+  88% { opacity: 0; }
+}
+.banner-pt-31 { animation: banner-pt-31 9.4s ease-in-out -9.03s infinite; }
+@keyframes banner-pt-32 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(1.35px, -4.95px); opacity: 0.56; }
+  68% { transform: translate(2.52px, -9.24px); opacity: 0.44; }
+  88% { opacity: 0; }
+}
+.banner-pt-32 { animation: banner-pt-32 7.2s ease-in-out -5s infinite; }
+@keyframes banner-pt-33 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-1.35px, -4.05px); opacity: 0.61; }
+  68% { transform: translate(-2.52px, -7.56px); opacity: 0.48; }
+  88% { opacity: 0; }
+}
+.banner-pt-33 { animation: banner-pt-33 7.75s ease-in-out -4.87s infinite; }
+@keyframes banner-pt-34 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(1.35px, -4.5px); opacity: 0.66; }
+  68% { transform: translate(2.52px, -8.4px); opacity: 0.51; }
+  88% { opacity: 0; }
+}
+.banner-pt-34 { animation: banner-pt-34 8.3s ease-in-out -4.74s infinite; }
+@keyframes banner-pt-35 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-1.35px, -4.95px); opacity: 0.71; }
+  68% { transform: translate(-2.52px, -9.24px); opacity: 0.55; }
+  88% { opacity: 0; }
+}
+.banner-pt-35 { animation: banner-pt-35 8.85s ease-in-out -4.61s infinite; }
+@keyframes banner-pt-36 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(1.8px, -6.75px); opacity: 0.44; }
+  68% { transform: translate(3.36px, -12.6px); opacity: 0.34; }
+  88% { opacity: 0; }
+}
+.banner-pt-36 { animation: banner-pt-36 7.8s ease-in-out 0s infinite; }
+@keyframes banner-pt-37 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-1.8px, -7.65px); opacity: 0.48; }
+  68% { transform: translate(-3.36px, -14.28px); opacity: 0.37; }
+  88% { opacity: 0; }
+}
+.banner-pt-37 { animation: banner-pt-37 8.35s ease-in-out -1.27s infinite; }
+@keyframes banner-pt-38 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(1.8px, -8.55px); opacity: 0.52; }
+  68% { transform: translate(3.36px, -15.96px); opacity: 0.41; }
+  88% { opacity: 0; }
+}
+.banner-pt-38 { animation: banner-pt-38 8.9s ease-in-out -2.54s infinite; }
+@keyframes banner-pt-39 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-1.8px, -9.45px); opacity: 0.56; }
+  68% { transform: translate(-3.36px, -17.64px); opacity: 0.44; }
+  88% { opacity: 0; }
+}
+.banner-pt-39 { animation: banner-pt-39 9.45s ease-in-out -3.81s infinite; }
+@keyframes banner-pt-40 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(1.8px, -10.35px); opacity: 0.44; }
+  68% { transform: translate(3.36px, -19.32px); opacity: 0.34; }
+  88% { opacity: 0; }
+}
+.banner-pt-40 { animation: banner-pt-40 10s ease-in-out -5.08s infinite; }
+@keyframes banner-pt-41 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-1.8px, -6.75px); opacity: 0.48; }
+  68% { transform: translate(-3.36px, -12.6px); opacity: 0.37; }
+  88% { opacity: 0; }
+}
+.banner-pt-41 { animation: banner-pt-41 10.55s ease-in-out -6.35s infinite; }
+@keyframes banner-pt-42 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(1.8px, -7.65px); opacity: 0.52; }
+  68% { transform: translate(3.36px, -14.28px); opacity: 0.41; }
+  88% { opacity: 0; }
+}
+.banner-pt-42 { animation: banner-pt-42 7.8s ease-in-out -7.62s infinite; }
+@keyframes banner-pt-43 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-1.8px, -8.55px); opacity: 0.56; }
+  68% { transform: translate(-3.36px, -15.96px); opacity: 0.44; }
+  88% { opacity: 0; }
+}
+.banner-pt-43 { animation: banner-pt-43 8.35s ease-in-out -0.54s infinite; }
+@keyframes banner-pt-44 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(1.8px, -9.45px); opacity: 0.44; }
+  68% { transform: translate(3.36px, -17.64px); opacity: 0.34; }
+  88% { opacity: 0; }
+}
+.banner-pt-44 { animation: banner-pt-44 8.9s ease-in-out -1.26s infinite; }
+@keyframes banner-pt-45 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-1.8px, -10.35px); opacity: 0.48; }
+  68% { transform: translate(-3.36px, -19.32px); opacity: 0.37; }
+  88% { opacity: 0; }
+}
+.banner-pt-45 { animation: banner-pt-45 9.45s ease-in-out -1.98s infinite; }
+@keyframes banner-pt-46 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(1.8px, -6.75px); opacity: 0.52; }
+  68% { transform: translate(3.36px, -12.6px); opacity: 0.41; }
+  88% { opacity: 0; }
+}
+.banner-pt-46 { animation: banner-pt-46 10s ease-in-out -2.7s infinite; }
+@keyframes banner-pt-47 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-1.8px, -7.65px); opacity: 0.56; }
+  68% { transform: translate(-3.36px, -14.28px); opacity: 0.44; }
+  88% { opacity: 0; }
+}
+.banner-pt-47 { animation: banner-pt-47 10.55s ease-in-out -3.42s infinite; }
+@keyframes banner-pt-48 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(1.8px, -8.55px); opacity: 0.44; }
+  68% { transform: translate(3.36px, -15.96px); opacity: 0.34; }
+  88% { opacity: 0; }
+}
+.banner-pt-48 { animation: banner-pt-48 7.8s ease-in-out -7.44s infinite; }
+@keyframes banner-pt-49 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-1.8px, -9.45px); opacity: 0.48; }
+  68% { transform: translate(-3.36px, -17.64px); opacity: 0.37; }
+  88% { opacity: 0; }
+}
+.banner-pt-49 { animation: banner-pt-49 8.35s ease-in-out -8.16s infinite; }
+@keyframes banner-pt-50 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(1.8px, -10.35px); opacity: 0.52; }
+  68% { transform: translate(3.36px, -19.32px); opacity: 0.41; }
+  88% { opacity: 0; }
+}
+.banner-pt-50 { animation: banner-pt-50 8.9s ease-in-out -8.88s infinite; }
+@keyframes banner-pt-51 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-1.8px, -6.75px); opacity: 0.56; }
+  68% { transform: translate(-3.36px, -12.6px); opacity: 0.44; }
+  88% { opacity: 0; }
+}
+.banner-pt-51 { animation: banner-pt-51 9.45s ease-in-out -0.15s infinite; }
+@keyframes banner-pt-52 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(1.8px, -7.65px); opacity: 0.44; }
+  68% { transform: translate(3.36px, -14.28px); opacity: 0.34; }
+  88% { opacity: 0; }
+}
+.banner-pt-52 { animation: banner-pt-52 10s ease-in-out -0.32s infinite; }
+@keyframes banner-pt-53 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-1.8px, -8.55px); opacity: 0.48; }
+  68% { transform: translate(-3.36px, -15.96px); opacity: 0.37; }
+  88% { opacity: 0; }
+}
+.banner-pt-53 { animation: banner-pt-53 10.55s ease-in-out -0.49s infinite; }
+@keyframes banner-pt-54 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(1.8px, -9.45px); opacity: 0.52; }
+  68% { transform: translate(3.36px, -17.64px); opacity: 0.41; }
+  88% { opacity: 0; }
+}
+.banner-pt-54 { animation: banner-pt-54 7.8s ease-in-out -7.26s infinite; }
+@keyframes banner-pt-55 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-1.8px, -10.35px); opacity: 0.56; }
+  68% { transform: translate(-3.36px, -19.32px); opacity: 0.44; }
+  88% { opacity: 0; }
+}
+.banner-pt-55 { animation: banner-pt-55 8.35s ease-in-out -7.43s infinite; }
+@keyframes banner-pt-56 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(1.8px, -6.75px); opacity: 0.44; }
+  68% { transform: translate(3.36px, -12.6px); opacity: 0.34; }
+  88% { opacity: 0; }
+}
+.banner-pt-56 { animation: banner-pt-56 8.9s ease-in-out -7.6s infinite; }
+@keyframes banner-pt-57 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-1.8px, -7.65px); opacity: 0.48; }
+  68% { transform: translate(-3.36px, -14.28px); opacity: 0.37; }
+  88% { opacity: 0; }
+}
+.banner-pt-57 { animation: banner-pt-57 9.45s ease-in-out -7.77s infinite; }
+@keyframes banner-pt-58 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(1.8px, -8.55px); opacity: 0.52; }
+  68% { transform: translate(3.36px, -15.96px); opacity: 0.41; }
+  88% { opacity: 0; }
+}
+.banner-pt-58 { animation: banner-pt-58 10s ease-in-out -7.94s infinite; }
+@keyframes banner-pt-59 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-1.8px, -9.45px); opacity: 0.56; }
+  68% { transform: translate(-3.36px, -17.64px); opacity: 0.44; }
+  88% { opacity: 0; }
+}
+.banner-pt-59 { animation: banner-pt-59 10.55s ease-in-out -8.11s infinite; }
+@keyframes banner-pt-60 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(1.8px, -10.35px); opacity: 0.44; }
+  68% { transform: translate(3.36px, -19.32px); opacity: 0.34; }
+  88% { opacity: 0; }
+}
+.banner-pt-60 { animation: banner-pt-60 7.8s ease-in-out -7.08s infinite; }
+@keyframes banner-pt-61 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-1.8px, -6.75px); opacity: 0.48; }
+  68% { transform: translate(-3.36px, -12.6px); opacity: 0.37; }
+  88% { opacity: 0; }
+}
+.banner-pt-61 { animation: banner-pt-61 8.35s ease-in-out -6.7s infinite; }
+@keyframes banner-pt-62 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(1.8px, -7.65px); opacity: 0.52; }
+  68% { transform: translate(3.36px, -14.28px); opacity: 0.41; }
+  88% { opacity: 0; }
+}
+.banner-pt-62 { animation: banner-pt-62 8.9s ease-in-out -6.32s infinite; }
+@keyframes banner-pt-63 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-1.8px, -8.55px); opacity: 0.56; }
+  68% { transform: translate(-3.36px, -15.96px); opacity: 0.44; }
+  88% { opacity: 0; }
+}
+.banner-pt-63 { animation: banner-pt-63 9.45s ease-in-out -5.94s infinite; }
+@keyframes banner-pt-64 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(1.8px, -9.45px); opacity: 0.44; }
+  68% { transform: translate(3.36px, -17.64px); opacity: 0.34; }
+  88% { opacity: 0; }
+}
+.banner-pt-64 { animation: banner-pt-64 10s ease-in-out -5.56s infinite; }
+@keyframes banner-pt-65 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-1.8px, -10.35px); opacity: 0.48; }
+  68% { transform: translate(-3.36px, -19.32px); opacity: 0.37; }
+  88% { opacity: 0; }
+}
+.banner-pt-65 { animation: banner-pt-65 10.55s ease-in-out -5.18s infinite; }
+@keyframes banner-pt-66 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(1.8px, -6.75px); opacity: 0.52; }
+  68% { transform: translate(3.36px, -12.6px); opacity: 0.41; }
+  88% { opacity: 0; }
+}
+.banner-pt-66 { animation: banner-pt-66 7.8s ease-in-out -6.9s infinite; }
+@keyframes banner-pt-67 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-1.8px, -7.65px); opacity: 0.56; }
+  68% { transform: translate(-3.36px, -14.28px); opacity: 0.44; }
+  88% { opacity: 0; }
+}
+.banner-pt-67 { animation: banner-pt-67 8.35s ease-in-out -5.97s infinite; }
+@keyframes banner-pt-68 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(1.8px, -8.55px); opacity: 0.44; }
+  68% { transform: translate(3.36px, -15.96px); opacity: 0.34; }
+  88% { opacity: 0; }
+}
+.banner-pt-68 { animation: banner-pt-68 8.9s ease-in-out -5.04s infinite; }
+@keyframes banner-pt-69 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-1.8px, -9.45px); opacity: 0.48; }
+  68% { transform: translate(-3.36px, -17.64px); opacity: 0.37; }
+  88% { opacity: 0; }
+}
+.banner-pt-69 { animation: banner-pt-69 9.45s ease-in-out -4.11s infinite; }
+@keyframes banner-pt-70 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(1.8px, -10.35px); opacity: 0.52; }
+  68% { transform: translate(3.36px, -19.32px); opacity: 0.41; }
+  88% { opacity: 0; }
+}
+.banner-pt-70 { animation: banner-pt-70 10s ease-in-out -3.18s infinite; }
+@keyframes banner-pt-71 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-1.8px, -6.75px); opacity: 0.56; }
+  68% { transform: translate(-3.36px, -12.6px); opacity: 0.44; }
+  88% { opacity: 0; }
+}
+.banner-pt-71 { animation: banner-pt-71 10.55s ease-in-out -2.25s infinite; }
+@keyframes banner-pt-72 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(1.8px, -7.65px); opacity: 0.44; }
+  68% { transform: translate(3.36px, -14.28px); opacity: 0.34; }
+  88% { opacity: 0; }
+}
+.banner-pt-72 { animation: banner-pt-72 7.8s ease-in-out -6.72s infinite; }
+@keyframes banner-pt-73 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-1.8px, -8.55px); opacity: 0.48; }
+  68% { transform: translate(-3.36px, -15.96px); opacity: 0.37; }
+  88% { opacity: 0; }
+}
+.banner-pt-73 { animation: banner-pt-73 8.35s ease-in-out -5.24s infinite; }
+@keyframes banner-pt-74 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(1.8px, -9.45px); opacity: 0.52; }
+  68% { transform: translate(3.36px, -17.64px); opacity: 0.41; }
+  88% { opacity: 0; }
+}
+.banner-pt-74 { animation: banner-pt-74 8.9s ease-in-out -3.76s infinite; }
+@keyframes banner-pt-75 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-1.8px, -10.35px); opacity: 0.56; }
+  68% { transform: translate(-3.36px, -19.32px); opacity: 0.44; }
+  88% { opacity: 0; }
+}
+.banner-pt-75 { animation: banner-pt-75 9.45s ease-in-out -2.28s infinite; }
+@keyframes banner-pt-76 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(1.8px, -6.75px); opacity: 0.44; }
+  68% { transform: translate(3.36px, -12.6px); opacity: 0.34; }
+  88% { opacity: 0; }
+}
+.banner-pt-76 { animation: banner-pt-76 10s ease-in-out -0.8s infinite; }
+@keyframes banner-pt-77 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-1.8px, -7.65px); opacity: 0.48; }
+  68% { transform: translate(-3.36px, -14.28px); opacity: 0.37; }
+  88% { opacity: 0; }
+}
+.banner-pt-77 { animation: banner-pt-77 10.55s ease-in-out -9.87s infinite; }
+@keyframes banner-pt-78 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(1.8px, -8.55px); opacity: 0.52; }
+  68% { transform: translate(3.36px, -15.96px); opacity: 0.41; }
+  88% { opacity: 0; }
+}
+.banner-pt-78 { animation: banner-pt-78 7.8s ease-in-out -6.54s infinite; }
+@keyframes banner-pt-79 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-1.8px, -9.45px); opacity: 0.56; }
+  68% { transform: translate(-3.36px, -17.64px); opacity: 0.44; }
+  88% { opacity: 0; }
+}
+.banner-pt-79 { animation: banner-pt-79 8.35s ease-in-out -4.51s infinite; }
+@keyframes banner-pt-80 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(1.8px, -10.35px); opacity: 0.44; }
+  68% { transform: translate(3.36px, -19.32px); opacity: 0.34; }
+  88% { opacity: 0; }
+}
+.banner-pt-80 { animation: banner-pt-80 8.9s ease-in-out -2.48s infinite; }
+@keyframes banner-pt-81 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0; }
+  38% { transform: translate(-1.8px, -6.75px); opacity: 0.48; }
+  68% { transform: translate(-3.36px, -12.6px); opacity: 0.37; }
+  88% { opacity: 0; }
+}
+.banner-pt-81 { animation: banner-pt-81 9.45s ease-in-out -0.45s infinite; }
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes glow-drift {
+  0%, 100% { transform: translate(0, 0); opacity: 0.86; }
+  50% { transform: translate(20px, 9px); opacity: 1; }
+}
+@keyframes halo-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.62; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+@keyframes logo-open {
+  from { opacity: 0.35; transform: scale(0.88) rotate(-4deg); }
+  to { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@keyframes logo-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.025); }
+}
+@keyframes logo-sweep {
+  0% { transform: translateX(0); opacity: 0; }
+  12% { transform: translateX(0); opacity: 0; }
+  17% { transform: translateX(34px); opacity: 1; }
+  27% { transform: translateX(340px); opacity: 0; }
+  100% { transform: translateX(340px); opacity: 0; }
+}
+@keyframes card-sweep {
+  0% { transform: translateX(0); opacity: 0; }
+  54% { transform: translateX(178px); opacity: 0; }
+  58% { opacity: 1; }
+  74% { opacity: 1; }
+  78% { transform: translateX(280px); opacity: 0; }
+  100% { transform: translateX(280px); opacity: 0; }
+}
+@keyframes accent-pulse {
+  0%, 100% { transform: scaleY(1); opacity: 0.8; }
+  50% { transform: scaleY(0.92); opacity: 1; }
+}
+@keyframes win-twinkle {
+  0%, 100% { opacity: 0.76; }
+  50% { opacity: 1; }
+}
+@keyframes tux-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+.glow-drift { animation: glow-drift 12s ease-in-out 0s infinite; transform-box: fill-box; transform-origin: center; }
+.hero-logo-col { animation: hero-rise 0.78s cubic-bezier(0.23, 1, 0.32, 1) 0s both; }
+.hero-copy { animation: hero-rise 0.78s cubic-bezier(0.23, 1, 0.32, 1) 0.07s both; }
+.hero-cards { animation: hero-rise 0.78s cubic-bezier(0.23, 1, 0.32, 1) 0.14s both; }
+.logo-open { animation: logo-open 0.9s cubic-bezier(0.23, 1, 0.32, 1) 0.05s both; transform-box: fill-box; transform-origin: center; }
+.logo-breathe { animation: logo-breathe 6.4s ease-in-out 0.95s infinite; transform-box: fill-box; transform-origin: center; }
+.logo-halo { animation: halo-pulse 6.0s ease-in-out 0.4s infinite; transform-box: fill-box; transform-origin: center; }
+.logo-sweep { animation: logo-sweep 7.8s cubic-bezier(0.23, 1, 0.32, 1) 1.3s infinite; }
+.card-sweep { animation: card-sweep 7.0s linear 1.0s infinite; }
+.accent-pulse { animation: accent-pulse 5.0s ease-in-out 0.2s infinite; transform-box: fill-box; transform-origin: center; }
+.win-1, .win-2, .win-3, .win-4 { animation: win-twinkle 5.2s ease-in-out infinite; }
+.win-1 { animation-delay: 0s; } .win-2 { animation-delay: 0.18s; } .win-3 { animation-delay: 0.34s; } .win-4 { animation-delay: 0.52s; }
+.tux-bob { animation: tux-bob 5.2s ease-in-out 0.2s infinite; }
+}
+</style>
+<defs>
+<radialGradient id="heroGlow" cx="0.5" cy="0.5" r="0.5">
+  <stop offset="0" stop-color="#37E0C8" stop-opacity="0.16"/>
+  <stop offset="0.55" stop-color="#37E0C8" stop-opacity="0.055"/>
+  <stop offset="1" stop-color="#37E0C8" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="heroHalo" cx="0.5" cy="0.5" r="0.5">
+  <stop offset="0.55" stop-color="#37E0C8" stop-opacity="0.16"/>
+  <stop offset="1" stop-color="#37E0C8" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="bokehGrad" cx="0.5" cy="0.5" r="0.5">
+  <stop offset="0" stop-color="#37E0C8" stop-opacity="0.34"/>
+  <stop offset="0.6" stop-color="#37E0C8" stop-opacity="0.12"/>
+  <stop offset="1" stop-color="#37E0C8" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="logoTileGrad" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#0C3A3C"/>
+  <stop offset="1" stop-color="#04191A"/>
+</linearGradient>
+<radialGradient id="logoGlowGrad" cx="0.38" cy="0.28" r="0.72">
+  <stop offset="0" stop-color="#37E0C8" stop-opacity="0.22"/>
+  <stop offset="0.55" stop-color="#37E0C8" stop-opacity="0.07"/>
+  <stop offset="1" stop-color="#37E0C8" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="banner-sweep-grad" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#EAFFFB" stop-opacity="0"/>
+  <stop offset="0.5" stop-color="#EAFFFB" stop-opacity="0.14"/>
+  <stop offset="1" stop-color="#EAFFFB" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="banner-glint-grad" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#EAFFFB" stop-opacity="0"/>
+  <stop offset="0.5" stop-color="#EAFFFB" stop-opacity="0.22"/>
+  <stop offset="1" stop-color="#EAFFFB" stop-opacity="0"/>
+</linearGradient>
+<clipPath id="logoDisc"><circle cx="188" cy="180" r="110"/></clipPath>
+<clipPath id="logoClip"><circle cx="188" cy="180" r="110"/></clipPath>
+<clipPath id="cardClip0"><rect x="900" y="120" width="160" height="140" rx="16"/></clipPath>
+<clipPath id="cardClip1"><rect x="1080" y="120" width="160" height="140" rx="16"/></clipPath>
+</defs>
+<rect width="1280" height="360" fill="#1E1E1E"/>
+<g class="glow-drift" aria-hidden="true">
+  <ellipse cx="210" cy="176" rx="330" ry="330" fill="url(#heroGlow)"/>
+</g>
+<g aria-hidden="true">
+  <g class="banner-pt-0" opacity="0"><circle cx="88" cy="62" r="22" fill="url(#bokehGrad)"/></g>
+  <g class="banner-pt-1" opacity="0"><circle cx="316" cy="280" r="18" fill="url(#bokehGrad)"/></g>
+  <g class="banner-pt-2" opacity="0"><circle cx="620" cy="42" r="24" fill="url(#bokehGrad)"/></g>
+  <g class="banner-pt-3" opacity="0"><circle cx="806" cy="312" r="20" fill="url(#bokehGrad)"/></g>
+  <g class="banner-pt-4" opacity="0"><circle cx="1128" cy="82" r="18" fill="url(#bokehGrad)"/></g>
+  <g class="banner-pt-5" opacity="0"><circle cx="1248" cy="302" r="22" fill="url(#bokehGrad)"/></g>
+  <g class="banner-pt-6" opacity="0"><circle cx="470" cy="318" r="16" fill="url(#bokehGrad)"/></g>
+  <g class="banner-pt-7" opacity="0"><circle cx="1264" cy="144" r="16" fill="url(#bokehGrad)"/></g>
+  <g class="banner-pt-8" opacity="0"><circle cx="30" cy="300" r="16" fill="url(#bokehGrad)"/></g>
+  <g class="banner-pt-9" opacity="0"><circle cx="250" cy="40" r="14" fill="url(#bokehGrad)"/></g>
+  <g class="banner-pt-10" opacity="0"><circle cx="1000" cy="322" r="15" fill="url(#bokehGrad)"/></g>
+  <g class="banner-pt-11" opacity="0"><circle cx="690" cy="72" r="13" fill="url(#bokehGrad)"/></g>
+  <g class="banner-pt-12" opacity="0"><polygon points="60,109.4 60.73,111.27 62.6,112 60.73,112.73 60,114.6 59.27,112.73 57.4,112 59.27,111.27" fill="#EAFFFB"/></g>
+  <g class="banner-pt-13" opacity="0"><polygon points="300,39 300.84,41.16 303,42 300.84,42.84 300,45 299.16,42.84 297,42 299.16,41.16" fill="#EAFFFB"/></g>
+  <g class="banner-pt-14" opacity="0"><polygon points="470,73.7 470.64,75.36 472.3,76 470.64,76.64 470,78.3 469.36,76.64 467.7,76 469.36,75.36" fill="#EAFFFB"/></g>
+  <g class="banner-pt-15" opacity="0"><polygon points="650,299.3 650.76,301.24 652.7,302 650.76,302.76 650,304.7 649.24,302.76 647.3,302 649.24,301.24" fill="#EAFFFB"/></g>
+  <g class="banner-pt-16" opacity="0"><polygon points="810,73.8 810.62,75.38 812.2,76 810.62,76.62 810,78.2 809.38,76.62 807.8,76 809.38,75.38" fill="#EAFFFB"/></g>
+  <g class="banner-pt-17" opacity="0"><polygon points="870,283.2 870.78,285.22 872.8,286 870.78,286.78 870,288.8 869.22,286.78 867.2,286 869.22,285.22" fill="#EAFFFB"/></g>
+  <g class="banner-pt-18" opacity="0"><polygon points="1218,71.5 1218.7,73.3 1220.5,74 1218.7,74.7 1218,76.5 1217.3,74.7 1215.5,74 1217.3,73.3" fill="#EAFFFB"/></g>
+  <g class="banner-pt-19" opacity="0"><polygon points="1252,194 1252.56,195.44 1254,196 1252.56,196.56 1252,198 1251.44,196.56 1250,196 1251.44,195.44" fill="#EAFFFB"/></g>
+  <g class="banner-pt-20" opacity="0"><polygon points="120,313.8 120.62,315.38 122.2,316 120.62,316.62 120,318.2 119.38,316.62 117.8,316 119.38,315.38" fill="#EAFFFB"/></g>
+  <g class="banner-pt-21" opacity="0"><polygon points="230,38 230.56,39.44 232,40 230.56,40.56 230,42 229.44,40.56 228,40 229.44,39.44" fill="#EAFFFB"/></g>
+  <g class="banner-pt-22" opacity="0"><polygon points="390,319.5 390.7,321.3 392.5,322 390.7,322.7 390,324.5 389.3,322.7 387.5,322 389.3,321.3" fill="#EAFFFB"/></g>
+  <g class="banner-pt-23" opacity="0"><polygon points="560,59.7 560.64,61.36 562.3,62 560.64,62.64 560,64.3 559.36,62.64 557.7,62 559.36,61.36" fill="#EAFFFB"/></g>
+  <g class="banner-pt-24" opacity="0"><polygon points="900,47.4 900.73,49.27 902.6,50 900.73,50.73 900,52.6 899.27,50.73 897.4,50 899.27,49.27" fill="#EAFFFB"/></g>
+  <g class="banner-pt-25" opacity="0"><polygon points="990,303.6 990.67,305.33 992.4,306 990.67,306.67 990,308.4 989.33,306.67 987.6,306 989.33,305.33" fill="#EAFFFB"/></g>
+  <g class="banner-pt-26" opacity="0"><polygon points="1200,303.9 1200.59,305.41 1202.1,306 1200.59,306.59 1200,308.1 1199.41,306.59 1197.9,306 1199.41,305.41" fill="#EAFFFB"/></g>
+  <g class="banner-pt-27" opacity="0"><polygon points="1270,29.6 1270.67,31.33 1272.4,32 1270.67,32.67 1270,34.4 1269.33,32.67 1267.6,32 1269.33,31.33" fill="#EAFFFB"/></g>
+  <g class="banner-pt-28" opacity="0"><polygon points="36,41.8 36.62,43.38 38.2,44 36.62,44.62 36,46.2 35.38,44.62 33.8,44 35.38,43.38" fill="#EAFFFB"/></g>
+  <g class="banner-pt-29" opacity="0"><polygon points="700,320 700.56,321.44 702,322 700.56,322.56 700,324 699.44,322.56 698,322 699.44,321.44" fill="#EAFFFB"/></g>
+  <g class="banner-pt-30" opacity="0"><polygon points="1020,57.6 1020.67,59.33 1022.4,60 1020.67,60.67 1020,62.4 1019.33,60.67 1017.6,60 1019.33,59.33" fill="#EAFFFB"/></g>
+  <g class="banner-pt-31" opacity="0"><polygon points="1150,319.8 1150.62,321.38 1152.2,322 1150.62,322.62 1150,324.2 1149.38,322.62 1147.8,322 1149.38,321.38" fill="#EAFFFB"/></g>
+  <g class="banner-pt-32" opacity="0"><polygon points="32,138 32.56,139.44 34,140 32.56,140.56 32,142 31.44,140.56 30,140 31.44,139.44" fill="#EAFFFB"/></g>
+  <g class="banner-pt-33" opacity="0"><polygon points="128,57.9 128.59,59.41 130.1,60 128.59,60.59 128,62.1 127.41,60.59 125.9,60 127.41,59.41" fill="#EAFFFB"/></g>
+  <g class="banner-pt-34" opacity="0"><polygon points="870,319.7 870.64,321.36 872.3,322 870.64,322.64 870,324.3 869.36,322.64 867.7,322 869.36,321.36" fill="#EAFFFB"/></g>
+  <g class="banner-pt-35" opacity="0"><polygon points="360,301.9 360.59,303.41 362.1,304 360.59,304.59 360,306.1 359.41,304.59 357.9,304 359.41,303.41" fill="#EAFFFB"/></g>
+  <g class="banner-pt-36" opacity="0"><circle cx="34" cy="244" r="1.5" fill="#37E0C8"/></g>
+  <g class="banner-pt-37" opacity="0"><circle cx="72" cy="322" r="1.68" fill="#37E0C8"/></g>
+  <g class="banner-pt-38" opacity="0"><circle cx="314" cy="190" r="1.86" fill="#37E0C8"/></g>
+  <g class="banner-pt-39" opacity="0"><circle cx="340" cy="320" r="2.04" fill="#37E0C8"/></g>
+  <g class="banner-pt-40" opacity="0"><circle cx="414" cy="304" r="1.5" fill="#37E0C8"/></g>
+  <g class="banner-pt-41" opacity="0"><circle cx="548" cy="330" r="1.68" fill="#37E0C8"/></g>
+  <g class="banner-pt-42" opacity="0"><circle cx="704" cy="326" r="1.86" fill="#37E0C8"/></g>
+  <g class="banner-pt-43" opacity="0"><circle cx="838" cy="302" r="2.04" fill="#37E0C8"/></g>
+  <g class="banner-pt-44" opacity="0"><circle cx="858" cy="42" r="1.5" fill="#37E0C8"/></g>
+  <g class="banner-pt-45" opacity="0"><circle cx="922" cy="296" r="1.68" fill="#37E0C8"/></g>
+  <g class="banner-pt-46" opacity="0"><circle cx="1050" cy="334" r="1.86" fill="#37E0C8"/></g>
+  <g class="banner-pt-47" opacity="0"><circle cx="1228" cy="332" r="2.04" fill="#37E0C8"/></g>
+  <g class="banner-pt-48" opacity="0"><circle cx="1262" cy="236" r="1.5" fill="#37E0C8"/></g>
+  <g class="banner-pt-49" opacity="0"><circle cx="342" cy="78" r="1.68" fill="#37E0C8"/></g>
+  <g class="banner-pt-50" opacity="0"><circle cx="20" cy="196" r="1.86" fill="#37E0C8"/></g>
+  <g class="banner-pt-51" opacity="0"><circle cx="52" cy="42" r="2.04" fill="#37E0C8"/></g>
+  <g class="banner-pt-52" opacity="0"><circle cx="116" cy="334" r="1.5" fill="#37E0C8"/></g>
+  <g class="banner-pt-53" opacity="0"><circle cx="256" cy="326" r="1.68" fill="#37E0C8"/></g>
+  <g class="banner-pt-54" opacity="0"><circle cx="312" cy="150" r="1.86" fill="#37E0C8"/></g>
+  <g class="banner-pt-55" opacity="0"><circle cx="378" cy="56" r="2.04" fill="#37E0C8"/></g>
+  <g class="banner-pt-56" opacity="0"><circle cx="448" cy="328" r="1.5" fill="#37E0C8"/></g>
+  <g class="banner-pt-57" opacity="0"><circle cx="520" cy="44" r="1.68" fill="#37E0C8"/></g>
+  <g class="banner-pt-58" opacity="0"><circle cx="602" cy="318" r="1.86" fill="#37E0C8"/></g>
+  <g class="banner-pt-59" opacity="0"><circle cx="770" cy="44" r="2.04" fill="#37E0C8"/></g>
+  <g class="banner-pt-60" opacity="0"><circle cx="886" cy="330" r="1.5" fill="#37E0C8"/></g>
+  <g class="banner-pt-61" opacity="0"><circle cx="1160" cy="304" r="1.68" fill="#37E0C8"/></g>
+  <g class="banner-pt-62" opacity="0"><circle cx="420" cy="64" r="1.86" fill="#37E0C8"/></g>
+  <g class="banner-pt-63" opacity="0"><circle cx="490" cy="296" r="2.04" fill="#37E0C8"/></g>
+  <g class="banner-pt-64" opacity="0"><circle cx="580" cy="56" r="1.5" fill="#37E0C8"/></g>
+  <g class="banner-pt-65" opacity="0"><circle cx="668" cy="44" r="1.68" fill="#37E0C8"/></g>
+  <g class="banner-pt-66" opacity="0"><circle cx="748" cy="308" r="1.86" fill="#37E0C8"/></g>
+  <g class="banner-pt-67" opacity="0"><circle cx="790" cy="52" r="2.04" fill="#37E0C8"/></g>
+  <g class="banner-pt-68" opacity="0"><circle cx="950" cy="60" r="1.5" fill="#37E0C8"/></g>
+  <g class="banner-pt-69" opacity="0"><circle cx="980" cy="328" r="1.68" fill="#37E0C8"/></g>
+  <g class="banner-pt-70" opacity="0"><circle cx="1080" cy="52" r="1.86" fill="#37E0C8"/></g>
+  <g class="banner-pt-71" opacity="0"><circle cx="1120" cy="300" r="2.04" fill="#37E0C8"/></g>
+  <g class="banner-pt-72" opacity="0"><circle cx="1206" cy="52" r="1.5" fill="#37E0C8"/></g>
+  <g class="banner-pt-73" opacity="0"><circle cx="1246" cy="356" r="1.68" fill="#37E0C8"/></g>
+  <g class="banner-pt-74" opacity="0"><circle cx="40" cy="356" r="1.86" fill="#37E0C8"/></g>
+  <g class="banner-pt-75" opacity="0"><circle cx="190" cy="344" r="2.04" fill="#37E0C8"/></g>
+  <g class="banner-pt-76" opacity="0"><circle cx="262" cy="58" r="1.5" fill="#37E0C8"/></g>
+  <g class="banner-pt-77" opacity="0"><circle cx="536" cy="302" r="1.68" fill="#37E0C8"/></g>
+  <g class="banner-pt-78" opacity="0"><circle cx="660" cy="350" r="1.86" fill="#37E0C8"/></g>
+  <g class="banner-pt-79" opacity="0"><circle cx="854" cy="64" r="2.04" fill="#37E0C8"/></g>
+  <g class="banner-pt-80" opacity="0"><circle cx="1014" cy="296" r="1.5" fill="#37E0C8"/></g>
+  <g class="banner-pt-81" opacity="0"><circle cx="1180" cy="46" r="1.68" fill="#37E0C8"/></g>
+</g>
+<g class="hero-logo-col">
+  <g class="logo-open">
+    <g class="logo-halo" aria-hidden="true">
+      <circle cx="188" cy="180" r="124" fill="url(#heroHalo)"/>
+    </g>
+<g class="logo-breathe">
+  <g clip-path="url(#logoDisc)">
+    <rect x="78" y="70" width="220" height="220" fill="url(#logoTileGrad)"/>
+    <rect x="78" y="70" width="220" height="220" fill="url(#logoGlowGrad)"/>
+  </g>
+  <g transform="translate(78 70) scale(0.11)">
+    <polygon points="1577.45,606.55 1573.8,592.94 1568.53,580.66 1562.59,568.82 1556.13,557.28 1549.25,545.99 1541.97,534.91 1534.32,524.05 1526.34,513.38 1518.02,502.92 1509.4,492.65 1500.47,482.58 1491.25,472.72 1481.74,463.06 1471.96,453.61 1461.9,444.37 1451.59,435.36 1441.02,426.56 1430.21,418 1419.15,409.67 1407.86,401.58 1396.34,393.73 1384.6,386.12 1372.64,378.77 1360.47,371.68 1348.11,364.85 1335.54,358.29 1322.79,352 1309.86,345.98 1296.75,340.25 1283.47,334.8 1270.03,329.64 1256.44,324.78 1242.7,320.21 1228.82,315.94 1214.8,311.97 1200.66,308.31 1186.41,304.97 1172.04,301.94 1157.57,299.22 1143,296.83 1128.35,294.75 1113.61,293.01 1098.8,291.58 1083.93,290.49 1069.01,289.73 1054.03,289.3 1039.01,289.21 1023.97,289.45 1008.89,290.03 993.8,290.94 978.71,292.19 963.61,293.79 948.52,295.72 933.45,297.99 918.4,300.59 903.38,303.54 888.41,306.83 873.48,310.45 858.62,314.41 843.81,318.7 829.08,323.33 814.43,328.29 799.87,333.58 785.41,339.19 771.06,345.14 756.81,351.41 742.69,358 728.69,364.91 714.83,372.14 701.12,379.68 687.56,387.53 674.15,395.68 660.91,404.14 647.84,412.9 634.96,421.95 622.26,431.29 609.76,440.92 597.45,450.83 585.36,461.02 573.47,471.47 561.81,482.2 550.38,493.19 539.18,504.43 528.22,515.93 517.5,527.66 507.03,539.64 496.82,551.86 486.87,564.3 477.19,576.96 467.78,589.83 458.65,602.92 449.8,616.21 441.24,629.69 432.96,643.36 424.98,657.21 417.3,671.24 409.93,685.43 402.86,699.79 396.1,714.3 389.65,728.95 383.53,743.75 377.72,758.67 372.23,773.72 367.07,788.89 362.24,804.16 357.74,819.53 353.57,835 349.73,850.55 346.23,866.18 343.06,881.88 340.24,897.64 337.75,913.46 335.61,929.32 333.8,945.23 332.34,961.16 331.22,977.11 330.44,993.08 330,1009.06 329.9,1025.03 330.15,1041 330.73,1056.95 331.66,1072.88 332.92,1088.77 334.53,1104.63 336.46,1120.44 338.74,1136.19 341.34,1151.88 344.28,1167.5 347.55,1183.05 351.14,1198.51 355.05,1213.88 359.29,1229.15 363.85,1244.32 368.72,1259.37 373.91,1274.3 379.41,1289.11 385.21,1303.78 391.32,1318.31 397.72,1332.7 404.42,1346.93 411.42,1361 418.7,1374.91 426.26,1388.64 434.1,1402.2 442.22,1415.58 450.6,1428.76 459.25,1441.75 468.17,1454.54 477.33,1467.12 486.75,1479.49 496.41,1491.65 506.31,1503.58 516.45,1515.29 526.81,1526.76 537.4,1538 548.21,1549 559.22,1559.76 570.45,1570.26 581.87,1580.52 593.49,1590.51 605.29,1600.25 617.28,1609.72 629.44,1618.93 641.77,1627.86 654.27,1636.52 666.92,1644.9 679.72,1653.01 692.67,1660.83 705.75,1668.36 718.97,1675.61 732.3,1682.57 745.76,1689.24 759.33,1695.61 773,1701.69 786.77,1707.47 800.63,1712.95 814.57,1718.13 828.59,1723.01 842.68,1727.59 856.84,1731.86 871.05,1735.83 885.31,1739.5 899.62,1742.86 913.96,1745.91 928.33,1748.66 942.73,1751.11 957.14,1753.25 971.56,1755.08 985.99,1756.61 1000.41,1757.84 1014.82,1758.76 1029.22,1759.38 1043.59,1759.7 1057.93,1759.72 1072.24,1759.43 1086.5,1758.85 1100.72,1757.98 1114.88,1756.81 1128.97,1755.34 1143,1753.59 1156.95,1751.54 1170.83,1749.21 1184.61,1746.59 1198.3,1743.69 1211.9,1740.52 1225.38,1737.06 1238.76,1733.33 1252.02,1729.32 1265.16,1725.05 1278.16,1720.51 1291.04,1715.71 1303.77,1710.65 1316.35,1705.33 1328.79,1699.76 1341.07,1693.94 1353.18,1687.87 1365.13,1681.56 1376.9,1675.01 1388.49,1668.22 1399.9,1661.2 1411.11,1653.96 1422.13,1646.49 1432.95,1638.8 1443.56,1630.89 1453.96,1622.77 1464.14,1614.44 1474.09,1605.9 1483.82,1597.16 1493.3,1588.22 1502.54,1579.08 1511.52,1569.75 1520.24,1560.23 1528.69,1550.51 1536.85,1540.6 1544.71,1530.48 1552.25,1520.16 1559.42,1509.62 1566.19,1498.81 1572.43,1487.64 1577.45,1475.45 1577.45,1475.45 1568.03,1483.06 1558.59,1490.58 1549.05,1497.94 1539.4,1505.13 1529.65,1512.13 1519.78,1518.94 1509.8,1525.56 1499.72,1531.98 1489.53,1538.2 1479.24,1544.23 1468.86,1550.04 1458.38,1555.65 1447.81,1561.06 1437.16,1566.25 1426.42,1571.23 1415.6,1576 1404.71,1580.56 1393.74,1584.9 1382.71,1589.03 1371.62,1592.94 1360.47,1596.62 1349.26,1600.1 1338,1603.35 1326.7,1606.38 1315.36,1609.19 1303.97,1611.77 1292.56,1614.14 1281.11,1616.28 1269.64,1618.2 1258.15,1619.9 1246.64,1621.38 1235.12,1622.63 1223.59,1623.66 1212.06,1624.47 1200.52,1625.06 1188.99,1625.42 1177.47,1625.56 1165.96,1625.49 1154.47,1625.19 1143,1624.67 1131.55,1623.93 1120.13,1622.98 1108.75,1621.81 1097.4,1620.42 1086.09,1618.82 1074.83,1617 1063.61,1614.97 1052.45,1612.73 1041.34,1610.28 1030.29,1607.61 1019.31,1604.75 1008.4,1601.67 997.55,1598.39 986.78,1594.91 976.09,1591.22 965.48,1587.34 954.96,1583.26 944.53,1578.98 934.19,1574.51 923.94,1569.85 913.8,1565 903.76,1559.96 893.82,1554.73 884,1549.32 874.29,1543.73 864.69,1537.96 855.21,1532.01 845.86,1525.89 836.63,1519.6 827.52,1513.14 818.55,1506.52 809.72,1499.72 801.02,1492.77 792.46,1485.66 784.04,1478.39 775.77,1470.97 767.64,1463.4 759.67,1455.69 751.85,1447.83 744.18,1439.82 736.67,1431.68 729.32,1423.4 722.13,1414.99 715.11,1406.45 708.25,1397.79 701.57,1389 695.05,1380.09 688.71,1371.06 682.54,1361.92 676.55,1352.67 670.73,1343.32 665.1,1333.86 659.65,1324.3 654.38,1314.64 649.3,1304.89 644.4,1295.05 639.7,1285.12 635.18,1275.11 630.85,1265.02 626.72,1254.85 622.78,1244.61 619.04,1234.3 615.49,1223.93 612.13,1213.49 608.98,1202.99 606.03,1192.44 603.27,1181.84 600.72,1171.19 598.36,1160.5 596.21,1149.76 594.27,1138.99 592.52,1128.19 590.98,1117.35 589.65,1106.49 588.52,1095.61 587.59,1084.71 586.87,1073.8 586.36,1062.87 586.05,1051.94 585.94,1041 586.05,1030.06 586.36,1019.13 586.87,1008.2 587.59,997.29 588.52,986.39 589.65,975.51 590.98,964.65 592.52,953.81 594.27,943.01 596.21,932.24 598.36,921.5 600.72,910.81 603.27,900.16 606.03,889.56 608.98,879.01 612.13,868.51 615.49,858.07 619.04,847.7 622.78,837.39 626.72,827.15 630.85,816.98 635.18,806.89 639.7,796.88 644.4,786.95 649.3,777.11 654.38,767.36 659.65,757.7 665.1,748.14 670.73,738.68 676.55,729.33 682.54,720.08 688.71,710.94 695.05,701.91 701.57,693 708.25,684.21 715.11,675.55 722.13,667.01 729.32,658.6 736.67,650.32 744.18,642.18 751.85,634.17 759.67,626.31 767.64,618.6 775.77,611.03 784.04,603.61 792.46,596.34 801.02,589.23 809.72,582.28 818.55,575.48 827.52,568.86 836.63,562.4 845.86,556.11 855.21,549.99 864.69,544.04 874.29,538.27 884,532.68 893.82,527.27 903.76,522.04 913.8,517 923.94,512.15 934.19,507.49 944.53,503.02 954.96,498.74 965.48,494.66 976.09,490.78 986.78,487.09 997.55,483.61 1008.4,480.33 1019.31,477.25 1030.29,474.39 1041.34,471.72 1052.45,469.27 1063.61,467.03 1074.83,465 1086.09,463.18 1097.4,461.58 1108.75,460.19 1120.13,459.02 1131.55,458.07 1143,457.33 1154.47,456.81 1165.96,456.51 1177.47,456.44 1188.99,456.58 1200.52,456.94 1212.06,457.53 1223.59,458.34 1235.12,459.37 1246.64,460.62 1258.15,462.1 1269.64,463.8 1281.11,465.72 1292.56,467.86 1303.97,470.23 1315.36,472.81 1326.7,475.62 1338,478.65 1349.26,481.9 1360.47,485.38 1371.62,489.06 1382.71,492.97 1393.74,497.1 1404.71,501.44 1415.6,506 1426.42,510.77 1437.16,515.75 1447.81,520.94 1458.38,526.35 1468.86,531.96 1479.24,537.77 1489.53,543.8 1499.72,550.02 1509.8,556.44 1519.78,563.06 1529.65,569.87 1539.4,576.87 1549.05,584.06 1558.59,591.42 1568.03,598.94 1577.45,606.55" fill="#ECFFFC"/>
+  </g>
+</g>
+    <g clip-path="url(#logoClip)" aria-hidden="true">
+      <g class="logo-sweep" opacity="0">
+        <g transform="translate(32 34) skewX(-16)">
+          <rect x="0" y="0" width="74" height="300" fill="url(#banner-glint-grad)"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</g>
+<g class="hero-copy">
+  <g class="accent-pulse"><rect x="340" y="116" width="4" height="136" rx="2" fill="#37E0C8"/></g>
+  <text x="380" y="176" font-family="Segoe UI, Arial, sans-serif" font-size="64" font-weight="700" fill="#F5F5F5" text-anchor="start">CommitQuill</text>
+  <text x="382" y="214" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="400" fill="#A0A0A0" text-anchor="start">Local commit messages for Windows and Linux.</text>
+  <text x="382" y="257" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#37E0C8" text-anchor="start">Rust + Slint  ·  Local LLM  ·  No cloud</text>
+</g>
+<g class="hero-cards">
+<g class="card card-0">
+  <rect x="901" y="121" width="158" height="138" rx="15" fill="#252526" stroke="#333333" stroke-width="2"/>
+  <g clip-path="url(#cardClip0)" aria-hidden="true">
+    <g class="card-sweep" opacity="0">
+      <g transform="translate(790 80) skewX(-18)">
+        <rect x="0" y="0" width="72" height="360" fill="url(#banner-sweep-grad)"/>
+      </g>
+    </g>
+  </g>
+  <g class="win-mark">
+  <rect class="win-1" x="960" y="144" width="18" height="18" rx="2" fill="#F5F5F5"/>
+  <rect class="win-2" x="981" y="144" width="18" height="18" rx="2" fill="#F5F5F5"/>
+  <rect class="win-3" x="960" y="165" width="18" height="18" rx="2" fill="#F5F5F5"/>
+  <rect class="win-4" x="981" y="165" width="18" height="18" rx="2" fill="#F5F5F5"/>
+</g>
+  <text x="980" y="228.5" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#A0A0A0" text-anchor="middle">Windows 11</text>
+</g>
+<g class="card card-1">
+  <rect x="1081" y="121" width="158" height="138" rx="15" fill="#252526" stroke="#333333" stroke-width="2"/>
+  <g clip-path="url(#cardClip1)" aria-hidden="true">
+    <g class="card-sweep" opacity="0">
+      <g transform="translate(970 80) skewX(-18)">
+        <rect x="0" y="0" width="72" height="360" fill="url(#banner-sweep-grad)"/>
+      </g>
+    </g>
+  </g>
+  <g class="tux-bob">
+    <image x="1140" y="142" width="39" height="46" href="data:image/png;base64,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"/>
+  </g>
+  <text x="1160" y="228.5" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#A0A0A0" text-anchor="middle">Linux</text>
+</g>
+</g>
+</svg>
